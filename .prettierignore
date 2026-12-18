@@ -1,0 +1,6 @@
+dist
+node_modules
+test-results
+docs/SPECIFICATION.md
+src/data/elements.json
+package-lock.json

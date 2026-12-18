@@ -1,0 +1,445 @@
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  padding: 0;
+  width: min(570px, 94vw);
+  max-width: 100%;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+dialog::backdrop {
+  background: #020611aa;
+  backdrop-filter: blur(5px);
+}
+dialog.wide {
+  width: min(900px, 94vw);
+}
+.dialogTop {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  justify-content: space-between;
+  padding: 12px 18px 12px 25px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.dialogContent {
+  padding: 22px 25px 26px;
+}
+.dialogContent > h3:first-child,
+.reading > h3:first-child {
+  margin-top: 0;
+}
+.elementList .row {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+  gap: 2px;
+}
+.elementList .row:hover {
+  background: var(--panel);
+}
+.elementList .row > button:first-child {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 0 10px;
+}
+.elementList small {
+  margin-left: auto;
+}
+.badge {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--tile);
+  border-radius: 9px;
+  color: var(--color);
+  font-size: 1.2rem;
+  border: 1px solid var(--edge);
+}
+main > .elementList {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  column-gap: 26px;
+}
+.detail .intro {
+  justify-content: center;
+  margin: -8px 0 8px;
+  gap: 16px;
+}
+.intro .atomArt {
+  width: 40%;
+  height: 155px;
+}
+.intro h2 {
+  font-size: 2rem;
+}
+.intro b,
+.chips b {
+  color: var(--color);
+  font-weight: 550;
+}
+.intro .row {
+  gap: 2px;
+}
+.navigate {
+  justify-content: space-between;
+  gap: 6px;
+}
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  justify-content: space-between;
+  gap: 8px;
+  margin: 22px 0 12px;
+  overflow: auto;
+}
+.tabs button {
+  color: var(--muted);
+  font-weight: 550;
+  padding: 12px 2px;
+  border-bottom: 2px solid transparent;
+  font-size: 0.96rem;
+}
+.tabs button[aria-pressed='true'] {
+  border-color: var(--blue);
+  color: var(--link);
+}
+dl {
+  margin: 0;
+}
+dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+  max-width: 65%;
+  overflow-wrap: anywhere;
+}
+.orbitals,
+.orbitals > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.orbitals > div {
+  gap: 3px;
+}
+.orbitals span {
+  border: 1px solid var(--edge);
+  background: var(--tile);
+  color: var(--color);
+  width: 30px;
+  height: 30px;
+  text-align: center;
+  font-size: 16px;
+  border-radius: 4px;
+}
+.orbitals small {
+  margin-right: 4px;
+}
+.chips,
+.chartControls,
+.calcSettings {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.chartControls,
+.calcSettings {
+  margin: 20px 0;
+}
+.chartControls .select {
+  margin-right: auto;
+}
+.bars,
+.result {
+  background: var(--bg);
+  padding: 18px;
+  border-radius: 14px;
+}
+.bars > div {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  color: var(--color);
+  gap: 14px;
+  margin: 10px 0;
+}
+.bars span,
+.bars i {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--panel);
+  display: block;
+}
+.bars i {
+  background: currentColor;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+th,
+td {
+  padding: 12px 10px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  color: var(--muted);
+  font-weight: 550;
+}
+tr th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.result tr th:first-child {
+  background: var(--bg);
+}
+.result h2 {
+  color: var(--link);
+  margin-top: 4px;
+  font-size: 1.65rem;
+}
+.input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 16px;
+  font-size: 20px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.upload {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.upload:focus-within {
+  outline: 2px solid var(--focus);
+}
+.stage {
+  position: relative;
+  width: 100%;
+  height: clamp(260px, 42vh, 525px);
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 50%, #102440 0, #080d1b 75%);
+  overflow: hidden;
+}
+.stage canvas {
+  display: block;
+  margin: auto;
+  width: min(100%, clamp(286px, 46.2vh, 577px));
+  height: 100%;
+  touch-action: none;
+}
+.stage .atomArt {
+  height: 85%;
+}
+.stage > span {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #c7d5ed;
+}
+.stage .link {
+  color: #89beff;
+  margin-left: 6px;
+}
+.stats {
+  justify-content: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.stats b {
+  font-weight: 550;
+  font-size: 0.96rem;
+  color: var(--link);
+}
+.stats b:nth-child(2) {
+  color: #b497ff;
+}
+.stats b:nth-child(3) {
+  color: #66e5ef;
+}
+[data-theme='light'] .stats b:nth-child(2) {
+  color: #674aba;
+}
+[data-theme='light'] .stats b:nth-child(3) {
+  color: #007885;
+}
+.camera {
+  margin-top: 10px;
+}
+@media (max-width: 600px) {
+  dialog,
+  dialog.wide {
+    max-width: 100vw;
+    width: 100%;
+    margin: auto 0 0;
+    max-height: 94dvh;
+    border-radius: 17px 17px 0 0;
+  }
+  .dialogTop {
+    padding: 6px 10px 6px 16px;
+  }
+  .dialogTop h2 {
+    font-size: 1.16rem;
+  }
+  .dialogContent {
+    padding: 15px 14px calc(22px + env(safe-area-inset-bottom));
+    font-size: 0.94rem;
+  }
+  .intro h2 {
+    font-size: clamp(19px, 5.8vw, 28px);
+  }
+  .intro .atomArt {
+    width: 34%;
+    height: 118px;
+  }
+  .detail .intro {
+    gap: 4px;
+  }
+  .tabs {
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .tabs button {
+    font-size: clamp(10px, 3.1vw, 14px);
+  }
+  .navigate .iconButton {
+    width: 28px;
+  }
+  dialog .control,
+  dialog .primary,
+  dialog .subtle {
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .dialogContent .row {
+    gap: 6px;
+  }
+  .stage {
+    height: 37vh;
+  }
+  .stats b {
+    font-size: 11px;
+  }
+  .filterGrid {
+    grid-template-columns: 1fr;
+  }
+  .result {
+    padding: 12px;
+  }
+  th,
+  td {
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+  .chips select {
+    max-width: 100%;
+  }
+}
+@media print {
+  header,
+  main,
+  nav,
+  .dialogTop button,
+  .chips,
+  .chartControls {
+    display: none !important;
+  }
+  body:has(dialog[open]) {
+    overflow: visible;
+  }
+  dialog,
+  dialog.wide,
+  .scroll {
+    position: static;
+    display: block;
+    overflow: visible;
+    max-height: none;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+    border: 0;
+  }
+  dialog::backdrop {
+    display: none;
+  }
+  .dialogContent {
+    padding: 10px;
+  }
+  th,
+  td {
+    font-size: 8pt;
+    white-space: normal;
+    padding: 5px;
+  }
+  .bars i {
+    print-color-adjust: exact;
+  }
+}
+.calcTabs {
+  margin: 0 0 18px;
+  justify-content: flex-start;
+  gap: 22px;
+}
+.result h2 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 360px) {
+  .intro .atomArt {
+    width: 26%;
+  }
+  .dialogContent .navigate {
+    gap: 1px;
+  }
+  .navigate button:not(.iconButton) {
+    padding: 0 8px;
+  }
+}

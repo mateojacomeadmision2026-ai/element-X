@@ -1,0 +1,56 @@
+# ELEMENT X
+
+**Explora la materia. Comprende el universo.**
+
+Aplicación de química en español para estudiar los 118 elementos. Esta primera entrega funciona con recursos locales. Incluye tabla, fichas, comparador, atlas de Bohr y núcleo, masa molar, composición porcentual y balanceo. La plataforma completa continúa en desarrollo.
+
+![Tabla periódica en modo oscuro](docs/images/tabla.png)
+
+## Primer recorrido
+
+1. Busca «hierro», Fe o 26 y abre la ficha. Revisa la ocupación del subnivel 3d en Estructura.
+2. Abre Atlas 3D. Alterna entre hierro neutro, Fe²⁺ y Fe³⁺ y compara las capas. El visor explica si el navegador solo admite el esquema 2D.
+3. Vuelve a la tabla. En Familias selecciona Primera ionización. Compara N con O y comprueba la excepción a la tendencia del período.
+4. En Cálculos escribe `CuSO4·5H2O` o balancea `Fe + O2 → Fe2O3`. Los cálculos funcionan sin cuenta ni servicios externos.
+
+## Ejecución y pruebas
+
+Usa Node.js 24 y npm. El código utiliza React, TypeScript estricto, Vite, Three.js, SVG, CSS e IndexedDB.
+
+```sh
+npm ci
+npm run dev
+```
+
+Para reproducir la compilación, comprobar tipos, ejecutar Vitest y probar el artefacto con Playwright:
+
+```sh
+npm test
+npm run build
+npx playwright install --with-deps chromium firefox webkit
+npm run e2e
+npm run preview
+```
+
+La compilación ejecuta `npm run check` y genera el sitio estático en `dist/`. El service worker solo se registra en producción. Prueba con el servidor de vista previa en localhost o mediante HTTPS. Abrir el HTML directamente como archivo no activa el modo offline.
+
+## Instalación y privacidad
+
+En Safari del iPad o iPhone, abre el sitio HTTPS, toca Compartir y selecciona **Añadir a pantalla de inicio**. Activa la opción de abrir como app web si aparece. Inicia la app instalada con conexión y verifica la disponibilidad en Configuración. Después prueba en modo avión. El navegador puede eliminar datos por falta de espacio. Exporta una copia JSON en Configuración antes de borrar los datos del sitio o cambiar de dispositivo.
+
+La app guarda tema, favoritos, último elemento e historiales en el navegador. El historial de cálculos conserva 30 entradas. No hay cuentas, telemetría ni sincronización. Las páginas externas de las fuentes requieren conexión.
+
+## Estructura y continuidad
+
+- `src/app`, `src/components` y `src/styles` contienen navegación, controles, gráficos y diseño adaptable.
+- `src/chemistry` y `src/data` contienen algoritmos y datos. `scripts/elements.py` reproduce la importación a partir de las fuentes.
+- `src/features` reúne tabla, ficha, comparación, atlas, cálculos y configuración. `src/storage` gestiona el perfil.
+- `src/tests` y `e2e` contienen las pruebas. `public` y `scripts/offline.mjs` preparan la PWA.
+- Empieza por la [especificación](docs/SPECIFICATION.md), la [hoja de ruta](docs/ROADMAP.md), el [avance y trazabilidad](docs/PROGRESS.md) y el [siguiente paso](docs/NEXT_STEPS.md).
+- Consulta la [arquitectura](docs/ARCHITECTURE.md), las [decisiones](docs/DECISIONS.md), los [resultados](docs/TEST_RESULTS.md), el [rendimiento](docs/PERFORMANCE.md) y la [publicación en Pages o Cloudflare](docs/DEPLOYMENT.md).
+
+## Fuentes, licencias y alcance
+
+Datos de CIAAW 2024, PubChem y Mendeleev 1.4.0. El [registro científico](docs/SCIENTIFIC_SOURCES.md) explica magnitudes, convenciones, transformaciones y límites. Revisa las [licencias de dependencias](public/THIRD_PARTY.txt) y de [Mendeleev](public/mendeleev-LICENSE.txt). El titular aún no ha elegido una licencia para el código propio. El icono y los esquemas SVG son originales.
+
+Los datos de referencia no equivalen a una revisión experimental individual. Hay 11 mapas, cuatro pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. Orbitales cuánticos, constructor molecular, laboratorio, academia, juegos y tutor siguen pendientes. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).
