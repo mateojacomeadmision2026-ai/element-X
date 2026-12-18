@@ -210,3 +210,138 @@ test('uso en memoria sin IndexedDB', async ({ page }) => {
   await page.locator('#atom-1').click()
   await expect(page.locator('dialog')).toContainText('Hidrógeno')
 })
+
+test('ficha, fuentes, Lewis, construcción y salto a 2p', async ({ page }) => {
+  await page.locator('#atom-8').click()
+  await button(page, 'Propiedades').click()
+  await page.locator('summary').filter({ hasText: 'Calor específico' }).click()
+  await expect(page.locator('details[open]')).toContainText('25 °C y 1 bar')
+  await expect(page.locator('.ionStep')).toHaveCount(4)
+  await expect(page.locator('.ionStep').first()).toContainText('13,618055 ± 0,000007')
+  await button(page, 'Usos').click()
+  await expect(page.locator('.elementNote')).toContainText('siderurgia')
+  await button(page, 'Practica').click()
+  const boxes = page.locator('.exercise button')
+  await boxes.nth(0).click()
+  await boxes.nth(0).click()
+  await button(page, 'Comprobar').click()
+  await expect(page.locator('.detail [role=status]')).toContainText('Pauli')
+  await button(page, 'Reiniciar').click()
+  for (let i = 0; i < 3; i++) await boxes.nth(i).click()
+  await button(page, 'Espín ↓').click()
+  await boxes.nth(0).click()
+  await button(page, 'Comprobar').click()
+  await expect(page.locator('.detail [role=status]')).toContainText('Correcto')
+  await button(page, 'Estructura').click()
+  await expect(page.locator('.lewis circle')).toHaveCount(6)
+  await button(page, 'Explorar 2p en hidrógeno').click()
+  await expect(page.locator('.qNames')).toHaveText('2pₓ', { timeout: 18000 })
+  await expect(button(page, 'd')).toBeDisabled()
+})
+test('orbitales, comparación y recarga sin red desde subruta', async ({
+  page,
+  context,
+  browserName,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await context.setOffline(true)
+  await page.reload()
+  await button(page, 'Orbitales').click()
+  const stage = page.locator('.qView')
+  await expect(page.locator('.qNames')).toHaveText('3dₓᵧ', { timeout: 20000 })
+  if (browserName === 'chromium') {
+    await expect(stage).toHaveAttribute('data-status', 'ready')
+    await page.getByLabel('Plano de corte').selectOption('X')
+    await button(page, 'Superficie').click()
+    await button(page, 'Vista YZ').click()
+    await button(page, 'Restablecer cámara').click()
+    await button(page, 'Mixta').click()
+  }
+  await page.locator('dialog').getByRole('button', { name: 'Comparar', exact: true }).click()
+  await expect(page.locator('.qNames strong')).toHaveCount(2, { timeout: 10000 })
+  await expect(page.locator('.qPlot circle')).not.toHaveAttribute('cy', '6')
+  await button(page, 'f').click()
+  await expect(page.getByLabel('Orbital real', { exact: true }).locator('option')).toHaveCount(7)
+  await page.getByLabel('Orbital real', { exact: true }).selectOption('15')
+  await button(page, 'Nivel 7').click()
+  await expect(page.locator('.qNames strong').last()).toContainText('7f', { timeout: 15000 })
+  await expect(page.locator('.qNodes')).toContainText('3 Nodos radiales')
+  if (browserName === 'chromium') await expect(stage.locator('canvas')).toHaveCount(1)
+  for (const [width, height] of [
+    [1180, 820],
+    [820, 1180],
+    [390, 844],
+    [320, 568],
+  ]) {
+    await page.setViewportSize({ width, height })
+    expect(
+      await page.locator('dialog').evaluate((d) => d.scrollWidth - d.clientWidth),
+    ).toBeLessThanOrEqual(1)
+  }
+  await button(page, 'Quitar comparación').click()
+  await button(page, 'Nivel 1').click()
+  await expect(page.locator('.qNames')).toHaveText('1s', { timeout: 15000 })
+  await expect(button(page, 'p')).toBeDisabled()
+  expect(errors).toEqual([])
+  await context.setOffline(false)
+})
+test('recuperación de WebGL y alternativa 2D al denegar el contexto', async ({ page, browserName }) => {
+  if (browserName !== 'chromium') {
+    await page.addInitScript(() => {
+      const prototype = HTMLCanvasElement.prototype
+      prototype.getContext = new Proxy(prototype.getContext, {
+        apply(fn, canvas, args) {
+          return String(args[0]).startsWith('webgl') ? null : Reflect.apply(fn, canvas, args)
+        },
+      })
+    })
+    await page.reload()
+    await button(page, 'Atlas 3D').click()
+    await expect(page.locator('.stage .atomArt')).toBeVisible()
+    await close(page)
+    await button(page, 'Orbitales').click()
+    await expect(page.locator('.qProjection canvas')).toBeVisible({ timeout: 15000 })
+    await expect(page.locator('.qView')).toHaveAttribute('data-status', 'fallback')
+    await button(page, 'Nivel 1').click()
+    await expect(page.locator('.qNames')).toHaveText('1s')
+    return
+  }
+  await button(page, 'Atlas 3D').click()
+  await button(page, 'Pausar').click()
+  await button(page, 'Rendimiento').click()
+  await expect(page.locator('.metrics')).toContainText('3 llamadas · 48 triángulos')
+  const canvas = page.locator('.stage canvas')
+  const gl = await canvas.evaluateHandle((el: HTMLCanvasElement) => el.getContext('webgl2')!)
+  for (const z of [118, 79, 6, 26, 8]) {
+    await page.getByLabel('Átomo', { exact: true }).selectOption(String(z))
+    await expect(page.locator('.stats')).toContainText(z + ' protones')
+    expect(
+      await canvas.evaluate((el: HTMLCanvasElement, context) => el.getContext('webgl2') === context, gl),
+    ).toBe(true)
+  }
+  await button(page, 'Solo núcleo').click()
+  await button(page, 'Corte central').click()
+  await button(page, 'Etiquetas + y 0').click()
+  await expect(page.locator('.metrics')).toContainText('1 llamada · 32 triángulos')
+  const extension = await gl.evaluateHandle((g) => g.getExtension('WEBGL_lose_context')!)
+  await extension.evaluate((e) => e.loseContext())
+  await expect(page.locator('.stage')).toContainText('interrumpido')
+  await extension.evaluate((e) => e.restoreContext())
+  await expect(button(page, 'Corte central')).toHaveAttribute('aria-pressed', 'true', { timeout: 15000 })
+  await expect(page.locator('.metrics')).toContainText('32 triángulos')
+  await close(page)
+  await button(page, 'Orbitales').click()
+  const view = page.locator('.qView')
+  await expect(view).toHaveAttribute('data-status', 'ready', { timeout: 15000 })
+  const ext = await view
+    .locator('canvas')
+    .evaluateHandle((el: HTMLCanvasElement) =>
+      el.getContext('webgl2')!.getExtension('WEBGL_lose_context')!,
+    )
+  await ext.evaluate((e) => e.loseContext())
+  await expect(view).toHaveAttribute('data-status', 'lost')
+  await ext.evaluate((e) => e.restoreContext())
+  await expect(view).toHaveAttribute('data-status', 'ready', { timeout: 15000 })
+})

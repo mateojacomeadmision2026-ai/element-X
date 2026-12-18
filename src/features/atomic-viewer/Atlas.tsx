@@ -1,18 +1,22 @@
 import { useEffect, useState, useRef, useMemo } from 'react'
 import { ion, ions, ionName } from '../../chemistry/ions'
-import { elements, shells, configuration, type Atom } from '../../chemistry/elements'
+import { elements, shells, subshells, configuration, type Atom } from '../../chemistry/elements'
 import { Select } from '../../components/UI'
 import { AtomArt } from '../../components/AtomArt'
-import type { createScene, View, Quality } from './scene'
-type Props = { e: Atom; choose: (z: number) => void; open: (z: number) => void }
-export default function Atlas(props: Props) {
-  return <Viewer key={props.e.z} {...props} />
+import type { createScene, View, Quality, Stats } from './scene'
+type Props = {
+  orbitals: (n: number, index: number) => void
+  e: Atom
+  choose: (z: number) => void
+  open: (z: number) => void
 }
-function Viewer({ e: neutral, choose, open }: Props) {
-  const [charge, setCharge] = useState(0)
+export default function Atlas({ e: neutral, choose, open, orbitals }: Props) {
+  const [state, select] = useState({ z: neutral.z, charge: 0, a: neutral.isotope.a })
+  const { charge, a } = state.z === neutral.z ? state : { charge: 0, a: neutral.isotope.a }
   const e = useMemo(() => ion(neutral, charge), [neutral, charge])
   const charges = Object.keys(ions[e.z] ?? {}).map(Number)
-  const [a, setA] = useState(e.isotope.a)
+  const [metrics, show] = useState(false)
+  const [stats, measure] = useState<Stats>()
   const [view, update] = useState<View>({
     quality: 'Automática',
     play: !matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -20,39 +24,62 @@ function Viewer({ e: neutral, choose, open }: Props) {
     nucleus: false,
     speed: 1,
     spread: false,
+    cut: false,
+    labels: false,
+    translucent: false,
   })
-  const [status, report] = useState<'2d' | '3d' | 'loading'>('loading')
+  if (state.z !== neutral.z) {
+    select({ z: neutral.z, a, charge })
+    update({ ...view, level: 0 })
+  }
+  const [status, report] = useState<'2d' | '3d' | 'loading' | 'lost'>('loading')
   const [attempt, retry] = useState(0)
   const ref = useRef<HTMLCanvasElement>(null)
   const scene = useRef<ReturnType<typeof createScene> | null>(null)
-  const latest = useRef(view)
+  const latest = useRef({ e, a, view })
   useEffect(() => {
-    latest.current = view
-    scene.current?.update(view)
-  }, [view])
+    const prev = latest.current
+    latest.current = { e, a, view }
+    if (prev.e !== e || prev.a !== a) scene.current?.setAtom(e, a, view)
+    else scene.current?.update(view)
+  }, [e, a, view])
   useEffect(() => {
     let live = true
-    report('loading')
-    const fallback = () => {
-      if (live) {
-        report('2d')
-        scene.current?.dispose()
-        scene.current = null
-      }
-    }
     import('./scene')
       .then((module) => {
         if (!live || !ref.current) return
-        scene.current = module.createScene(ref.current, e, a, latest.current, fallback)
+        const { e, a, view } = latest.current
+        scene.current = module.createScene(
+          ref.current,
+          view,
+          (lost) => report(lost ? 'lost' : '3d'),
+          measure,
+        )
+        scene.current.setAtom(e, a, view)
         report('3d')
       })
-      .catch(fallback)
+      .catch(() => {
+        if (!live) return
+        scene.current?.dispose()
+        scene.current = null
+        report('2d')
+      })
     return () => {
       live = false
       scene.current?.dispose()
       scene.current = null
     }
-  }, [e, a, attempt])
+  }, [attempt])
+  useEffect(() => {
+    if (status !== 'lost') return
+    const id = window.setTimeout(() => {
+      scene.current?.dispose()
+      scene.current = null
+      report('2d')
+    }, 5000)
+    return () => window.clearTimeout(id)
+  }, [status])
+  const sub = subshells(e).at(-1)!
   const levels = shells(e)
   return (
     <>
@@ -64,7 +91,7 @@ function Viewer({ e: neutral, choose, open }: Props) {
             </option>
           ))}
         </Select>
-        <Select label="Isótopo" value={a} onChange={(ev) => setA(+ev.target.value)}>
+        <Select label="Isótopo" value={a} onChange={(ev) => select({ ...state, a: +ev.target.value })}>
           {e.isotopes.map((iso) => (
             <option key={iso.a} value={iso.a}>
               {e.symbol}-{iso.a}
@@ -76,7 +103,7 @@ function Viewer({ e: neutral, choose, open }: Props) {
             label="Especie"
             value={charge}
             onChange={(ev) => {
-              setCharge(+ev.target.value)
+              select({ ...state, charge: +ev.target.value })
               update({ ...view, level: 0 })
             }}
           >
@@ -90,6 +117,10 @@ function Viewer({ e: neutral, choose, open }: Props) {
         <button className="link" onClick={() => open(e.z)}>
           Ver ficha →
         </button>
+        <button className="link" onClick={() => orbitals(sub.level, 'spdf'.indexOf(sub.orbital) ** 2)}>
+          Orbital {sub.level}
+          {sub.orbital} en H →
+        </button>
       </div>
       <div className="stage">
         {status !== '2d' && (
@@ -99,6 +130,31 @@ function Viewer({ e: neutral, choose, open }: Props) {
             aria-label={'Modelo de Bohr de ' + e.name + '-' + a}
             onDoubleClick={() => scene.current?.camera('Frente')}
           />
+        )}
+        {status === 'lost' && (
+          <span>
+            Contexto gráfico interrumpido.{' '}
+            <button
+              className="link"
+              onClick={() => {
+                report('loading')
+                retry((v) => v + 1)
+              }}
+            >
+              Reintentar
+            </button>
+          </span>
+        )}
+        {status === '3d' && metrics && stats && (
+          <output className="metrics">
+            {stats.fps !== null
+              ? stats.fps.toFixed(1) + ' FPS'
+              : view.nucleus || !view.play
+                ? 'En reposo'
+                : 'Midiendo…'}{' '}
+            · {stats.calls} {stats.calls === 1 ? 'llamada' : 'llamadas'} · {stats.triangles} triángulos ·{' '}
+            {stats.width} × {stats.height} px
+          </output>
         )}
         {status === 'loading' && <span>Cargando modelo…</span>}
         {status === '2d' && (
@@ -141,6 +197,33 @@ function Viewer({ e: neutral, choose, open }: Props) {
             >
               Separar nucleones
             </button>
+            {view.nucleus && (
+              <>
+                <button
+                  className="control"
+                  aria-pressed={view.cut}
+                  onClick={() => update({ ...view, cut: !view.cut })}
+                >
+                  Corte central
+                </button>
+                <button
+                  className="control"
+                  aria-pressed={view.translucent}
+                  onClick={() => update({ ...view, translucent: !view.translucent })}
+                >
+                  Transparencia
+                </button>
+                {a <= 20 && (
+                  <button
+                    className="control"
+                    aria-pressed={view.labels}
+                    onClick={() => update({ ...view, labels: !view.labels })}
+                  >
+                    Etiquetas + y 0
+                  </button>
+                )}
+              </>
+            )}
             {!view.nucleus && (
               <>
                 <button className="control" onClick={() => update({ ...view, play: !view.play })}>
@@ -189,7 +272,16 @@ function Viewer({ e: neutral, choose, open }: Props) {
                 {cmd}
               </button>
             ))}
+            <button className="control" aria-pressed={metrics} onClick={() => show(!metrics)}>
+              Rendimiento
+            </button>
           </div>
+          {view.nucleus && (
+            <small>
+              El corte conserva z ≤ 0. Los recuentos corresponden al núcleo entero.{' '}
+              {a <= 20 ? 'Las etiquetas indican la carga de protones (+) y neutrones (0).' : ''}
+            </small>
+          )}
         </>
       )}
       <p>

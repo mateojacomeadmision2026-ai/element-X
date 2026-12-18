@@ -10,7 +10,11 @@ import {
   singular,
   halfLife,
 } from '../../chemistry/elements'
-import { propertiesRows, properties } from '../../chemistry/properties'
+import { mendeleev } from '../../chemistry/properties'
+import { context } from '../../data/context'
+import { Facts, Properties, isotopeFacts } from './Facts'
+import Practice, { Lewis } from './Practice'
+import './detail.css'
 import { StarButton, IconButton } from '../../components/UI'
 import { AtomArt } from '../../components/AtomArt'
 import type { Store } from '../../storage/profile'
@@ -20,23 +24,15 @@ type Props = {
   open: (z: number) => void
   atlas: (z: number) => void
   compare: (z: number) => void
+  orbitals: (n: number, index: number) => void
 }
-function Facts({ rows }: { rows: string[][] }) {
-  return (
-    <dl>
-      {rows.map(([k, v]) => (
-        <div key={k}>
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-export default function Detail({ e, open, store, atlas, compare }: Props) {
+export default function Detail({ e, open, store, atlas, compare, orbitals }: Props) {
   const [tab, setTab] = useState('General')
   const [a, setA] = useState(e.isotope.a)
   const iso = e.isotopes.find((i) => i.a === a)!
+  const [origin, use] = context[e.symbol]
+  const slug = e.z === 13 ? 'aluminium' : e.z === 55 ? 'caesium' : e.english.toLowerCase()
+  const reference = 'https://periodic-table.rsc.org/element/' + e.z + '/' + slug
   const note =
     e.z >= 103
       ? 'Configuración teórica o predicha para este elemento pesado.'
@@ -73,7 +69,7 @@ export default function Detail({ e, open, store, atlas, compare }: Props) {
         </IconButton>
       </div>
       <div className="tabs">
-        {['General', 'Estructura', 'Propiedades', 'Isótopos'].map((t) => (
+        {['General', 'Estructura', 'Propiedades', 'Isótopos', 'Usos', 'Practica'].map((t) => (
           <button key={t} onClick={() => setTab(t)} aria-pressed={tab === t}>
             {t}
           </button>
@@ -100,6 +96,13 @@ export default function Detail({ e, open, store, atlas, compare }: Props) {
                 : [['Isótopo de referencia', e.symbol + '-' + e.ref]]),
             ]}
           />
+          <div className="elementNote">
+            <small>Origen del nombre o símbolo</small>
+            <p>{origin}</p>
+            <a href={reference} target="_blank" rel="noreferrer">
+              Royal Society of Chemistry ↗
+            </a>
+          </div>
           <p>
             {e.mass !== null
               ? 'El peso atómico relativo es adimensional. La CIAAW usa intervalos cuando varía la composición isotópica natural. Los dígitos entre paréntesis expresan la incertidumbre en las últimas cifras.'
@@ -122,14 +125,21 @@ export default function Detail({ e, open, store, atlas, compare }: Props) {
               ['Electrones por nivel', shells(e).join(' · ')],
               ['Configuración abreviada', configuration(e)],
               ['Configuración completa', configuration(e, true)],
+              ['Estados de oxidación', e.oxidation ?? 'Sin datos'],
             ]}
           />
+          <Lewis e={e} />
           <h3>Diagrama de orbitales</h3>
+          <p>Selecciona un subnivel para ver su orbital equivalente en el modelo de hidrógeno.</p>
           <div className="orbitals">
             {subshells(e).map(({ level, orbital, count }) => {
               const boxes = 2 * 'spdf'.indexOf(orbital) + 1
               return (
-                <div key={level + orbital}>
+                <button
+                  aria-label={'Explorar ' + level + orbital + ' en hidrógeno'}
+                  key={level + orbital}
+                  onClick={() => orbitals(level, 'spdf'.indexOf(orbital) ** 2)}
+                >
                   <small>
                     {level}
                     {orbital}
@@ -140,7 +150,7 @@ export default function Detail({ e, open, store, atlas, compare }: Props) {
                       {count > i + boxes ? '↓' : ''}
                     </span>
                   ))}
-                </div>
+                </button>
               )
             })}
           </div>
@@ -150,20 +160,31 @@ export default function Detail({ e, open, store, atlas, compare }: Props) {
           </p>
         </>
       )}
-      {tab === 'Propiedades' && (
+      {tab === 'Propiedades' && <Properties e={e} />}
+      {tab === 'Usos' && (
         <>
-          <Facts rows={propertiesRows(e)} />
+          <div className="elementNote">
+            <small>Aplicaciones e investigación</small>
+            <p>{use}</p>
+          </div>
+          <h3>Para profundizar</h3>
           <p>
-            {properties.density[2]} Fusión y ebullición a 101,325 kPa. Conductividad a 25 °C. Primera
-            ionización en fase gaseosa, {e.ionType?.toLowerCase() ?? 'sin datos'}. Solo se listan
-            afinidades positivas. Los radios dependen de la definición.
+            Los usos de una sustancia dependen de su forma química y, en algunos casos, del isótopo. El
+            elemento libre y sus compuestos pueden tener propiedades muy distintas.
           </p>
           <p>
-            Fuentes de referencia · CIAAW 2024, PubChem y Mendeleev 1.4.0. Los valores tabulados pueden
-            incluir estimaciones.
+            <a href={reference} target="_blank" rel="noreferrer">
+              Royal Society of Chemistry · {e.english} ↗
+            </a>
+          </p>
+          <p>
+            <a href={'https://pubchem.ncbi.nlm.nih.gov/element/' + e.z} target="_blank" rel="noreferrer">
+              PubChem · {e.symbol} ↗
+            </a>
           </p>
         </>
       )}
+      {tab === 'Practica' && <Practice e={e} />}
       {tab === 'Isótopos' && (
         <>
           <h3>Isótopos seleccionados</h3>
@@ -178,14 +199,19 @@ export default function Detail({ e, open, store, atlas, compare }: Props) {
             rows={[
               ['Número másico', String(a)],
               ['Neutrones', a + ' − ' + e.z + ' = ' + (a - e.z)],
-              ['Abundancia natural', iso.abundance === null ? 'Sin datos' : num(iso.abundance) + ' %'],
+              ...isotopeFacts(e, a),
               ['Estabilidad', iso.radioactive ? 'Radiactivo' : 'Estable según la tabla'],
               ['Semivida', iso.radioactive ? halfLife(iso.half) : 'No aplica'],
             ]}
           />
           <p>
             La identidad del elemento depende de los protones. Cambiar el número de neutrones modifica el
-            isótopo. La abundancia es representativa y varía con la muestra. La unidad «a» indica años.
+            isótopo. La abundancia es representativa y varía con la muestra. La unidad «a» indica años. ±
+            expresa la incertidumbre tabulada. Las vías son una selección sin proporciones de
+            ramificación.{' '}
+            <a href={mendeleev} target="_blank" rel="noreferrer">
+              Mendeleev 1.4.0
+            </a>
           </p>
         </>
       )}

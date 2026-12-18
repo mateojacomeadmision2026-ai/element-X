@@ -22,6 +22,16 @@ export default function Guide() {
         entre alótropos. En carbono y arsénico se omite la extrapolación por sublimación. A 25 °C se usa
         el estado tabulado.
       </p>
+      <h3>Del átomo al orbital</h3>
+      <p>
+        En Estructura, toca un subnivel para ver su análogo en hidrógeno. Practica la configuración
+        colocando flechas en las cajas. En Orbitales puedes fijar una vista con Comparar y ajustar la
+        segunda. Las figuras se encuadran por separado. Compara las distancias en la gráfica radial.
+      </p>
+      <p>
+        En el Atlas 3D, el botón Rendimiento muestra los FPS durante la animación, el tamaño real del
+        lienzo y las llamadas de dibujo. Solo núcleo permite explorar el corte y la transparencia.
+      </p>
       <h3>Convenciones y fuentes</h3>
       <p>
         Se sitúan La y Ac en el grupo 3 y se separan las series 57–71 y 89–103. Otros esquemas colocan Lu
@@ -50,6 +60,18 @@ export default function Guide() {
             Mendeleev 1.4.0
           </a>{' '}
           · Configuraciones, isótopos y propiedades tabuladas.
+        </li>
+        <li>
+          <a href="https://periodic-table.rsc.org/" target="_blank" rel="noreferrer">
+            Royal Society of Chemistry
+          </a>{' '}
+          · Nombres y aplicaciones.
+        </li>
+        <li>
+          <a href="https://dlmf.nist.gov/18.39" target="_blank" rel="noreferrer">
+            NIST DLMF
+          </a>{' '}
+          · Modelo de hidrógeno.
         </li>
       </ul>
       <p>

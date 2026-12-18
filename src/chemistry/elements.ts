@@ -112,16 +112,7 @@ export function shells(e: Atom) {
   for (const { level, count } of subshells(e)) levels[level - 1] = (levels[level - 1] || 0) + count
   return levels
 }
-export function validQuantum(n: number, l: number, m: number, spin: number) {
-  return (
-    [n, l, m].every(Number.isInteger) &&
-    n > 0 &&
-    l >= 0 &&
-    l < n &&
-    Math.abs(m) <= l &&
-    Math.abs(spin) === 0.5
-  )
-}
+export { validQuantum } from './quantum/numbers'
 export function num(value: number | null) {
   if (value === null) return '—'
   if (value !== 0 && Math.abs(value) < 0.0001) return value.toExponential(2).replace('.', ',')

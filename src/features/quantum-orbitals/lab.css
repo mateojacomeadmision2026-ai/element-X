@@ -1,0 +1,372 @@
+@media (min-width: 601px) {
+  dialog.wide:has(.quantum) {
+    width: min(1120px, 96vw);
+    max-height: 94dvh;
+  }
+}
+.quantum {
+  --comparison: #ce9eff;
+}
+[data-theme='light'] .quantum {
+  --comparison: #8334c0;
+}
+.qGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 325px;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+.qLeft,
+.qRight {
+  min-width: 0;
+}
+.qView {
+  background: radial-gradient(ellipse at center, #112a48, #070f20 72%);
+  isolation: isolate;
+  border-radius: 16px;
+  border: 1px solid #223550;
+  overflow: hidden;
+  position: relative;
+  height: clamp(340px, 51dvh, 545px);
+  color: white;
+}
+.qView:before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background-image:
+    linear-gradient(#7496c210 1px, transparent 1px),
+    linear-gradient(90deg, #7496c210 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(#000, transparent);
+  z-index: -1;
+}
+.qView.split:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  height: 72%;
+  top: 14%;
+  border-left: 1px solid #99cbff42;
+  pointer-events: none;
+}
+.qView > canvas,
+.qProjection {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.qProjection {
+  display: flex;
+  align-items: center;
+}
+.qProjection canvas {
+  min-width: 0;
+  width: 100%;
+  object-fit: contain;
+  max-height: 100%;
+}
+.qBusy,
+.qNames,
+.qLegend,
+.qCam,
+.qFallback {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qBusy {
+  inset: 0;
+  background: #081222ed;
+  color: #a6c1e9;
+  gap: 12px;
+}
+.qNames {
+  left: 18px;
+  right: 18px;
+  top: 13px;
+  pointer-events: none;
+  text-shadow: 0 1px 4px #020712;
+}
+.qNames strong {
+  font-size: 1.36rem;
+  font-weight: 550;
+  flex: 1;
+}
+.qView.split .qNames {
+  text-align: center;
+}
+.qLegend {
+  right: 16px;
+  top: 17px;
+  color: #e5f2ff;
+  gap: 6px;
+  font-size: 0.84rem;
+  pointer-events: none;
+}
+.qLegend span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22ddea;
+}
+.qLegend span + span {
+  background: #b586ff;
+  margin-left: 6px;
+}
+.split .qLegend {
+  top: auto;
+  bottom: 63px;
+  left: 16px;
+}
+.qFallback {
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  color: #cbdcf6;
+}
+.qCam {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px;
+  border-radius: 12px;
+  border: 1px solid #365070;
+  background: #0c1a30de;
+}
+.qCam button {
+  width: 41px;
+  min-height: 38px;
+  font-size: 0.83rem;
+  color: #d4e8ff;
+  border-radius: 9px;
+}
+.qCam button:hover {
+  background: #213958;
+  color: white;
+}
+.qCam .iconButton .lucide {
+  width: 18px;
+}
+.qTools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0 6px;
+}
+.qTools .control,
+.qTools .select {
+  flex: auto;
+}
+.qTools .control {
+  padding: 0 11px;
+}
+.qTools .qSegment {
+  flex: 1 1 224px;
+}
+.qSegment {
+  padding: 3px;
+  gap: 2px;
+  display: flex;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.qSegment button {
+  font-size: 0.94rem;
+  flex: 1;
+  min-height: 36px;
+  font-weight: 550;
+  border-radius: 8px;
+  color: var(--muted);
+  padding: 0 5px;
+}
+.qSegment button:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--panel);
+}
+.qSegment button[aria-pressed='true'] {
+  color: white;
+  background: var(--action);
+}
+.qParams {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 11px;
+  margin: 12px 0;
+}
+.qRight .qSegment,
+.qRight .select {
+  margin-top: 5px;
+  width: 100%;
+}
+.qTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.qTitle h2 {
+  font-weight: 600;
+  font-size: 1.8rem;
+}
+.qTitle span {
+  color: var(--link);
+  font-size: 0.93rem;
+  font-weight: 550;
+}
+.qRight > .qTitle:first-child {
+  margin-bottom: 10px;
+}
+.qNodes {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 14px 0 18px;
+  padding: 12px;
+  border-radius: 11px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.91rem;
+}
+.qNodes b {
+  font-size: 1.12rem;
+  color: var(--text);
+  margin-right: 3px;
+}
+.qPlot svg {
+  display: block;
+  margin: 10px 0 4px;
+  width: 100%;
+}
+.qPlot small b {
+  color: var(--link);
+  font-weight: 550;
+}
+.qPlot strong {
+  color: var(--comparison);
+  font-weight: 550;
+}
+.qSettings summary,
+.qReading summary {
+  font-weight: 550;
+  cursor: pointer;
+  padding: 13px 0;
+}
+.qSettings summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.94rem;
+  color: var(--link);
+}
+.qSettings summary:after {
+  content: '+';
+  margin-left: auto;
+  font-size: 16px;
+}
+.qSettings[open] summary:after {
+  content: '−';
+}
+.qSettings .chips {
+  margin-bottom: 12px;
+}
+.qSettings label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  flex: auto;
+}
+.qSettings input {
+  width: 100%;
+  display: block;
+  accent-color: var(--blue);
+  height: 24px;
+}
+.qReading {
+  border-top: 1px solid var(--border);
+}
+.qReading[open] {
+  padding-bottom: 16px;
+}
+.qReading p:first-of-type {
+  margin-top: 0;
+}
+.qEnergy {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 50px 1fr 96px;
+  min-height: 42px;
+  font-size: 0.9rem;
+}
+.qEnergy span {
+  display: flex;
+  justify-content: flex-end;
+}
+.qEnergy i {
+  height: 4px;
+  background: var(--muted);
+  border-radius: 4px;
+}
+.qEnergy[aria-pressed='true'] {
+  color: var(--link);
+  background: var(--tint);
+  border-radius: 8px;
+}
+.qEnergy[aria-pressed='true'] i {
+  background: var(--link);
+}
+.qLeft:has(.qProjection)
+  :is(.qTools .qSegment, .qSettings label:nth-child(2), .qSettings .control:last-child) {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .qGrid {
+    grid-template-columns: minmax(0, 1fr) 305px;
+    gap: 16px;
+  }
+  .qView {
+    height: clamp(315px, 40dvh, 412px);
+  }
+}
+@media (max-width: 785px) {
+  .qGrid {
+    grid-template-columns: 100%;
+  }
+  .qView {
+    height: clamp(276px, 40dvh, 390px);
+  }
+  .qPlot svg {
+    max-height: 150px;
+  }
+  .qCam button {
+    width: 39px;
+  }
+  .qCam {
+    bottom: 6px;
+  }
+  .qNames {
+    left: 12px;
+    top: 8px;
+  }
+  .qLegend {
+    top: 13px;
+    right: 12px;
+  }
+  .qTools {
+    margin-top: 10px;
+  }
+  .qTools .qSegment {
+    flex-basis: 100%;
+  }
+  .qSettings summary {
+    padding: 8px 0;
+  }
+  .qRight > .qTitle:first-child {
+    margin-bottom: 4px;
+  }
+  .split .qLegend {
+    bottom: 52px;
+  }
+}

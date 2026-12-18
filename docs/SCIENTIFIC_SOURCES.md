@@ -1,4 +1,4 @@
-# Registro científico · datos v1
+# Registro científico · datos base v1 y suplemento v2
 
 La tabla local de `src/data/elements.json` se regenera con `python3 scripts/elements.py DIRECTORIO`. El importador usa la biblioteca estándar de Python 3.11 o posterior. No se necesitan Python ni conexión para utilizar la app compilada.
 
@@ -40,3 +40,46 @@ Las familias son convenciones docentes. Se incluye el grupo 12 entre los metales
 El analizador acepta símbolos, paréntesis, corchetes, subíndices decimales enteros o Unicode, hidratos con punto, coeficientes y cargas finales como `NH4+` o `Fe^3+`. `Fe3+` indica tres Fe con carga total +1. El punto es separador de aductos. No interpreta notación isotópica ni fracciones. Se ignora la pequeña masa de los electrones ganados o perdidos.
 
 El balanceador forma una fila por elemento y otra por carga, con productos de signo opuesto. Usa eliminación entera con BigInt, reduce por máximo común divisor y verifica cada fila. Requiere un espacio nulo unidimensional que admita coeficientes positivos. Rechaza entradas ambiguas. Admite hasta 16 especies y 256 caracteres. No evalúa si la reacción es espontánea, segura o realizable.
+
+## Suplemento de fichas · 0.2
+
+Ejecutar `python3 scripts/science.py DIRECTORIO` después de generar elements.json, con el mismo elements.db de Mendeleev 1.4.0 y su hash indicado arriba. El resultado de la importación local es `src/data/science.json`. Las propiedades anteriores no cambian. Las ampliaciones usan los siguientes criterios.
+
+| Campo | Selección y tratamiento |
+| --- | --- |
+| Calor específico | 85 registros de elements.specific_heat_capacity, referencia indirecta CRC, 25 °C y 1 bar, J/(g·K). Se conserva la ausencia de datos. |
+| Ionizaciones sucesivas | 426 registros de ionizationenergies con cargas de partida de 0 a 3 y energía presente. En eV, con su incertidumbre cuando figura. La carga a la izquierda indica la especie de partida. Las banderas is_theoretical e is_semi_empirical identifican estimaciones. «Tabulada» solo indica ausencia de ambas marcas. El mapa inicial redondea a seis decimales. |
+| Isótopos | Para las 326 parejas Z y A se recuperan masa isotópica en u, incertidumbres de masa y abundancia. La masa del átomo de carbono-12 es exactamente 12 u por definición. Las masas pueden incluir extrapolaciones. La precisión transcrita del registro no es una verificación independiente. |
+| Vías de desintegración | 72 núclidos con al menos una vía seleccionada en isotopedecaymodes. Solo se conservan vías con relación = o ~ en especies marcadas radiactivas. Se excluyen canales marcados permitidos pero no observados y límites. El código B+ se expresa como familia de captura electrónica o β⁺. No se infieren ramas individuales ni porcentajes a partir de las mantisas. |
+| Origen, símbolo y usos | Notas editoriales en español para 118 símbolos en `src/data/context.ts`. Se consultaron las 118 fichas de [RSC](https://periodic-table.rsc.org/), enlazadas individualmente, en especial Origin of the name y Uses. Referencias complementarias en PubChem y las columnas name_origin y uses de Mendeleev. En algunos casos se describe el símbolo o la raíz del nombre inglés. Son ejemplos de uso del elemento, de un isótopo o de un compuesto y apuntes de investigación. No incluyen imágenes ni descripciones reproducidas de terceros. Las atribuciones históricas y etimologías requieren revisión editorial adicional. |
+
+Las fichas de los bloques s y p cuentan los electrones de la capa más externa del átomo neutro para el símbolo de Lewis. El helio muestra dos. La distribución en lados es convencional. Los bloques d y f se omiten porque pueden intervenir subniveles internos. La práctica usa las ocupaciones de referencia, incluidas excepciones al orden de llenado simple. Dentro de cada subnivel exige el número correcto de electrones, parejas de espín opuesto y el máximo de electrones desapareados con proyecciones paralelas. No se evalúa el orden de pulsación ni se resuelven términos espectroscópicos. Referencia pedagógica en [OpenStax Chemistry 2e §6.4](https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations).
+
+## Laboratorio de hidrógeno
+
+Fuentes matemáticas en NIST DLMF, [§18.39, funciones de onda en mecánica cuántica](https://dlmf.nist.gov/18.39) y [§14.30, armónicos esféricos](https://dlmf.nist.gov/14.30). Para la escala de energía se usa la mitad del [hartree en eV](https://physics.nist.gov/cgi-bin/cuu/Value?hrev) redondeada a 13,605693 eV.
+
+Se toma Z = 1, núcleo fijo, sin estructura fina, campos externos ni correlación de varios electrones. El número principal va de 1 a 7 y se conserva ℓ entre 0 y min(3,n−1). Son 22 partes radiales y 78 elecciones espaciales al incluir las orientaciones. Con r en radios de Bohr, t = 2r/n y k = n−ℓ−1, el cálculo en `chemistry/quantum/hydrogen.ts` evalúa
+
+```text
+R(r) = √[(2/n)³ k! / (2n (n+ℓ)!)] exp(−t/2) t^ℓ Lₖ^(2ℓ+1)(t)
+ψ = R(r) Y(real)                 Eₙ ≈ −13,605693 / n² eV
+P(r) dr = r² |R(r)|² dr         ∫ P(r) dr = 1
+```
+
+La base real se expresa mediante los siguientes factores angulares, con x, y, z sobre la esfera unidad. Cada fila se divide por √(4π). Se fija una convención global de signo por función. La dirección del eje z queda fija en la base del modelo aunque gire la cámara.
+
+| Subnivel | Factores en orden del selector |
+| --- | --- |
+| s | 1 |
+| p | √3 x, √3 y, √3 z |
+| d | √15 xy, √15 xz, √15 yz, (√15/2)(x²−y²), (√5/2)(3z²−1) |
+| f | √105 xyz, (√7/2)z(5z²−3), √(21/8)x(5z²−1), √(21/8)y(5z²−1), (√105/2)z(x²−y²), √(35/8)x(x²−3y²), √(35/8)y(3x²−y²) |
+
+El campo order identifica la componente coseno o seno de las combinaciones de m y −m. Solo las componentes axiales de m = 0 tienen m definido en esta base real. El espín puede tomar ±½ sin modificar la parte espacial aquí. El color representa el signo de ψ. La densidad |ψ|² es no negativa.
+
+El muestreo usa 4096 intervalos radiales hasta (3n²+12n) a₀, inversión de la distribución acumulada y rechazo angular con cota 2ℓ+1 para el factor al cuadrado. La semilla fija permite repetir la nube de 24 000 posiciones. Se estima el umbral con el percentil 20 de la densidad en esas posiciones, de modo que el conjunto de mayor densidad acumule cerca del 80 % de probabilidad. Es una estimación Monte Carlo. Una superficie de nivel por sí sola no tiene ese volumen de probabilidad.
+
+Se triangulan las dos fases por separado mediante seis tetraedros por celda en una rejilla de 56 divisiones por eje. El semilado es el cuantil radial 0,997. Se concentran muestras en el centro para n alto. Las zonas pequeñas pueden quedar mal resueltas. La gráfica localiza nodos por bisección sobre la función radial y termina en el cuantil 0,999. El radio más probable es una estimación de malla. La normalización visual de cada figura sirve para comparar formas. Para comparar distancias hay que usar la gráfica con ejes compartidos.
+
+Durante el arrastre los puntos de la superficie son una selección de vértices que permite ver su forma. Su separación depende de la triangulación. Solo los puntos de la nube se muestrean según |ψ|². Al soltar se restaura la malla completa.

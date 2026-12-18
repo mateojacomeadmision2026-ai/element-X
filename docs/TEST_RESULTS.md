@@ -1,6 +1,6 @@
-# Resultados de verificación · 0.1
+# Resultados de verificación · 0.2
 
-**71 pruebas unitarias y 30 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
+**103 pruebas unitarias y 39 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
 
 ## Entorno
 
@@ -9,16 +9,28 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 | Control | Evidencia |
 | --- | --- |
 | Compilación | TypeScript estricto y Vite completados. Artefacto estático con manifest, iconos y caché de versión. |
-| Motor y almacenamiento | Vitest, cuatro archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
-| Navegadores | Diez casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
-| Sin red | En cada motor, recarga en /element-x/ sin red, apertura de la ficha de Cu y cálculo de H₂O sin haber cargado esos módulos antes de desconectar. |
-| Actualización | En servidor estático local bajo /element-X/ se cambió el identificador del service worker en una copia de prueba. Se comprobó instalación en espera, activación tras cerrar la página, eliminación de la caché anterior y conservación del favorito O en Chromium. |
+| Motor y almacenamiento | Vitest, seis archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
+| Navegadores | Trece casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
+| Sin red | En cada motor, recarga en /element-x/ sin red, apertura de la ficha de Cu, cálculo de H₂O y en un segundo recorrido apertura de Orbitales con comparación, cambio de n y funcionamiento del worker sin haber cargado esos módulos antes de desconectar. |
+| Actualización | Prueba de la versión 0.1. En servidor estático local bajo /element-X/ se cambió el identificador del service worker en una copia de prueba. Se comprobó instalación en espera, activación tras cerrar la página, eliminación de la caché anterior y conservación del favorito O en Chromium. |
 | Gráficos | Chromium con SwiftShader. Se probó rotación comparando capturas, sustitución de isótopo, carga, perfiles, núcleo y diez cambios de elemento con un lienzo activo. La prueba en otros motores valida la alternativa 2D cuando WebGL no está disponible, como ocurrió en Firefox. |
+| Ciencia | 118 fichas enlazadas por Z, coherencia de energías y bandas de incertidumbre, Lewis de grupos principales y configuraciones de los 118 elementos. Se prueban Pauli, Hund, conteo y equivalencia entre espines paralelos. |
+| Orbitales | Integración de las 22 partes radiales y ortogonalidad de los 16 armónicos. Energía, nodos y máximos conocidos, probabilidad del contorno de 1s, momentos de las muestras, caras cerradas y orientadas de los 16 estados mínimos y generación de 78 mallas de prueba sin mezcla de fases. |
+| Recuperación | Chromium conserva un contexto entre cinco elementos y recupera ambos visores tras pérdida forzada con WEBGL_lose_context. WebKit y Firefox prueban la denegación explícita del contexto y la vista 2D en ambas rutas. |
 | Medidas | Ver [PERFORMANCE](PERFORMANCE.md). No se ha certificado fluidez en iPad. |
 
 Se comprobó selección táctil, apertura de la ficha y ausencia de desbordamiento horizontal exterior en 320 × 568, 375 × 667, 390 × 844, 430 × 932, 768 × 1024, 820 × 1180, 1180 × 820, 1024 × 1366, 1366 × 768, 1440 × 900 y 1920 × 1080.
 
-## Incidencias corregidas
+El flujo de Orbitales se comprobó también a 1180 × 820, 820 × 1180, 390 × 844 y 320 × 568. La prueba de rendimiento independiente ejecutó dos rondas de 16 elementos y dos rondas de 16 orbitales. Se verificó que al quedar en reposo no se generaran cuadros adicionales. La mejora posterior del giro usa un subconjunto de los vértices mientras se arrastra. La prueba de rendimiento comprueba la restauración de la geometría al terminar el gesto. Tras este último ajuste se repitieron los nueve recorridos que afectan a fichas, orbitales y WebGL, todos superados.
+
+## Incidencias corregidas en 0.2
+
+- El primer mallado podía producir aristas compartidas por más de dos triángulos. Se sustituyó por tetraedros y se corrigió la orientación de las caras con dos vértices interiores. Se comprueban aristas dirigidas y sin dirección.
+- La carga del worker incluía los datos de los 118 elementos. Se separó la validación cuántica para evitar esa carga.
+- Las dos acciones Comparar de tabla y laboratorio resultaban ambiguas para Playwright. La prueba ahora busca la del diálogo activo.
+- La marca de máximo de la gráfica radial se situaba demasiado arriba al comparar con otra curva de mayor altura. Se aplicó la misma escala a trazo y marcador, con prueba de regresión.
+
+## Incidencias corregidas en 0.1
 
 - Se centraron los indicadores de series y se activó la vista compacta inicial en teléfonos.
 - La caché de Vite devolvía HTML para algunos módulos al perder la red. Se ajustó la coincidencia de variantes de Origin en recursos estáticos del propio alcance y se limitó el documento de recuperación a navegaciones.
@@ -27,4 +39,4 @@ Se comprobó selección táctil, apertura de la ficha y ausencia de desbordamien
 
 ## Capturas revisadas
 
-[Tabla](images/tabla.png) · [Mapa](images/mapa.png) · [Comparador](images/comparador.png) · [Atlas](images/atlas.png) · [Masa molar](images/masa.png)
+[Tabla](images/tabla.png) · [Mapa](images/mapa.png) · [Comparador](images/comparador.png) · [Atlas](images/atlas.png) · [Orbitales](images/orbitales.png) · [Masa molar](images/masa.png)

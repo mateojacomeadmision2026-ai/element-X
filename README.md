@@ -2,16 +2,19 @@
 
 **Explora la materia. Comprende el universo.**
 
-Aplicación de química en español para estudiar los 118 elementos. Esta primera entrega funciona con recursos locales. Incluye tabla, fichas, comparador, atlas de Bohr y núcleo, masa molar, composición porcentual y balanceo. La plataforma completa continúa en desarrollo.
+Aplicación de química en español para estudiar los 118 elementos. La versión 0.2 funciona con recursos locales. Incluye tabla, fichas científicas, construcción de configuraciones, comparador, atlas de Bohr y núcleo, orbitales de hidrógeno, masa molar, composición porcentual y balanceo. La plataforma completa continúa en desarrollo.
 
 ![Tabla periódica en modo oscuro](docs/images/tabla.png)
 
 ## Primer recorrido
 
 1. Busca «hierro», Fe o 26 y abre la ficha. Revisa la ocupación del subnivel 3d en Estructura.
-2. Abre Atlas 3D. Alterna entre hierro neutro, Fe²⁺ y Fe³⁺ y compara las capas. El visor explica si el navegador solo admite el esquema 2D.
-3. Vuelve a la tabla. En Familias selecciona Primera ionización. Compara N con O y comprueba la excepción a la tendencia del período.
-4. En Cálculos escribe `CuSO4·5H2O` o balancea `Fe + O2 → Fe2O3`. Los cálculos funcionan sin cuenta ni servicios externos.
+2. En Practica, coloca cinco flechas paralelas en 3d y luego una con espín opuesto. Comprueba el diagrama. Vuelve a Estructura y abre 3d. En Orbitales, usa Comparar para fijar la figura de la izquierda y explorar 4d a la derecha.
+3. Abre Atlas 3D. Alterna entre hierro neutro, Fe²⁺ y Fe³⁺ y compara las capas. El visor explica si el navegador solo admite el esquema 2D.
+4. Vuelve a la tabla. En Familias selecciona Primera ionización. Compara N con O y comprueba la excepción a la tendencia del período.
+5. En Cálculos escribe `CuSO4·5H2O` o balancea `Fe + O2 → Fe2O3`. Los cálculos funcionan sin cuenta ni servicios externos.
+
+![Comparación de orbitales de hidrógeno y sus probabilidades radiales](docs/images/orbitales.png)
 
 ## Ejecución y pruebas
 
@@ -43,14 +46,14 @@ La app guarda tema, favoritos, último elemento e historiales en el navegador. E
 ## Estructura y continuidad
 
 - `src/app`, `src/components` y `src/styles` contienen navegación, controles, gráficos y diseño adaptable.
-- `src/chemistry` y `src/data` contienen algoritmos y datos. `scripts/elements.py` reproduce la importación a partir de las fuentes.
-- `src/features` reúne tabla, ficha, comparación, atlas, cálculos y configuración. `src/storage` gestiona el perfil.
+- `src/chemistry` y `src/data` contienen algoritmos y datos. `scripts/elements.py` y `scripts/science.py` reproducen la importación a partir de las fuentes.
+- `src/features` reúne tabla, ficha, comparación, atlas, laboratorio de orbitales, cálculos y configuración. `src/storage` gestiona el perfil.
 - `src/tests` y `e2e` contienen las pruebas. `public` y `scripts/offline.mjs` preparan la PWA.
 - Empieza por la [especificación](docs/SPECIFICATION.md), la [hoja de ruta](docs/ROADMAP.md), el [avance y trazabilidad](docs/PROGRESS.md) y el [siguiente paso](docs/NEXT_STEPS.md).
 - Consulta la [arquitectura](docs/ARCHITECTURE.md), las [decisiones](docs/DECISIONS.md), los [resultados](docs/TEST_RESULTS.md), el [rendimiento](docs/PERFORMANCE.md) y la [publicación en Pages o Cloudflare](docs/DEPLOYMENT.md).
 
 ## Fuentes, licencias y alcance
 
-Datos de CIAAW 2024, PubChem y Mendeleev 1.4.0. El [registro científico](docs/SCIENTIFIC_SOURCES.md) explica magnitudes, convenciones, transformaciones y límites. Revisa las [licencias de dependencias](public/THIRD_PARTY.txt) y de [Mendeleev](public/mendeleev-LICENSE.txt). El titular aún no ha elegido una licencia para el código propio. El icono y los esquemas SVG son originales.
+Datos y referencias de CIAAW 2024, PubChem, Mendeleev 1.4.0, Royal Society of Chemistry y NIST DLMF. El [registro científico](docs/SCIENTIFIC_SOURCES.md) explica magnitudes, convenciones, transformaciones y límites. Revisa las [licencias de dependencias](public/THIRD_PARTY.txt) y de [Mendeleev](public/mendeleev-LICENSE.txt). El titular aún no ha elegido una licencia para el código propio. El icono y los esquemas SVG son originales.
 
-Los datos de referencia no equivalen a una revisión experimental individual. Hay 11 mapas, cuatro pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. Orbitales cuánticos, constructor molecular, laboratorio, academia, juegos y tutor siguen pendientes. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).
+Los datos de referencia no equivalen a una revisión experimental individual. Hay 11 mapas, seis pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. El laboratorio de orbitales representa un electrón en hidrógeno. El constructor molecular, el laboratorio de experimentos, la academia, los juegos y el tutor siguen pendientes. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).

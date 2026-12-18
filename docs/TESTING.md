@@ -9,3 +9,10 @@
 7. Para probar una actualización servir otra compilación bajo el mismo alcance, esperar la instalación, cerrar las pestañas de la versión previa y abrir de nuevo. Deben cambiar la caché de la app y el código servido, conservando los favoritos. Verificar también la recuperación con WebGL y almacenamiento denegados.
 
 Los datos de referencia y sus límites están en SCIENTIFIC_SOURCES.md. El resultado y las capturas de la última revisión están en TEST_RESULTS.md. Mantener separado el estado observado de una prueba de pantalla respecto al de hardware físico.
+
+## Visores en la entrega 0.2
+
+- Con el servidor de producción activo en el puerto 4173 ejecutar `node scripts/profile.mjs`. Puede pasarse como argumento otra URL local. Ejecutar por separado de Playwright para evitar que la carga concurrente altere las mediciones. Requiere Chromium instalado.
+- En el iPad A16, anotar iPadOS, versión de Safari, batería, orientación, modo de bajo consumo y si se ejecuta en navegador o PWA. Abrir Atlas 3D, activar Rendimiento, esperar al menos cinco segundos y registrar FPS, llamadas y tamaño del lienzo en O-16 y Og-294 durante un minuto por perfil. Repetir tras alternar cámara, isótopo y carga. Probar la pausa y el paso a segundo plano.
+- En Orbitales comparar 3dxy con 4dxy. Debe aparecer un nodo radial en la segunda curva, con el marcador en su máximo. Repetir con las siete orientaciones f y con un corte. Verificar orientación vertical y horizontal, zoom y rotación simultánea de ambos modelos. Probar sin red después de abrir la app instalada con conexión.
+- Para observar estabilidad prolongada repetir los cambios durante al menos 15 minutos y revisar memoria con el inspector remoto si está disponible. Anotar reinicios, pérdida de contexto, bloqueos, caídas sostenidas y calentamiento. Estas pruebas físicas quedan pendientes.

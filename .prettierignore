@@ -4,3 +4,4 @@ test-results
 docs/SPECIFICATION.md
 src/data/elements.json
 package-lock.json
+src/data/science.json

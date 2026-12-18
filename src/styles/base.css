@@ -425,11 +425,11 @@ nav button[aria-current] {
 nav button:last-child {
   margin-top: auto;
 }
-nav button:nth-child(4) {
+nav button:nth-child(5) {
   margin-top: 18px;
   position: relative;
 }
-nav button:nth-child(4):before {
+nav button:nth-child(5):before {
   content: '';
   position: absolute;
   top: -15px;
@@ -556,15 +556,15 @@ main {
     border-right: 0;
   }
   nav button,
-  nav button:nth-child(4),
+  nav button:nth-child(5),
   nav button:last-child {
     margin: 0;
     height: 54px;
-    width: 16.6%;
-    font-size: clamp(9px, 2.55vw, 11px);
+    width: 14.28%;
+    font-size: clamp(9px, 2.42vw, 11px);
     gap: 4px;
   }
-  nav button:nth-child(4):before {
+  nav button:nth-child(5):before {
     display: none;
   }
   nav .lucide {

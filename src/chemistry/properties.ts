@@ -92,3 +92,89 @@ export function phase(e: Atom, t: number) {
   if (b !== null && (m !== null || e.z === 2)) return 'Líquido'
   return 'Sin datos'
 }
+
+export const mendeleev = 'https://pypi.org/project/mendeleev/1.4.0/'
+export type DetailMetric = Metric | 'heat'
+type Source = { reference: string; version: string; url: string; conditions: string; status: string }
+const source = (reference: string, conditions: string, status = 'Recopilación tabulada'): Source => ({
+  reference,
+  version: 'Mendeleev 1.4.0',
+  url: mendeleev,
+  conditions,
+  status,
+})
+export const sources: Record<DetailMetric, Source> = {
+  mass: {
+    reference: 'CIAAW',
+    version: '2024',
+    url: 'https://ciaaw.org/abridged-atomic-weights.htm',
+    conditions: 'Materiales terrestres normales. Valor adimensional.',
+    status: 'Peso estándar abreviado',
+  },
+  density: source(
+    'CRC',
+    'Sólidos y líquidos cerca de 295 K. Para gases se usa el modelo ideal a 298,15 K y 101,325 kPa.',
+  ),
+  thermal: source('Conductividad térmica', 'A 25 °C. Puede variar con el alótropo y la pureza.'),
+  crust: source(
+    'Abundancia terrestre',
+    'Miligramos por kilogramo de corteza terrestre. La composición local varía.',
+    'Estimación en masa',
+  ),
+  heat: source('CRC', 'Calor específico a 25 °C y 1 bar, por gramo de sustancia.'),
+  melting: source('CRC', 'Paso de sólido a líquido a 101,325 kPa.'),
+  boiling: source('CRC', 'Paso de líquido a gas a 101,325 kPa.'),
+  electronegativity: source('Escala de Pauling', 'Escala relativa adimensional para átomos enlazados.'),
+  ionization: source(
+    'Energías de ionización',
+    'Átomo neutro en fase gaseosa. Incertidumbres y etapas sucesivas al pie de la ficha.',
+  ),
+  affinity: source(
+    'Afinidad electrónica',
+    'Energía liberada al captar un electrón en fase gaseosa. Solo se incluyen valores positivos para Z < 99.',
+  ),
+  radius: source('Slater, 1964', 'Radio empírico. Su valor depende del entorno y de la definición.'),
+  covalent: source(
+    'Cordero y cols., 2008',
+    'Radio de enlace covalente. La recopilación puede promediar distintos estados de espín.',
+  ),
+}
+export function provenance(e: Atom, key: DetailMetric, value: number | null) {
+  const base = sources[key]
+  let conditions = base.conditions
+  const transition = key === 'melting' || key === 'boiling'
+  if (transition) {
+    const form: Record<number, string> = {
+      15: 'fósforo blanco',
+      16: 'azufre monoclínico',
+      34: 'selenio gris',
+      50: 'estaño blanco',
+    }
+    if (form[e.z]) conditions += ' Se seleccionó ' + form[e.z] + '.'
+    if ([6, 33].includes(e.z)) conditions += ' Se omiten los datos de sublimación.'
+    if (e.z === 2 && key === 'melting') conditions += ' El helio no solidifica a esta presión.'
+  }
+  if (key === 'density') {
+    const form: Record<number, string> = {
+      6: 'grafito',
+      15: 'fósforo blanco',
+      16: 'azufre rómbico',
+      34: 'selenio gris',
+      50: 'estaño blanco',
+      51: 'antimonio gris',
+      97: 'berkelio α',
+    }
+    if (form[e.z]) conditions += ' Se seleccionó ' + form[e.z] + '.'
+  }
+  if (key === 'mass' && value === null)
+    conditions += ' Sin peso estándar. Se indica un isótopo en General.'
+  if ((transition || key === 'density') && (e.z === 85 || e.z === 87 || e.z >= 99))
+    conditions += ' Se excluyen estimaciones para este elemento.'
+  const status =
+    value === null
+      ? 'Sin valor en la selección'
+      : key === 'ionization'
+        ? (e.ionType ?? base.status)
+        : base.status
+  return { ...base, conditions, status }
+}
