@@ -345,3 +345,181 @@ test('recuperación de WebGL y alternativa 2D al denegar el contexto', async ({ 
   await ext.evaluate((e) => e.restoreContext())
   await expect(view).toHaveAttribute('data-status', 'ready', { timeout: 15000 })
 })
+
+test('materiales y galería con créditos, caché local y salto al constructor', async ({
+  page,
+  context,
+}) => {
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await page.locator('#atom-29').click()
+  await button(page, 'Propiedades').click()
+  const copper = page.locator('.scientific').filter({ hasText: 'Conductividad eléctrica' })
+  await copper.locator('summary').click()
+  await expect(copper).toContainText('59,6 MS/m')
+  await expect(copper).toContainText('293 K')
+  await page.locator('summary').filter({ hasText: 'Estructura cristalina' }).click()
+  await expect(page.locator('.lattice')).toContainText('361,49')
+  await button(page, 'Galería').click()
+  await expect(page.locator('figcaption')).toContainText('Cobre nativo')
+  await expect(page.getByRole('link', { name: /CC BY 3/ })).toHaveAttribute('href', /creativecommons/)
+  await button(page, 'Foto siguiente').click()
+  await expect(page.locator('.photo')).toHaveAttribute('alt', 'Cristales de cobre')
+  await expect
+    .poll(() => page.locator('.photo').evaluate((e: HTMLImageElement) => e.naturalWidth))
+    .toBeGreaterThan(0)
+  await expect
+    .poll(() =>
+      page.evaluate(
+        async () => !!(await caches.match('./gallery/copper-crystal-2.jpg', { ignoreVary: true })),
+      ),
+    )
+    .toBe(true)
+  await context.setOffline(true)
+  await page.reload()
+  await button(page, 'Galería').click()
+  await button(page, 'Foto siguiente').click()
+  await expect
+    .poll(() => page.locator('.photo').evaluate((e: HTMLImageElement) => e.naturalWidth))
+    .toBeGreaterThan(0)
+  await page.getByLabel('Galería del elemento').selectOption('8')
+  await page.getByRole('link', { name: 'Agua', exact: true }).click()
+  await expect(page.locator('.mStageHead')).toContainText('H₂O')
+  await expect(page.locator('.mData').first()).toContainText('Angular')
+  await context.setOffline(false)
+})
+test('editor, valencia, enlaces, guardado y archivos de intercambio', async ({ page }) => {
+  await button(page, 'Moléculas').click()
+  await expect(page.locator('.mStageHead')).toContainText('Cafeína')
+  await button(page, 'Nuevo').click()
+  await button(page, 'Añadir C').click()
+  await button(page, 'Añadir C').click()
+  await button(page, 'Doble').click()
+  await button(page, 'Completar H').click()
+  await expect(page.locator('.mStageHead')).toContainText('C₂H₄')
+  await button(page, 'Añadir H').click()
+  await expect(page.getByRole('alert')).toContainText('valencia')
+  await button(page, 'Deshacer').click()
+  await expect(page.locator('.mStageHead')).not.toContainText('H₄')
+  await button(page, 'Rehacer').click()
+  await button(page, 'Guardar').click()
+  await page.getByLabel('Nombre del modelo').fill('Mi eteno')
+  await button(page, 'Guardar copia').click()
+  await expect(page.locator('.mNotice')).toContainText('Guardado')
+  await page.reload()
+  await page.getByRole('button', { name: /Biblioteca/ }).click()
+  await button(page, 'Duplicar Mi eteno').click()
+  await expect(page.locator('.mSaved')).toHaveCount(2)
+  await page.locator('.mSaved').filter({ hasText: 'Copia de' }).locator('button').first().click()
+  await button(page, 'Archivo').click()
+  const pending = page.waitForEvent('download')
+  await button(page, 'Exportar SDF').click()
+  const data = await readFile(await (await pending).path(), 'utf8')
+  expect(data).toContain('  6  5')
+  expect(data).toContain('M  END')
+  const file = page.waitForEvent('download')
+  await button(page, 'Exportar JSON').click()
+  const path = await (await file).path()
+  await button(page, 'Nuevo').click()
+  await button(page, 'Archivo').click()
+  await page.locator('.mCollection input[type=file]').setInputFiles(path)
+  await expect(page.locator('.mStageHead')).toContainText('C₂H₄')
+  await page.getByLabel('Representación molecular').selectOption('lewis')
+  await expect(page.locator('.mDiagram text')).toHaveCount(6)
+  await button(page, 'Quitar enlace').click()
+  await expect(page.locator('.mData').nth(1)).toContainText('2 fragmentos')
+})
+test('biblioteca, gestos, contexto 3D y alternativa 2D', async ({ page, browserName }) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  if (browserName !== 'chromium') {
+    await page.addInitScript(() => {
+      const proto = HTMLCanvasElement.prototype
+      proto.getContext = new Proxy(proto.getContext, {
+        apply(fn, canvas, args) {
+          return String(args[0]).startsWith('webgl') ? null : Reflect.apply(fn, canvas, args)
+        },
+      })
+    })
+    await page.reload()
+  }
+  await button(page, 'Moléculas').click()
+  const stage = page.locator('.mStage'),
+    canvas = stage.locator('canvas')
+  await expect(stage).toHaveAttribute('data-status', browserName === 'chromium' ? 'ready' : 'failed', {
+    timeout: 15000,
+  })
+  const ctx =
+    browserName === 'chromium'
+      ? await canvas.evaluateHandle((el: HTMLCanvasElement) => el.getContext('webgl2')!)
+      : null
+  await page.getByRole('button', { name: /Biblioteca/ }).click()
+  await page.getByLabel('Buscar molécula').fill('glucosa')
+  await expect(page.locator('.mGrid button')).toHaveCount(2)
+  await page.getByLabel('Buscar molécula').fill('')
+  await page.getByLabel('Colección').selectOption('VSEPR')
+  await expect(page.locator('.mGrid button')).toHaveCount(10)
+  await page.locator('.mGrid button').filter({ hasText: 'Metano' }).click()
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [820, 1180],
+    [1180, 820],
+  ]) {
+    await page.setViewportSize({ width, height })
+    expect(
+      await page.locator('dialog').evaluate((d) => d.scrollWidth - d.clientWidth),
+    ).toBeLessThanOrEqual(1)
+  }
+  if (ctx) {
+    expect(await canvas.evaluate((c: HTMLCanvasElement, g) => c.getContext('webgl2') === g, ctx)).toBe(
+      true,
+    )
+    await page.getByLabel('Átomo activo').selectOption('1')
+    await canvas.click()
+    await expect(page.getByLabel('Átomo activo')).toHaveValue('0')
+    await page.getByLabel('Representación molecular').selectOption('local')
+    await expect(page.locator('.mLocal')).toContainText('Tetraédrica')
+    await page.locator('.mData summary').filter({ hasText: 'Rendimiento 3D' }).click()
+    for (const profile of ['Ahorro', 'Equilibrada', 'Alta', 'Automática']) {
+      await page.getByLabel('Calidad molecular').selectOption(profile)
+      const size = await canvas.evaluate((c: HTMLCanvasElement) => c.width * c.height)
+      expect(size).toBeLessThanOrEqual(profile === 'Ahorro' ? 330000 : 1250000)
+    }
+    await page.getByLabel('Representación molecular').selectOption('space')
+    await page.getByLabel('Representación molecular').selectOption('frame')
+    await ctx.evaluate((gl) => gl.getExtension('WEBGL_lose_context')!.loseContext())
+    await expect(stage).toHaveAttribute('data-status', 'failed')
+  }
+  await expect(page.locator('.mDiagram text')).toHaveCount(5)
+  if (ctx) {
+    await page.locator('.mRetry').click()
+    await expect(stage).toHaveAttribute('data-status', 'ready')
+  }
+  expect(errors).toEqual([])
+})
+
+test('galería opcional, celda de cobre y apertura de otra colección en modo avión', async ({
+  page,
+  context,
+}) => {
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  await page.locator('#atom-29').click()
+  await expect(page.locator('dialog')).toContainText('Metal de tono rojizo')
+  await button(page, 'Galería').click()
+  await page.locator('summary').filter({ hasText: 'Celda cristalina' }).click()
+  await expect(page.locator('.gallery svg[role=img] circle')).toHaveCount(14)
+  await page.getByRole('slider', { name: /Girar/ }).press('ArrowRight')
+  await expect(page.locator('.gallery')).toContainText('31°')
+  await page.locator('summary').filter({ hasText: 'Fotos sin conexión' }).click()
+  await page.getByRole('button', { name: /Guardar galería/ }).click()
+  await expect(page.locator('.gallery [role=status]')).toContainText('Galería disponible', {
+    timeout: 40000,
+  })
+  await context.setOffline(true)
+  await page.getByLabel('Galería del elemento').selectOption('79')
+  await expect
+    .poll(() => page.locator('.photo').evaluate((e: HTMLImageElement) => e.naturalWidth))
+    .toBeGreaterThan(0)
+  await context.setOffline(false)
+})

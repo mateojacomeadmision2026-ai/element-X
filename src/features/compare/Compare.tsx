@@ -17,6 +17,8 @@ export default function Compare({ selection, select, open }: Props) {
     ['Configuración', ...items.map((e) => configuration(e))],
     ['Estado a 25 °C · 1 atm', ...items.map((e) => e.state)],
     ['Oxidación', ...items.map((e) => e.oxidation ?? '—')],
+    ['Red cristalina', ...items.map((e) => e.crystal?.kind ?? '—')],
+    ['Magnetismo', ...items.map((e) => e.magnetic ?? '—')],
     ...metrics.map((m) => [
       properties[m][0] + ' (' + properties[m][1] + ')',
       ...items.map((e) => (m === 'mass' ? massLabel(e) : num(e[m]))),
@@ -108,7 +110,7 @@ export default function Compare({ selection, select, open }: Props) {
               </div>
             ))}
           </div>
-          {items.length === 2 && a != null && b != null && (
+          {items.length === 2 && a != null && b != null && key !== 'mohs' && (
             <p>
               Diferencia absoluta de {num(Math.abs(b - a))} {properties[key][1]}.
               {key !== 'electronegativity' &&
@@ -145,7 +147,8 @@ export default function Compare({ selection, select, open }: Props) {
           </div>
           <p>
             «—» indica ausencia de datos. Los enteros entre corchetes son números másicos y se excluyen
-            del gráfico de pesos. {properties.density[2]} Transiciones a 1 atm y conductividad a 25 °C.
+            del gráfico de pesos. {properties.density[2]} Transiciones a 1 atm y conductividad térmica a
+            25 °C.
           </p>
         </>
       )}

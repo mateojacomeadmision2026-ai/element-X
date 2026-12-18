@@ -1,6 +1,6 @@
-# Resultados de verificación · 0.2
+# Resultados de verificación · 0.3
 
-**103 pruebas unitarias y 39 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
+**212 pruebas unitarias y 51 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
 
 ## Entorno
 
@@ -9,8 +9,8 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 | Control | Evidencia |
 | --- | --- |
 | Compilación | TypeScript estricto y Vite completados. Artefacto estático con manifest, iconos y caché de versión. |
-| Motor y almacenamiento | Vitest, seis archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
-| Navegadores | Trece casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
+| Motor y almacenamiento | Vitest, ocho archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
+| Navegadores | Diecisiete casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
 | Sin red | En cada motor, recarga en /element-x/ sin red, apertura de la ficha de Cu, cálculo de H₂O y en un segundo recorrido apertura de Orbitales con comparación, cambio de n y funcionamiento del worker sin haber cargado esos módulos antes de desconectar. |
 | Actualización | Prueba de la versión 0.1. En servidor estático local bajo /element-X/ se cambió el identificador del service worker en una copia de prueba. Se comprobó instalación en espera, activación tras cerrar la página, eliminación de la caché anterior y conservación del favorito O en Chromium. |
 | Gráficos | Chromium con SwiftShader. Se probó rotación comparando capturas, sustitución de isótopo, carga, perfiles, núcleo y diez cambios de elemento con un lienzo activo. La prueba en otros motores valida la alternativa 2D cuando WebGL no está disponible, como ocurrió en Firefox. |
@@ -22,6 +22,15 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 Se comprobó selección táctil, apertura de la ficha y ausencia de desbordamiento horizontal exterior en 320 × 568, 375 × 667, 390 × 844, 430 × 932, 768 × 1024, 820 × 1180, 1180 × 820, 1024 × 1366, 1366 × 768, 1440 × 900 y 1920 × 1080.
 
 El flujo de Orbitales se comprobó también a 1180 × 820, 820 × 1180, 390 × 844 y 320 × 568. La prueba de rendimiento independiente ejecutó dos rondas de 16 elementos y dos rondas de 16 orbitales. Se verificó que al quedar en reposo no se generaran cuadros adicionales. La mejora posterior del giro usa un subconjunto de los vértices mientras se arrastra. La prueba de rendimiento comprueba la restauración de la geometría al terminar el gesto. Tras este último ajuste se repitieron los nueve recorridos que afectan a fichas, orbitales y WebGL, todos superados.
+
+## Comprobaciones de 0.3
+
+- Las 89 entradas se regeneraron en Python con RDKit 2025.09.6 y las referencias de PubChem. Se comprobaron las claves InChIKey, la conectividad, la fórmula y las coordenadas. Una prueba adicional local exportó el conjunto completo al formato SDF del editor y leyó los 89 registros con RDKit sin saneamiento automático. Tras actualizar las propiedades con validación no estricta, las 89 claves coincidieron con las de referencia.
+- Las pruebas comprueban los diez casos VSEPR, el ángulo del agua, las fórmulas convencionales, las cargas y los límites de valencia. Cubren duplicados de enlaces, superposición, archivos defectuosos, historial y conectividad tras eliminar sitios.
+- Se comprobaron las huellas SHA-256, tamaños, cabeceras JPEG y créditos del conjunto de 115 archivos, además de los recuentos de materiales y huecos. En los tres motores se leyó una foto vista previamente sin red y se pasó desde la colección de oxígeno al modelo de agua. En una sesión distinta se descargó la galería completa a demanda y se abrió una muestra de oro sin conexión.
+- Los tres navegadores recorrieron la edición de eteno, el rechazo por valencia, deshacer y rehacer, la copia persistida, duplicación, exportación SDF, intercambio JSON, Lewis y separación de fragmentos. Se probaron la búsqueda de glucosa y las diez formas VSEPR. La ventana del editor se revisó en 320 × 568, 390 × 844, 820 × 1180 y 1180 × 820, sin desbordamiento horizontal.
+- Chromium probó selección de un átomo en el lienzo, perfiles, representaciones 3D, conservación de contexto al cambiar de molécula, pérdida forzada, diagrama de reserva y creación de un nuevo visor. WebKit y Firefox probaron la denegación de WebGL. Se desplazaron los controles del visor al pie en anchos estrechos para no tapar posiciones de la molécula. [Captura](images/moleculas.png).
+- Los resultados de rendimiento de Atlas y Orbitales en 0.2 son históricos. Las mediciones nuevas de 0.3 se centran en el constructor molecular. Permanecen pendientes Safari y hardware Apple reales.
 
 ## Incidencias corregidas en 0.2
 

@@ -1,4 +1,38 @@
-# Rendimiento · entrega 0.2
+# Rendimiento · entrega 0.3
+
+## Constructor molecular
+
+Medición local de la compilación de producción con `node scripts/profile-molecules.mjs http://127.0.0.1:3000/`. Playwright, Chromium 161, Linux, SwiftShader, 1180 × 820 CSS, razón de píxeles 2 y tacto emulado. Se simula un arrastre con eventos de puntero durante 3,1 s. El contador usa llamadas WebGL desde JavaScript. No mide la presentación física de cada fotograma. Estos datos no permiten certificar el rendimiento de Safari ni de la GPU del A16.
+
+| Escenario | Resultado observado |
+| --- | --- |
+| Cafeína | 24 átomos, 3 llamadas y 872 triángulos. Lienzo de 1208 × 745 en reposo. |
+| Dos series de 8 modelos | 1 contexto. En ambas rondas se contaron 15 buffers, 3 programas, 3 objetos de vértices y 4 texturas. |
+| Sacarosa al girar en Automática | 45 átomos. 792 × 489, 3 llamadas, 1322 triángulos y 178 cuadros registrados. Media de 57,2 FPS, mediana de intervalo 16,7 ms y p95 de 21,3 ms. |
+| Al soltar | Vuelta a 1208 × 745. Sin dibujos adicionales durante dos ventanas de 1,2 s en reposo, antes y después del giro. |
+| Al cerrar | Cero buffers, programas y objetos de vértices en el contador. Cuatro texturas internas registradas sin borrado explícito. Se solicita la pérdida del contexto. El contador no mide la memoria física recuperada por el controlador. |
+
+En dos mediciones de desarrollo previas con el mismo ejemplo se observaron 49,6 FPS sin reducción durante el gesto y 54,2 FPS con resolución variable. La carga del equipo y las versiones no fueron idénticas. Son observaciones breves y no una aceleración garantizada. El cambio de 1208 × 745 a 792 × 489 reduce en torno al 57 % los píxeles de dibujo. En la ronda final se registraron siete tareas de más de 50 ms desde la apertura hasta el cierre. La más larga duró 126 ms. Queda por separar el coste del navegador, los datos y la compilación gráfica.
+
+La calidad Automática admite hasta 1 100 000 píxeles y DPR 1,6 en reposo. Durante la interacción se limita a 410 000 y 1,05. Si el intervalo medio de 12 muestras supera 33,3 ms, se reduce a 275 000 y 0,9 durante ese gesto. Ahorro limita a 330 000 y 1, Equilibrada a 680 000 y 1,35, Alta a 1 250 000 y 1,8. El presupuesto afecta al lienzo 3D. Las etiquetas usan HTML y los diagramas, SVG.
+
+## Tamaño de producción 0.3
+
+148 archivos y 11 308 863 bytes sin compresión. El núcleo ocupa 1 447 105 bytes, incluidos el service worker y 32 recursos en precaché. Las fotos opcionales suman 9 861 758 bytes. La tabla no crea contextos WebGL.
+
+| Recurso | kB | kB gzip |
+| --- | ---: | ---: |
+| Entrada JS | 352,62 | 101,45 |
+| Ficha | 89,40 | 22,96 |
+| Galería | 18,90 | 6,20 |
+| Catálogo de estructuras | 77,13 | 26,05 |
+| Constructor | 33,20 | 13,11 |
+| Estilos del constructor | 8,19 | 2,52 |
+| Escena molecular | 5,18 | 2,62 |
+| Motor y OrbitControls compartidos | 571,76 | 139,68 |
+
+## Histórico de la entrega 0.2
+
 
 ## Tamaños de producción
 

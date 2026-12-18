@@ -1,4 +1,4 @@
-# Arquitectura · 0.2
+# Arquitectura · 0.3
 
 La entrada de Vite carga React y la hoja de estilos. La tabla se renderiza con HTML y CSS Grid. El esquema del elemento es SVG. La interfaz de navegación usa fragmentos de URL, por ejemplo `#ficha/26` y `#atlas/8`. La recarga solicita el mismo documento al servidor, incluso si el despliegue está en un subdirectorio.
 
@@ -27,6 +27,18 @@ Ahorro, Equilibrada y Alta limitan la razón de píxeles a 1, 1,5 y 2 y el lienz
 `viewer.ts` importa Three.js bajo demanda. Dibuja únicamente al recibir cambios y agrupa eventos de rotación por fotograma. Hay un único contexto con dos regiones de dibujo en comparación. El tamaño máximo es 1 150 000 píxeles con razón de píxeles hasta 1,7. Durante el arrastre se dibujan hasta 6000 vértices de la misma isosuperficie con un índice reducido y hasta 4000 muestras de la nube por modelo. Se comparten los atributos de posición y fase con la malla de detalle. Al terminar se repone el modelo completo. Los modelos se encuadran según su propio radio de referencia. La gráfica radial conserva una escala común entre ambas curvas. Los datos de puntos y malla se reutilizan al cambiar la opacidad, los cortes y la cantidad visible.
 
 Ambos visores atienden la pérdida y restauración de WebGL. Si el contexto falta o no regresa en cinco segundos, el atlas ofrece el esquema SVG y el laboratorio proyecta los puntos sobre Canvas 2D. Al salir se cancelan animaciones y observadores y se liberan recursos. La PWA incluye el worker y los módulos gráficos en la caché estática.
+
+## Materiales, galería y caché
+
+`materials.json` se une a los 118 registros por símbolo para los mapas y la comparación. Galería importa su índice y el catálogo de moléculas bajo demanda. Las proyecciones cristalinas se calculan en SVG. El paquete estático contiene los créditos y sus huellas. El precache excluye `gallery/`. El service worker intenta guardar cada respuesta local de imagen correcta y tolera falta de cuota. La descarga completa comprueba la caché tras cada archivo y reutiliza las respuestas guardadas.
+
+## Constructor molecular
+
+`#moleculas` abre cafeína. `#moleculas/962` carga agua por CID. El catálogo se incluye en el artefacto. Cada sitio registra símbolo, carga, posición tridimensional en Å y posición independiente del diagrama. Cada enlace une dos índices con orden entero. `graph.ts` valida el grafo, calcula propiedades y clasifica el entorno local. `edit.ts` añade átomos, mantiene 40 pasos de historial, decodifica copias y serializa SDF V2000.
+
+Builder gestiona el modelo en memoria. Cada guardado escribe una copia independiente mediante idb-keyval en la base `element-x-molecules`, almacén `structures` de versión inicial. Las copias del perfil anterior siguen siendo válidas. Importar modelos valida nombre, tamaño, estructura y valores, elimina campos desconocidos y descarta el CID. La ruta no serializa el trabajo en curso.
+
+Stage conecta los diagramas SVG y una escena WebGL 2 bajo demanda. Los cambios de cámara y grafo se agrupan en requestAnimationFrame. Se reutilizan mallas instanciadas y se proyectan los centros para detectar toques en las esferas. La escena conserva el contexto al cambiar de modelo. Si se pierde, se ofrece el diagrama editable y se puede crear un contexto nuevo sin perder el grafo. El desmontaje cancela los fotogramas, desactiva observadores y eventos, libera mallas y materiales y cierra el contexto.
 
 ## Extensión
 

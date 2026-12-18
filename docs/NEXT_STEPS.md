@@ -1,9 +1,9 @@
-# Cómo retomar desde 0.2
+# Cómo retomar desde 0.3
 
-1. Leer SPECIFICATION.md, ROADMAP.md, PROGRESS.md, DECISIONS.md, KNOWN_ISSUES.md y TEST_RESULTS.md. Comprobar `git status`, `git log -4 --oneline`, `npm ci`, `npm test` y `npm run build`. Usar [TESTING](TESTING.md) para navegadores y mediciones.
-2. La siguiente tarea local del visor es atribuir las tareas largas al abrir Three.js y medir la latencia entre soltar el gesto y recuperar el detalle. Usar `scripts/profile.mjs` con el arrastre repetible de 4f y 5f como línea base y agregar trazas de CPU. Mantener la restitución de detalle al soltar y las pruebas de nodos, fase y normalización.
-3. En el iPad A16 físico, cuando esté disponible, probar Safari y la app instalada según TESTING. Verificar batería, calentamiento, retorno desde segundo plano, memoria, cambio de orientación, tacto y caché. Conservar separado el resultado de SwiftShader.
-4. En las fichas, ampliar procedencia primaria, historia y aplicaciones por isótopo. Priorizar conductividad eléctrica y estructura cristalina con temperatura, fase y alótropo explícitos. Preparar galería solo con archivos de licencia verificable. No rellenar ausencias con ceros.
-5. Completar capturas y pantalla completa en ambos visores. Después, iniciar el grafo de enlaces de la fase 5 con validación de valencia y cargas formales. Los símbolos de Lewis atómicos actuales no resuelven la estructura molecular.
+1. Leer [especificación](SPECIFICATION.md), [plan](ROADMAP.md), [avance](PROGRESS.md), [decisiones](DECISIONS.md), [límites](KNOWN_ISSUES.md) y [resultados](TEST_RESULTS.md). Verificar `git status`, `git log -4 --oneline`, `npm ci`, `npm test` y `npm run build`. La rama de continuidad es main.
+2. Para la fase 5, partir de `src/chemistry/molecules` y abordar la sección 11. Preparar la explicación paso a paso de Lewis con conteo, carga formal, excepciones y resonancia. Si la fórmula admite varias conectividades, pedir elegir la estructura. Comenzar con ejemplos contrastados y mantener separados los sólidos iónicos. Añadir unidades fórmula y redes periódicas con datos cristalográficos.
+3. Ampliar las fichas con reactividad, historia y usos por isótopo. Revisar metadatos primarios, temperatura y alótropo de cada nueva propiedad. Priorizar micrografías con autor, condiciones, escala y licencia explícitos. Mantener los huecos de cobertura mientras falte evidencia.
+4. Ejecutar [el protocolo en iPad A16](TESTING.md) en Safari y en la app instalada. Registrar rotación y cambio de perfil en sacarosa, selección por toque, memoria, batería, temperatura, modo avión y vuelta desde segundo plano. Documentar la versión de iPadOS y mantener los resultados separados de SwiftShader.
+5. Medir el coste de cargar Three.js y la latencia al recuperar el detalle. Revisar persistencia de borradores y copias, distribución de diagramas 2D grandes, capturas y controles a pantalla completa en Atlas y Orbitales. Volver a probar los tres motores.
 
-La versión 0.2 está en la rama main. No hay publicación pública automática. Las instrucciones de instalación y distribución están en README.md y DEPLOYMENT.md.
+Las instrucciones de instalación y distribución se encuentran en [README](../README.md) y [DEPLOYMENT](DEPLOYMENT.md). No hay publicación pública automática.

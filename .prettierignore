@@ -5,3 +5,5 @@ docs/SPECIFICATION.md
 src/data/elements.json
 package-lock.json
 src/data/science.json
+src/data/molecules.json
+src/data/gallery.json

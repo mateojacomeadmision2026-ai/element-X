@@ -31,6 +31,10 @@ export default function SettingsPane({
         {profile.favorites.length} {profile.favorites.length === 1 ? 'favorito' : 'favoritos'} ·{' '}
         {profile.recent.length} elementos consultados · {profile.history.length} fórmulas guardadas
       </p>
+      <p>
+        Estos controles gestionan el perfil. Las moléculas se guardan aparte. Puedes exportarlas en
+        Moléculas → Archivo y eliminarlas desde Biblioteca.
+      </p>
       <div className="row chips">
         <button
           className="primary"
@@ -65,7 +69,7 @@ export default function SettingsPane({
         <button
           className="subtle"
           onClick={() => {
-            if (confirm('¿Borrar todos los datos de ELEMENT X en este dispositivo?')) {
+            if (confirm('¿Restablecer preferencias, favoritos e historiales en este dispositivo?')) {
               patch(defaults)
               notify('Datos restablecidos.')
             }

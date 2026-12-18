@@ -50,6 +50,16 @@ export const properties = {
     'W/(m·K)',
     'A 25 °C. La plata conduce muy bien. La estructura importa, incluso entre alótropos de carbono.',
   ],
+  conductivity: [
+    'Conductividad eléctrica',
+    'MS/m',
+    'A 293 K. Se obtiene al invertir la resistividad del sólido. La pureza y la temperatura influyen.',
+  ],
+  mohs: [
+    'Dureza de Mohs',
+    'Mohs',
+    'Escala ordinal de resistencia al rayado. Para el carbono se toma el grafito. El diamante alcanza 10. Las distancias entre números no representan diferencias físicas proporcionales.',
+  ],
   crust: [
     'Abundancia en la corteza',
     'mg/kg',
@@ -111,6 +121,22 @@ export const sources: Record<DetailMetric, Source> = {
     conditions: 'Materiales terrestres normales. Valor adimensional.',
     status: 'Peso estándar abreviado',
   },
+  conductivity: {
+    reference: 'CRC Handbook, 84.ª ed.',
+    version: 'Tabla de resistividades',
+    url: 'https://en.wikipedia.org/w/index.php?oldid=1292265395',
+    conditions:
+      'Sólido a 293 K (≈ 20 °C). Conductividad σ = 1/ρ. Puede variar con la pureza y la microestructura.',
+    status: 'Calculada a partir de la columna CRC',
+  },
+  mohs: {
+    reference: 'Dureza al rayado',
+    version: 'Tabla de durezas',
+    url: 'https://en.wikipedia.org/w/index.php?oldid=1293085229',
+    conditions:
+      'Escala ordinal para sólidos. Temperatura y preparación de la muestra sin especificar. El valor depende de la forma del material.',
+    status: 'Recopilación tabulada',
+  },
   density: source(
     'CRC',
     'Sólidos y líquidos cerca de 295 K. Para gases se usa el modelo ideal a 298,15 K y 101,325 kPa.',
@@ -170,6 +196,9 @@ export function provenance(e: Atom, key: DetailMetric, value: number | null) {
     conditions += ' Sin peso estándar. Se indica un isótopo en General.'
   if ((transition || key === 'density') && (e.z === 85 || e.z === 87 || e.z >= 99))
     conditions += ' Se excluyen estimaciones para este elemento.'
+  if (key === 'conductivity' && e.rho !== null)
+    conditions += ' Resistividad tabulada de ' + num(e.rho) + ' nΩ·m.'
+  if (key === 'mohs' && e.z === 6) conditions += ' Se usa grafito (0,5). El diamante alcanza 10.'
   const status =
     value === null
       ? 'Sin valor en la selección'

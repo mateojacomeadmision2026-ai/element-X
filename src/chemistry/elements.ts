@@ -1,3 +1,4 @@
+import materials from '../data/materials.json'
 import data from '../data/elements.json'
 
 export const families = [
@@ -56,9 +57,17 @@ const aliases: Record<string, string> = {
 }
 export const elements = data.map((e) => {
   const familyId = family(e)
+  const { rho, mohs, crystal, magnetic } = materials[e.symbol as keyof typeof materials]
+  // ρ en nΩ·m. σ = 1/ρ, en MS/m. Se muestran tres cifras significativas como máximo.
+  const conductivity = rho === null ? null : Number((1000 / rho).toPrecision(3))
   return {
     ...e,
     familyId,
+    rho,
+    mohs,
+    crystal,
+    magnetic,
+    conductivity,
     search: normalize([e.name, e.english, aliases[e.z]].join(' ')),
     isotope: e.isotopes.reduce((a, b) => ((b.abundance ?? 0) > (a.abundance ?? 0) ? b : a)),
   }

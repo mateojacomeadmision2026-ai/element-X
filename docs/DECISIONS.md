@@ -14,3 +14,10 @@
 - Se usa un modelo de hidrógeno no relativista. Las fichas enlazan al análogo hidrogenoide del subnivel. El espín se explora sin cambiar la densidad. Los orbitales reales tienen una orientación espacial definida y pueden combinar dos valores de m.
 - El atlas mantiene la misma cámara, calidad, estado de pausa y recursos al cambiar de elemento. Se reinician carga, isótopo y selección de capa. El límite de instancias se comprueba frente a los datos. La comparación de orbitales conserva como máximo dos modelos visibles.
 - Las pruebas de navegador fuerzan pérdida de contexto en Chromium y denegación de WebGL en los otros motores. Los perfiles usan el rendimiento observado. No se identifica el hardware según la cadena del navegador.
+
+## Entrega 0.3
+
+- La biblioteca incluye estructuras individuales verificadas por CID. La elección de cafeína como modelo inicial muestra enlaces múltiples y cuatro tipos de átomos. El modelo personal pierde la atribución de referencia al cambiar la estructura, al copiar o al importar. Deshacer puede restaurar el original.
+- Se optó por validar la biblioteca con RDKit durante la preparación y reutilizar en el navegador los cálculos de masa y composición. No se añadió una dependencia de ejecución. Las reglas de valencia se limitan a un conjunto explícito de 13 elementos.
+- Se usa un único contexto WebGL para el constructor, con esferas analíticas, varillas instanciadas y una marca de selección. Los diagramas SVG pueden usarse sin WebGL. Los perfiles controlan el presupuesto de píxeles y permiten priorizar consumo o detalle.
+- La galería usa un paquete opcional por su coste de almacenamiento. Los modelos, datos y créditos están incluidos en el núcleo offline. Las copias personales se gestionan desde el editor y están separadas del perfil.

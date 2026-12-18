@@ -32,6 +32,24 @@ export default function Guide() {
         En el Atlas 3D, el botón Rendimiento muestra los FPS durante la animación, el tamaño real del
         lienzo y las llamadas de dibujo. Solo núcleo permite explorar el corte y la transparencia.
       </p>
+      <h3>Moléculas y galerías</h3>
+      <p>
+        En Moléculas abre Biblioteca y elige VSEPR para explorar diez formas. Toca un átomo para estudiar
+        su entorno. Con Nuevo, añade C y pulsa Completar H para crear metano. Guarda antes de salir.
+        Archivo permite intercambiar un modelo en JSON o exportar SDF.
+      </p>
+      <p>
+        Las fotos acreditadas proceden de{' '}
+        <a href="https://images-of-elements.com/" target="_blank" rel="noreferrer">
+          Images of Chemical Elements
+        </a>
+        . Se descargan al abrirlas. La sección Galería permite guardarlas todas con conexión. Consulta
+        los{' '}
+        <a href="./gallery-credits.txt" target="_blank" rel="noreferrer">
+          créditos por archivo
+        </a>
+        .
+      </p>
       <h3>Convenciones y fuentes</h3>
       <p>
         Se sitúan La y Ac en el grupo 3 y se separan las series 57–71 y 89–103. Otros esquemas colocan Lu

@@ -40,7 +40,10 @@ export function Facts({ rows }: { rows: string[][] }) {
   )
 }
 const groups: [string, DetailMetric[]][] = [
-  ['Propiedades físicas', ['density', 'melting', 'boiling', 'heat', 'thermal', 'crust']],
+  [
+    'Propiedades físicas',
+    ['density', 'melting', 'boiling', 'heat', 'thermal', 'conductivity', 'mohs', 'crust'],
+  ],
   [
     'Propiedades atómicas y químicas',
     ['mass', 'electronegativity', 'radius', 'covalent', 'ionization', 'affinity'],
@@ -79,6 +82,67 @@ export function Properties({ e }: { e: Atom }) {
           })}
         </section>
       ))}
+      <h3>Estructura y magnetismo</h3>
+      <details className="scientific">
+        <summary>
+          <span>Estructura cristalina</span>
+          <b>{e.crystal?.kind ?? 'Sin datos'}</b>
+        </summary>
+        {e.crystal ? (
+          <>
+            <p>
+              {e.crystal.phase ?? 'Fase sólida de referencia'} · Grupo espacial n.º {e.crystal.group}.
+              Parámetros de la celda en picómetros.
+            </p>
+            <div className="lattice">
+              {e.crystal.cell.map((v, i) => (
+                <span key={i}>
+                  {'abc'[i]} = {num(v)}
+                </span>
+              ))}
+            </div>
+            <p>
+              La tabla de referencia no precisa la temperatura de cada medida. Una misma sustancia puede
+              adoptar distintas fases.
+            </p>
+            <a
+              href={'https://www.webelements.com/' + e.crystal.slug + '/crystal_structure.html'}
+              target="_blank"
+              rel="noreferrer"
+            >
+              WebElements · {e.english} ↗
+            </a>
+          </>
+        ) : (
+          <p>No se ha seleccionado una fase cristalina con parámetros fiables para esta ficha.</p>
+        )}
+      </details>
+      <details className="scientific">
+        <summary>
+          <span>Magnetismo</span>
+          <b>{e.magnetic ?? 'Sin datos'}</b>
+        </summary>
+        <p>
+          {e.magnetic === 'Ferromagnético'
+            ? 'Los momentos magnéticos pueden alinearse en dominios y conservar una magnetización.'
+            : e.magnetic === 'Antiferromagnético'
+              ? 'Los momentos vecinos pueden ordenarse en sentidos opuestos.'
+              : e.magnetic === 'Paramagnético'
+                ? 'La muestra es atraída débilmente por un campo magnético.'
+                : e.magnetic === 'Diamagnético'
+                  ? 'La muestra responde con una magnetización débil opuesta al campo aplicado.'
+                  : 'Sin clasificación seleccionada.'}{' '}
+          La fase, la temperatura y el entorno químico pueden cambiar esta respuesta. La fuente no indica
+          una temperatura individual.
+        </p>
+        <a
+          href="https://periodictable.com/Properties/A/MagneticType.html"
+          target="_blank"
+          rel="noreferrer"
+        >
+          PeriodicTable.com · Magnetic Type ↗
+        </a>
+      </details>
       <h3>Ionizaciones sucesivas</h3>
       {extra.energies.length ? (
         <>

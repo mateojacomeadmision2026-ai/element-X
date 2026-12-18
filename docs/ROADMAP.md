@@ -19,6 +19,6 @@ La [especificación v1](SPECIFICATION.md) es la referencia completa. En cada ent
 | 12 | Auditar exactitud, accesibilidad, estrés, presupuestos y compatibilidad, incluida prueba física en iPad A16. | 22–23, 25–27, 30 |
 | 13 | Probar artefacto estático y subrutas. Documentar Pages y Cloudflare, comprobar despliegue autorizado e informar resultados. | 31–34 |
 
-El hito 0.2 amplía las fases 2, 3 y 4 con fichas, práctica y visores. La fase 4 sigue abierta hasta validar el rendimiento físico y los controles pendientes.
+El hito 0.3 amplía las fases 2, 3 y 11 e implementa el editor y la biblioteca de la fase 5. Quedan el generador progresivo de Lewis, resonancia y redes iónicas. La fase 4 sigue abierta hasta validar el rendimiento físico y los controles pendientes.
 
 La instalación, pruebas y distribución se adelantan cuando sirven para validar una entrega parcial. Los estados y pendientes concretos viven en [PROGRESS](PROGRESS.md).

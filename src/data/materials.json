@@ -1,0 +1,1088 @@
+{
+  "H": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "He": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "Li": {
+    "rho": 92.8,
+    "mohs": 0.6,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [351.0, 351.0, 351.0],
+      "phase": null,
+      "slug": "lithium"
+    }
+  },
+  "Be": {
+    "rho": 35.6,
+    "mohs": 5.5,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [228.58, 228.58, 358.43],
+      "phase": null,
+      "slug": "beryllium"
+    }
+  },
+  "B": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "C": {
+    "rho": null,
+    "mohs": 0.5,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal en capas",
+      "cell": [246.4, 246.4, 671.1],
+      "phase": "Grafito",
+      "slug": "carbon"
+    }
+  },
+  "N": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "O": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": null
+  },
+  "F": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Ne": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "Na": {
+    "rho": 47.7,
+    "mohs": 0.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [429.06, 429.06, 429.06],
+      "phase": null,
+      "slug": "sodium"
+    }
+  },
+  "Mg": {
+    "rho": 43.9,
+    "mohs": 2.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [320.94, 320.94, 521.08],
+      "phase": null,
+      "slug": "magnesium"
+    }
+  },
+  "Al": {
+    "rho": 26.5,
+    "mohs": 2.75,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [404.95, 404.95, 404.95],
+      "phase": null,
+      "slug": "aluminium"
+    }
+  },
+  "Si": {
+    "rho": null,
+    "mohs": 6.5,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 227,
+      "kind": "Cúbica tipo diamante",
+      "cell": [543.09, 543.09, 543.09],
+      "phase": "Silicio cristalino",
+      "slug": "silicon"
+    }
+  },
+  "P": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "S": {
+    "rho": null,
+    "mohs": 2.0,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 70,
+      "kind": "Ortorrómbica",
+      "cell": [1043.7, 1284.5, 2436.9],
+      "phase": "Azufre α",
+      "slug": "sulfur"
+    }
+  },
+  "Cl": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "Ar": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "K": {
+    "rho": 72.0,
+    "mohs": 0.4,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [532.8, 532.8, 532.8],
+      "phase": null,
+      "slug": "potassium"
+    }
+  },
+  "Ca": {
+    "rho": 33.6,
+    "mohs": 1.75,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [558.84, 558.84, 558.84],
+      "phase": null,
+      "slug": "calcium"
+    }
+  },
+  "Sc": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [330.9, 330.9, 527.33],
+      "phase": null,
+      "slug": "scandium"
+    }
+  },
+  "Ti": {
+    "rho": null,
+    "mohs": 6.0,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [295.08, 295.08, 468.55],
+      "phase": "Titanio α",
+      "slug": "titanium"
+    }
+  },
+  "V": {
+    "rho": 197.0,
+    "mohs": 7.0,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [303.0, 303.0, 303.0],
+      "phase": null,
+      "slug": "vanadium"
+    }
+  },
+  "Cr": {
+    "rho": 125.0,
+    "mohs": 8.5,
+    "magnetic": "Antiferromagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [291.0, 291.0, 291.0],
+      "phase": null,
+      "slug": "chromium"
+    }
+  },
+  "Mn": {
+    "rho": 1440.0,
+    "mohs": 6.0,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 217,
+      "kind": "Cúbica compleja",
+      "cell": [891.25, 891.25, 891.25],
+      "phase": "Manganeso α",
+      "slug": "manganese"
+    }
+  },
+  "Fe": {
+    "rho": 96.1,
+    "mohs": 4.0,
+    "magnetic": "Ferromagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [286.65, 286.65, 286.65],
+      "phase": "Hierro α",
+      "slug": "iron"
+    }
+  },
+  "Co": {
+    "rho": null,
+    "mohs": 5.0,
+    "magnetic": "Ferromagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [250.71, 250.71, 406.95],
+      "phase": "Cobalto hexagonal",
+      "slug": "cobalt"
+    }
+  },
+  "Ni": {
+    "rho": 69.3,
+    "mohs": 4.0,
+    "magnetic": "Ferromagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [352.4, 352.4, 352.4],
+      "phase": null,
+      "slug": "nickel"
+    }
+  },
+  "Cu": {
+    "rho": 16.78,
+    "mohs": 3.0,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [361.49, 361.49, 361.49],
+      "phase": null,
+      "slug": "copper"
+    }
+  },
+  "Zn": {
+    "rho": 59.0,
+    "mohs": 2.5,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [266.49, 266.49, 494.68],
+      "phase": null,
+      "slug": "zinc"
+    }
+  },
+  "Ga": {
+    "rho": null,
+    "mohs": 1.5,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 64,
+      "kind": "Ortorrómbica",
+      "cell": [451.97, 766.33, 452.6],
+      "phase": "Galio α",
+      "slug": "gallium"
+    }
+  },
+  "Ge": {
+    "rho": null,
+    "mohs": 6.0,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "As": {
+    "rho": null,
+    "mohs": 3.5,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 166,
+      "kind": "Romboédrica",
+      "cell": [375.98, 375.98, 1054.75],
+      "phase": "Arsénico gris",
+      "slug": "arsenic"
+    }
+  },
+  "Se": {
+    "rho": null,
+    "mohs": 2.0,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "Br": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "Kr": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "Rb": {
+    "rho": 128.0,
+    "mohs": 0.3,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [558.5, 558.5, 558.5],
+      "phase": null,
+      "slug": "rubidium"
+    }
+  },
+  "Sr": {
+    "rho": 132.0,
+    "mohs": 1.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [608.49, 608.49, 608.49],
+      "phase": null,
+      "slug": "strontium"
+    }
+  },
+  "Y": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [364.74, 364.74, 573.06],
+      "phase": null,
+      "slug": "yttrium"
+    }
+  },
+  "Zr": {
+    "rho": 421.0,
+    "mohs": 5.0,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [323.2, 323.2, 514.7],
+      "phase": "Circonio α",
+      "slug": "zirconium"
+    }
+  },
+  "Nb": {
+    "rho": null,
+    "mohs": 6.0,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [330.04, 330.04, 330.04],
+      "phase": null,
+      "slug": "niobium"
+    }
+  },
+  "Mo": {
+    "rho": 53.4,
+    "mohs": 5.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [314.7, 314.7, 314.7],
+      "phase": null,
+      "slug": "molybdenum"
+    }
+  },
+  "Tc": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": null
+  },
+  "Ru": {
+    "rho": null,
+    "mohs": 6.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [270.59, 270.59, 428.15],
+      "phase": null,
+      "slug": "ruthenium"
+    }
+  },
+  "Rh": {
+    "rho": null,
+    "mohs": 6.0,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [380.34, 380.34, 380.34],
+      "phase": null,
+      "slug": "rhodium"
+    }
+  },
+  "Pd": {
+    "rho": 105.4,
+    "mohs": 4.75,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [389.07, 389.07, 389.07],
+      "phase": null,
+      "slug": "palladium"
+    }
+  },
+  "Ag": {
+    "rho": 15.87,
+    "mohs": 2.5,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [408.53, 408.53, 408.53],
+      "phase": null,
+      "slug": "silver"
+    }
+  },
+  "Cd": {
+    "rho": null,
+    "mohs": 2.0,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [297.94, 297.94, 561.86],
+      "phase": null,
+      "slug": "cadmium"
+    }
+  },
+  "In": {
+    "rho": null,
+    "mohs": 1.2,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 139,
+      "kind": "Tetragonal",
+      "cell": [325.23, 325.23, 494.61],
+      "phase": null,
+      "slug": "indium"
+    }
+  },
+  "Sn": {
+    "rho": null,
+    "mohs": 1.5,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 141,
+      "kind": "Tetragonal",
+      "cell": [583.18, 583.18, 318.19],
+      "phase": "Estaño blanco (β)",
+      "slug": "tin"
+    }
+  },
+  "Sb": {
+    "rho": null,
+    "mohs": 3.0,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 166,
+      "kind": "Romboédrica",
+      "cell": [430.7, 430.7, 1127.3],
+      "phase": "Antimonio gris",
+      "slug": "antimony"
+    }
+  },
+  "Te": {
+    "rho": null,
+    "mohs": 2.25,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 152,
+      "kind": "Trigonal",
+      "cell": [445.72, 445.72, 592.9],
+      "phase": null,
+      "slug": "tellurium"
+    }
+  },
+  "I": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 64,
+      "kind": "Ortorrómbica",
+      "cell": [718.02, 471.02, 981.03],
+      "phase": null,
+      "slug": "iodine"
+    }
+  },
+  "Xe": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "Cs": {
+    "rho": 205.0,
+    "mohs": 0.2,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [614.1, 614.1, 614.1],
+      "phase": null,
+      "slug": "caesium"
+    }
+  },
+  "Ba": {
+    "rho": 332.0,
+    "mohs": 1.25,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [502.8, 502.8, 502.8],
+      "phase": null,
+      "slug": "barium"
+    }
+  },
+  "La": {
+    "rho": null,
+    "mohs": 2.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta doble",
+      "cell": [377.2, 377.2, 1214.4],
+      "phase": "Lantano α",
+      "slug": "lanthanum"
+    }
+  },
+  "Ce": {
+    "rho": null,
+    "mohs": 2.5,
+    "magnetic": "Paramagnético",
+    "crystal": null
+  },
+  "Pr": {
+    "rho": null,
+    "mohs": 1.6,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta doble",
+      "cell": [367.25, 367.25, 1183.54],
+      "phase": null,
+      "slug": "praseodymium"
+    }
+  },
+  "Nd": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta doble",
+      "cell": [365.8, 365.8, 1179.9],
+      "phase": null,
+      "slug": "neodymium"
+    }
+  },
+  "Pm": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Sm": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": null
+  },
+  "Eu": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [458.1, 458.1, 458.1],
+      "phase": null,
+      "slug": "europium"
+    }
+  },
+  "Gd": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [363.6, 363.6, 578.26],
+      "phase": null,
+      "slug": "gadolinium"
+    }
+  },
+  "Tb": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [360.1, 360.1, 569.36],
+      "phase": null,
+      "slug": "terbium"
+    }
+  },
+  "Dy": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [359.3, 359.3, 565.37],
+      "phase": null,
+      "slug": "dysprosium"
+    }
+  },
+  "Ho": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [357.73, 357.73, 561.58],
+      "phase": null,
+      "slug": "holmium"
+    }
+  },
+  "Er": {
+    "rho": null,
+    "mohs": 2.0,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [355.88, 355.88, 558.74],
+      "phase": null,
+      "slug": "erbium"
+    }
+  },
+  "Tm": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [353.75, 353.75, 555.46],
+      "phase": null,
+      "slug": "thulium"
+    }
+  },
+  "Yb": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [548.47, 548.47, 548.47],
+      "phase": null,
+      "slug": "ytterbium"
+    }
+  },
+  "Lu": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [350.31, 350.31, 555.09],
+      "phase": null,
+      "slug": "lutetium"
+    }
+  },
+  "Hf": {
+    "rho": 331.0,
+    "mohs": 5.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [319.64, 319.64, 505.11],
+      "phase": "Hafnio α",
+      "slug": "hafnium"
+    }
+  },
+  "Ta": {
+    "rho": 131.0,
+    "mohs": 6.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [330.13, 330.13, 330.13],
+      "phase": null,
+      "slug": "tantalum"
+    }
+  },
+  "W": {
+    "rho": 52.8,
+    "mohs": 7.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 229,
+      "kind": "Cúbica centrada en el cuerpo",
+      "cell": [316.52, 316.52, 316.52],
+      "phase": null,
+      "slug": "tungsten"
+    }
+  },
+  "Re": {
+    "rho": null,
+    "mohs": 7.0,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [276.1, 276.1, 445.6],
+      "phase": null,
+      "slug": "rhenium"
+    }
+  },
+  "Os": {
+    "rho": null,
+    "mohs": 7.0,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [273.44, 273.44, 431.73],
+      "phase": null,
+      "slug": "osmium"
+    }
+  },
+  "Ir": {
+    "rho": null,
+    "mohs": 6.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [383.9, 383.9, 383.9],
+      "phase": null,
+      "slug": "iridium"
+    }
+  },
+  "Pt": {
+    "rho": 105.0,
+    "mohs": 3.5,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [392.42, 392.42, 392.42],
+      "phase": null,
+      "slug": "platinum"
+    }
+  },
+  "Au": {
+    "rho": 22.14,
+    "mohs": 2.5,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [407.82, 407.82, 407.82],
+      "phase": null,
+      "slug": "gold"
+    }
+  },
+  "Hg": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "Tl": {
+    "rho": null,
+    "mohs": 1.2,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 194,
+      "kind": "Hexagonal compacta",
+      "cell": [345.66, 345.66, 552.48],
+      "phase": "Talio α",
+      "slug": "thallium"
+    }
+  },
+  "Pb": {
+    "rho": 208.0,
+    "mohs": 1.5,
+    "magnetic": "Diamagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [495.08, 495.08, 495.08],
+      "phase": null,
+      "slug": "lead"
+    }
+  },
+  "Bi": {
+    "rho": null,
+    "mohs": 2.25,
+    "magnetic": "Diamagnético",
+    "crystal": null
+  },
+  "Po": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "At": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Rn": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Fr": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Ra": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Ac": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Th": {
+    "rho": null,
+    "mohs": 3.0,
+    "magnetic": "Paramagnético",
+    "crystal": {
+      "group": 225,
+      "kind": "Cúbica centrada en las caras",
+      "cell": [508.42, 508.42, 508.42],
+      "phase": null,
+      "slug": "thorium"
+    }
+  },
+  "Pa": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": "Paramagnético",
+    "crystal": null
+  },
+  "U": {
+    "rho": null,
+    "mohs": 6.0,
+    "magnetic": "Paramagnético",
+    "crystal": null
+  },
+  "Np": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Pu": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Am": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Cm": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Bk": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Cf": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Es": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Fm": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Md": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "No": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Lr": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Rf": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Db": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Sg": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Bh": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Hs": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Mt": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Ds": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Rg": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Cn": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Nh": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Fl": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Mc": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Lv": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Ts": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  },
+  "Og": {
+    "rho": null,
+    "mohs": null,
+    "magnetic": null,
+    "crystal": null
+  }
+}

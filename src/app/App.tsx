@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import {
   Grid3X3,
+  Network,
   Orbit,
   Atom,
   Calculator,
@@ -20,6 +21,7 @@ import { Modal, List, IconButton } from '../components/UI'
 import PeriodicTable from '../features/periodic-table/PeriodicTable'
 import Guide from '../features/settings/Guide'
 import SettingsPane from '../features/settings/SettingsPane'
+const Molecules = lazy(() => import('../features/molecules/Builder'))
 const Lab = lazy(() => import('../features/quantum-orbitals/Lab'))
 function orbitals(n: number, index: number) {
   go('orbitales/' + n + '/' + index)
@@ -32,6 +34,7 @@ const sections = [
   { id: 'tabla', name: 'Tabla', title: 'Tabla periódica', Icon: Grid3X3 },
   { id: 'atlas', name: 'Atlas 3D', title: 'Atlas atómico', Icon: Atom },
   { id: 'orbitales', name: 'Orbitales', title: 'Orbitales cuánticos', Icon: Orbit },
+  { id: 'moleculas', name: 'Moléculas', title: 'Constructor molecular', Icon: Network },
   { id: 'calculos', name: 'Cálculos', title: 'Calculadoras químicas', Icon: Calculator },
   { id: 'favoritos', name: 'Favoritos', title: 'Favoritos', Icon: Star },
   { id: 'historial', name: 'Historial', title: 'Historial de consultas', Icon: History },
@@ -253,7 +256,7 @@ export default function App() {
           key={section}
           title={modalTitle}
           close={close}
-          wide={['comparar', 'atlas', 'orbitales'].includes(section)}
+          wide={['comparar', 'atlas', 'orbitales', 'moleculas'].includes(section)}
         >
           <Suspense fallback={<p>Cargando…</p>}>
             {section === 'ficha' && (
@@ -263,6 +266,7 @@ export default function App() {
             {section === 'orbitales' && (
               <Lab key={path} n={Number(num)} index={Number(path.split('/')[2])} />
             )}
+            {section === 'moleculas' && <Molecules initial={Number(num)} key={path} />}
             {section === 'calculos' && <CalculatorPane store={store} />}
             {section === 'comparar' && <Compare selection={selection} select={select} open={open} />}
             {section === 'guia' && <Guide />}

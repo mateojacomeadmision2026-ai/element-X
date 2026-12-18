@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 const root = 'dist/'
 const files = readdirSync(root, { recursive: true })
-  .filter((file) => file !== 'sw.js' && statSync(root + file).isFile())
+  .filter((file) => file !== 'sw.js' && !file.startsWith('gallery/') && statSync(root + file).isFile())
   .sort()
 const hash = createHash('sha256')
 for (const file of files) hash.update(file).update(readFileSync(root + file))

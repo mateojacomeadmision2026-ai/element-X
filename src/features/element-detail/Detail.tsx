@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { appearance } from '../../data/appearance'
+import { useState, lazy, Suspense } from 'react'
 import { Atom as AtomIcon, Columns2, ArrowLeft, ArrowRight } from 'lucide-react'
 import {
   type Atom,
@@ -18,6 +19,7 @@ import './detail.css'
 import { StarButton, IconButton } from '../../components/UI'
 import { AtomArt } from '../../components/AtomArt'
 import type { Store } from '../../storage/profile'
+const Gallery = lazy(() => import('./Gallery'))
 type Props = {
   e: Atom
   store: Store
@@ -69,7 +71,7 @@ export default function Detail({ e, open, store, atlas, compare, orbitals }: Pro
         </IconButton>
       </div>
       <div className="tabs">
-        {['General', 'Estructura', 'Propiedades', 'Isótopos', 'Usos', 'Practica'].map((t) => (
+        {['General', 'Estructura', 'Propiedades', 'Isótopos', 'Usos', 'Galería', 'Practica'].map((t) => (
           <button key={t} onClick={() => setTab(t)} aria-pressed={tab === t}>
             {t}
           </button>
@@ -82,6 +84,7 @@ export default function Detail({ e, open, store, atlas, compare, orbitals }: Pro
               ['Nombre en inglés', e.english],
               ['Período · grupo · bloque', [e.period, e.group ?? '—', e.block].join(' · ')],
               ['Estado a 25 °C y 1 atm', e.state],
+              ['Apariencia · RSC', appearance[e.symbol] ?? 'Sin descripción verificada'],
               ['Configuración electrónica', configuration(e)],
               ['Estados de oxidación publicados', e.oxidation ?? 'Sin datos'],
               [
@@ -161,6 +164,11 @@ export default function Detail({ e, open, store, atlas, compare, orbitals }: Pro
         </>
       )}
       {tab === 'Propiedades' && <Properties e={e} />}
+      {tab === 'Galería' && (
+        <Suspense fallback={<p>Cargando galería…</p>}>
+          <Gallery element={e} />
+        </Suspense>
+      )}
       {tab === 'Usos' && (
         <>
           <div className="elementNote">

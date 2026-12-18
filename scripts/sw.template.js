@@ -31,7 +31,19 @@ self.addEventListener('fetch', (event) => {
       const saved = await cache.match(target, { ignoreVary: true })
       if (saved) return saved
       try {
-        return await fetch(request)
+        const response = await fetch(request)
+        if (
+          request.url.startsWith(base + 'gallery/') &&
+          response.ok &&
+          response.headers.get('content-type')?.startsWith('image/')
+        ) {
+          try {
+            await cache.put(request, response.clone())
+          } catch {
+            /* La falta de cuota no impide ver una foto en línea. */
+          }
+        }
+        return response
       } catch {
         if (request.mode === 'navigate')
           return (

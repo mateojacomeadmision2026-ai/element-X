@@ -1,0 +1,37 @@
+// Descriptores macroscópicos seleccionados, con enlace a la ficha RSC de cada elemento.
+// Se distingue el aspecto de una fase de la emisión de una descarga en un gas.
+const groups: Record<string, string> = {
+  'H He N O Ne Ar Kr Xe Rn': 'Gas incoloro',
+  'Li K Sr Y Pr Eu Gd Tb Er Yb Ba In': 'Metal blando de aspecto plateado',
+  'Be Mg Al Ca Ga Ge La Nd Sm Lu W Pt Pd Tl Ac': 'Superficie metálica de tono blanco plateado',
+  'Sc V Mn Ni Zr Mo Tc Ru Rh Sb Dy Ho Tm Hf Ta Os Ir Ra Th Pa U Pu Am Cm Bk': 'Brillo metálico plateado',
+  'Co Cr Zn Cd': 'Tono plateado con matices azules',
+  Ag: 'Brillo metálico que se oscurece al formarse sulfuro de plata',
+  B: 'Polvo oscuro en la forma amorfa',
+  C: 'Grafito oscuro y opaco. El diamante puro puede ser transparente',
+  F: 'Gas de color amarillo verdoso muy tenue',
+  Na: 'Metal que pierde el brillo al contacto con el aire',
+  Si: 'Gris azulado con brillo metálico cuando es muy puro',
+  P: 'Entre sus formas sólidas están el fósforo blanco y el rojo',
+  S: 'Cristales amarillos en la forma habitual',
+  Cl: 'Gas amarillo verdoso',
+  Ti: 'Superficie metálica brillante',
+  Fe: 'Gris brillante. En aire húmedo se forma herrumbre',
+  Cu: 'Metal de tono rojizo con reflejos dorados',
+  As: 'Gris plateado en su forma metálica',
+  Se: 'Puede ser gris con brillo metálico o presentarse como polvo rojo',
+  Br: 'Líquido rojo oscuro',
+  Nb: 'Plateado con una película superficial de óxido',
+  Te: 'Gris en polvo',
+  I: 'Cristales oscuros y brillantes. El vapor es violeta',
+  Cs: 'Metal de tono dorado pálido',
+  Ce: 'Gris metálico',
+  Au: 'Amarillo metálico',
+  Hg: 'Líquido plateado',
+  Pb: 'Gris plateado mate',
+  Bi: 'Plateado con un matiz rosado',
+  Po: 'Gris plateado',
+}
+export const appearance: Record<string, string> = Object.fromEntries(
+  Object.entries(groups).flatMap(([symbols, value]) => symbols.split(' ').map((s) => [s, value])),
+)
