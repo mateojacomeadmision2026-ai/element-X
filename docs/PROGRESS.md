@@ -1,6 +1,6 @@
-# ELEMENT X · Informe de entrega 0.4
+# ELEMENT X · Informe de entrega 0.5
 
-**Estado global [~]**. Cuarta entrega funcional. Continúa la 0.3 con Lewis, resonancia, redes iónicas y el primer banco de prácticas. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
+**Estado global [~]**. Quinta entrega funcional. Amplía el laboratorio de la 0.4 con tres prácticas, instrumentos táctiles y gráficas que se pueden manipular. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
 
 ## Matriz de trazabilidad
 
@@ -15,10 +15,10 @@
 | 4 · 8–9, 22 | [~] src/features/atomic-viewer y quantum-orbitals. Bohr, corte nuclear, transparencia, etiquetas para A ≤ 20, isótopos, iones, cuatro perfiles en el atlas, recuperación WebGL, modelos 2D y orbitales de H. | Medir en iPad A16, ampliar controles y captura de imagen. |
 | 5 · 10–11 | [~] src/chemistry/molecules y src/features/molecules. Grafo, VSEPR, biblioteca verificada, edición, copias, exportación y recorridos de Lewis. Cálculo de coordinación y densidad en src/chemistry/lab. | Ampliar deslocalización y estructuras cristalinas. |
 | 6 · 13 | [~] src/features/calculators. Masa molar, composición y balanceo con pasos, ejemplos e historial. | Otras 37 operaciones y nomenclatura. |
-| 7 · 12 | [~] Cuatro prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Ampliar hasta cubrir los 30 experimentos con sus objetivos individuales. |
+| 7 · 12 | [~] Siete prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Ampliar hasta cubrir los 30 experimentos con sus objetivos individuales. |
 | 8 · 14 | [ ] Sin contenido de academia. | Definir y revisar la primera lección. |
 | 9 · 15–17 | [~] src/chemistry/properties.ts estima fases a presión fija. | Bioquímica, medicina, universo, historia y simulador de partículas. |
-| 10 · 19–21 | [~] Perfil v2 con preferencias, historial y cuaderno de prácticas. Migración de v1. | Tutor, desafíos, progreso académico y repaso espaciado. |
+| 10 · 19–21 | [~] Perfil v3 con preferencias, historial y cuaderno de prácticas. Migración de v1 y v2. | Tutor, desafíos, progreso académico y repaso espaciado. |
 | 11 · 24 | [~] public, scripts/offline.mjs y sw.template.js. Manifest, iconos, offline y sustitución de caché conservando datos. | Paquete opcional de fotos implementado. Falta comprobar cuota e instalación física. |
 | 12 · 22–23, 25–27, 30 | [~] src/tests, e2e, TEST_RESULTS y PERFORMANCE. [!] Sin equipo Apple físico. | Rendimiento y revisión de módulos futuros. |
 | 13 · 31–34 | [~] Artefacto estático, preparación de workflow y guía de despliegue. | Publicación solo con configuración y autorización. |
@@ -33,10 +33,24 @@
 - 90 descripciones de aspecto, 83 clasificaciones magnéticas y 63 entradas cristalográficas. 29 celdas cúbicas giratorias. 115 fotos de 82 elementos con enlaces de atribución.
 - 89 estructuras con identidad contrastada con PubChem. 81 conformaciones de PubChem3D y 8 modelos geométricos didácticos. Diez ejemplos VSEPR, cuatro representaciones 3D y tres diagramas 2D. El editor admite 13 símbolos y hasta 80 sitios.
 - 107 recorridos de nueve pasos para 102 combinaciones de composición y carga. 37 plantillas con cálculo de órdenes y 70 grafos con conectividad y órdenes dados. Once ejemplos de resonancia, cinco comparaciones entre convenciones de capa y seis redes cúbicas en cuatro familias.
-- Cuatro prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Se agrupan varios objetivos del laboratorio en una misma práctica. No se contabilizan como experimentos adicionales. La academia, su banco, las tarjetas y los juegos siguen pendientes.
-- 343 casos unitarios y 22 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
+- Siete prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Se agrupan varios objetivos del laboratorio en una misma práctica. No se contabilizan como experimentos adicionales. La academia, su banco, las tarjetas y los juegos siguen pendientes.
+- 373 casos unitarios y 26 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
 
-## Cambios del hito
+## Entrega 0.5
+
+- [x] 09 · [Precipitación](images/precipitacion.png). Probeta, tubo de ensayo, ampliación de la red y curva de masa frente al volumen. Modelos de AgCl y AgBr con equilibrio a 25 °C y control del umbral.
+- [x] 10 · [Conservación de la masa](images/balanza.png). Matraz con o sin globo, balanza tarada, reactivo limitante y dos curvas simultáneas. Se contabiliza el CO₂ dentro y fuera del sistema.
+- [x] 30 · [Conductividad de soluciones](images/conductividad.png). Termómetro, placas y conductímetro para agua y tres patrones molales de KCl. Permite separar los efectos de la temperatura y la geometría.
+- [x] Los siete escenarios comparten gráficas táctiles, controles con teclado y cuaderno de 50 entradas. La copia v3 conserva la opción de cada montaje. Hay pruebas de migración en el navegador, exportación y uso sin conexión. [Fuentes y ecuaciones](SCIENTIFIC_SOURCES.md) y [pruebas reproducibles](TESTING.md).
+- [~] Falta validar el uso prolongado en Safari y en la aplicación instalada sobre iPad A16. Las mediciones locales se hicieron con navegadores de Linux.
+
+### Archivos y mantenimiento
+
+Los cambios de la 0.5 afectan a `src/chemistry/lab/{conditions,experiments,models}.ts`, los componentes de `src/features/lab`, la búsqueda en `src/app/App.tsx`, la guía, el perfil, la versión de npm y sus pruebas. Las regresiones se cubren en `src/tests/labModels.test.ts`, `src/tests/profile.test.ts` y `e2e/app.spec.ts`. El ensayo `scripts/profile-practices.mjs` mide la respuesta de los controles. Se actualizan los registros de docs y el README. No se añadieron dependencias.
+
+El [registro científico](SCIENTIFIC_SOURCES.md) recoge los valores de OpenStax y NIST y las unidades del modelo. El núcleo ocupa 1,55 MB. Las 115 imágenes opcionales ocupan 9,86 MB. Para ejecutar localmente, usar Node 24 y correr `npm ci` y `npm run dev`. Para instalar desde un sitio HTTPS en Safari, elegir Compartir → Añadir a pantalla de inicio y completar la primera carga con conexión. El siguiente bloque propuesto cubre cambios de estado, curvas de calentamiento y calorimetría.
+
+## Entrega 0.4
 
 - [x] [Lewis y resonancia](images/lewis.png) en `#lewis`. Se cubren los 13 ejemplos exigidos en la sección 11, incluidos iones y excepciones al octeto. También hay radicales, comparación de contribuyentes e híbrido. Los 89 modelos de referencia enlazan con su recorrido. Una consulta ambigua pide elegir.
 - [x] [Redes iónicas](images/redes.png) en `#redes`. Giro, pinza, zoom, réplica hasta 27 celdas, primer entorno, proporciones, electroneutralidad y densidad ideal con [fuentes](SCIENTIFIC_SOURCES.md). Cuatro perfiles de calidad y dibujo bajo demanda. En dos giros de fluorita con 388 sitios, Chromium registró 44,7 y 60,0 FPS en Automática. El núcleo offline ocupa 1,52 MB y las fotos opcionales, 9,86 MB.

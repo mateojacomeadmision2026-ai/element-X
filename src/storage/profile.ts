@@ -3,7 +3,7 @@ import { get, set } from 'idb-keyval'
 import { useEffect, useState } from 'react'
 
 export type Profile = {
-  version: 2
+  version: 3
   notebook: Entry[]
   theme: 'dark' | 'light'
   favorites: number[]
@@ -12,7 +12,7 @@ export type Profile = {
   last: number
 }
 export const defaults: Profile = {
-  version: 2,
+  version: 3,
   notebook: [],
   theme: 'dark',
   favorites: [],
@@ -24,10 +24,13 @@ const atom = (z: unknown) => typeof z === 'number' && Number.isInteger(z) && z >
 const list = (v: unknown) =>
   Array.isArray(v) && v.length <= 118 && v.every(atom) && new Set(v).size === v.length
 export function validate(raw: unknown): Profile {
-  const v = raw as Profile | (Omit<Profile, 'version' | 'notebook'> & { version: 1 })
+  const v = raw as
+    | Profile
+    | (Omit<Profile, 'version' | 'notebook'> & { version: 2; notebook: unknown })
+    | (Omit<Profile, 'version' | 'notebook'> & { version: 1 })
   if (
     !v ||
-    (v.version !== 1 && v.version !== 2) ||
+    (v.version !== 1 && v.version !== 2 && v.version !== 3) ||
     !atom(v.last) ||
     !list(v.favorites) ||
     !list(v.recent) ||
@@ -38,8 +41,8 @@ export function validate(raw: unknown): Profile {
   )
     throw Error('Copia incompatible o datos inválidos.')
   return {
-    version: 2,
-    notebook: v.version === 1 ? [] : readNotebook(v.notebook),
+    version: 3,
+    notebook: v.version === 1 ? [] : readNotebook(v.notebook, v.version === 2),
     last: v.last,
     favorites: v.favorites,
     recent: v.recent,

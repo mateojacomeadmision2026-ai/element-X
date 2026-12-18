@@ -70,6 +70,24 @@ export default function App() {
     .concat([
       { id: 'lewis', name: 'Lewis', title: 'Lewis y resonancia', Icon: Workflow },
       { id: 'redes', name: 'Redes', title: 'Redes iónicas', Icon: Boxes },
+      {
+        id: 'laboratorio/precipitacion',
+        name: 'haluros precipitado probeta tubo de ensayo AgCl AgBr',
+        title: 'Precipitación',
+        Icon: FlaskConical,
+      },
+      {
+        id: 'laboratorio/masa',
+        name: 'matraz balanza conservación de masa CO₂',
+        title: 'Conservación de la masa',
+        Icon: FlaskConical,
+      },
+      {
+        id: 'laboratorio/conductividad',
+        name: 'conductímetro electrodos KCl',
+        title: 'Conductividad de soluciones',
+        Icon: FlaskConical,
+      },
     ])
     .filter((s) =>
       normalize(

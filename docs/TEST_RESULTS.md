@@ -1,6 +1,6 @@
-# Resultados de verificación · 0.4
+# Resultados de verificación · 0.5
 
-**343 pruebas unitarias y 66 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
+**373 pruebas unitarias y 78 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
 
 ## Entorno
 
@@ -9,8 +9,8 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 | Control | Evidencia |
 | --- | --- |
 | Compilación | TypeScript estricto y Vite completados. Artefacto estático con manifest, iconos y caché de versión. |
-| Motor y almacenamiento | Vitest, nueve archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
-| Navegadores | Veintidós casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
+| Motor y almacenamiento | Vitest, diez archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
+| Navegadores | Veintiséis casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
 | Sin red | En cada motor, recarga en /element-x/ sin red, apertura de la ficha de Cu, cálculo de H₂O y en un segundo recorrido apertura de Orbitales con comparación, cambio de n y funcionamiento del worker sin haber cargado esos módulos antes de desconectar. |
 | Actualización | Prueba de la versión 0.1. En servidor estático local bajo /element-X/ se cambió el identificador del service worker en una copia de prueba. Se comprobó instalación en espera, activación tras cerrar la página, eliminación de la caché anterior y conservación del favorito O en Chromium. |
 | Gráficos | Chromium con SwiftShader. Se probó rotación comparando capturas, sustitución de isótopo, carga, perfiles, núcleo y diez cambios de elemento con un lienzo activo. La prueba en otros motores valida la alternativa 2D cuando WebGL no está disponible, como ocurrió en Firefox. |
@@ -22,6 +22,14 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 Se comprobó selección táctil, apertura de la ficha y ausencia de desbordamiento horizontal exterior en 320 × 568, 375 × 667, 390 × 844, 430 × 932, 768 × 1024, 820 × 1180, 1180 × 820, 1024 × 1366, 1366 × 768, 1440 × 900 y 1920 × 1080.
 
 El flujo de Orbitales se comprobó también a 1180 × 820, 820 × 1180, 390 × 844 y 320 × 568. La prueba de rendimiento independiente ejecutó dos rondas de 16 elementos y dos rondas de 16 orbitales. Se verificó que al quedar en reposo no se generaran cuadros adicionales. La mejora posterior del giro usa un subconjunto de los vértices mientras se arrastra. La prueba de rendimiento comprueba la restauración de la geometría al terminar el gesto. Tras este último ajuste se repitieron los nueve recorridos que afectan a fichas, orbitales y WebGL, todos superados.
+
+## Comprobaciones de 0.5
+
+- Partida en la 0.4 con 343 pruebas unitarias superadas. La nueva batería añade 27 casos de modelos y copias y tres casos de dominio y gráfica. Se probaron los valores a ambos lados del umbral y en él, la ausencia de precipitado en el intervalo completo, los dos balances iónicos, el producto de equilibrio, los dos reactivos limitantes, el CO₂ liberado y la masa total. Las verificaciones de la celda cubren las cuatro muestras, la contribución del agua, interpolación, conversión a Ω y dependencia de d y A.
+- Cuatro recorridos nuevos por motor. Se verificaron Umbral y el paso siguiente, la selección de bromuro y de puntos en la gráfica, los dos trazos de masa y la descarga CSV, la búsqueda sin acento del conductímetro, la independencia de κ frente a la geometría y los cuestionarios. Sin red, tras recargar desde `/element-x/`, se migró un perfil v2 con KCl, se anotó una lectura de conductividad y se recuperaron ambas prácticas. La prueba de v1 también exporta y restaura la v3.
+- Se comprobó la anchura del diálogo con la explicación abierta en 320 × 568, 390 × 844, 820 × 1180 y 1180 × 820. En Chromium con DPR 2 se revisaron los montajes y variantes, junto con sus extremos en modo claro. Se corrigieron el líquido residual dibujado en la probeta vacía, el contraste de las divisiones del tubo, la separación del indicador al 100 % y el redondeo a cero de pequeñas masas positivas.
+- Tras los ajustes del SVG y la reutilización de lecturas se repitieron las 373 pruebas unitarias y los nueve recorridos de laboratorio en los tres motores. Pasaron las 27 ejecuciones. La compilación de producción, TypeScript y el control de formato quedaron correctos.
+- [Medición táctil](PERFORMANCE.md) con ocho gestos, dos orientaciones y verificación del reposo del SVG. Pendiente la validación sobre hardware Apple.
 
 ## Comprobaciones de 0.4
 
@@ -61,4 +69,4 @@ En una secuencia táctil rápida, Chromium omitió en ocasiones el evento de cli
 
 ## Capturas revisadas
 
-[Tabla](images/tabla.png) · [Mapa](images/mapa.png) · [Comparador](images/comparador.png) · [Atlas](images/atlas.png) · [Orbitales](images/orbitales.png) · [Masa molar](images/masa.png)
+[Tabla](images/tabla.png) · [Mapa](images/mapa.png) · [Comparador](images/comparador.png) · [Atlas](images/atlas.png) · [Orbitales](images/orbitales.png) · [Masa molar](images/masa.png) · [Precipitación](images/precipitacion.png) · [Balanza](images/balanza.png) · [Conductividad](images/conductividad.png)

@@ -1,5 +1,14 @@
 import { num } from '../elements'
-import { controls, type Conditions, type Experiment, type Salt, type Range } from './conditions'
+import { precipitation, massBalance, conductivity } from './models'
+import {
+  accepts,
+  optionsFor,
+  controls,
+  type Conditions,
+  type Experiment,
+  type Salt,
+  type Range,
+} from './conditions'
 export { titles, type Conditions, type Experiment, type Salt } from './conditions'
 type Setup = {
   defaults: [number, number, number]
@@ -13,9 +22,66 @@ type Setup = {
   correct: number
   reason: string
   source: string
+  sourceTitle?: string
 }
 const openstax = 'https://openstax.org/books/chemistry-2e/pages/'
 export const experiments: Record<Experiment, Setup> = {
+  precipitacion: {
+    defaults: [8, 40, 25],
+    controls: controls.precipitacion,
+    axis: 'Sólido (µg)',
+    target: 'Encuentra el volumen al que empieza a precipitar la sal y compara cloruro y bromuro.',
+    theory:
+      'Los iones Ag⁺ y el haluro X⁻ se combinan en proporción 1 a 1. Al mezclar, el volumen aumenta y ambos reactivos se diluyen. Si Q supera Kₚₛ se forma sólido hasta que el producto de las concentraciones libres vuelve a Kₚₛ. Na⁺ y NO₃⁻ son iones espectadores. Suponemos actividades ideales, volúmenes aditivos y equilibrio a 25 °C, sin complejos ni otras reacciones. El sedimento se muestra ampliado.',
+    equation: 'Ag⁺ + X⁻ ⇌ AgX(s)  ·  Q = [Ag⁺]₀ [X⁻]₀',
+    question: '¿Qué ocurre si Q coincide con Kₚₛ y al inicio no hay sólido?',
+    answers: [
+      'Precipita todo el haluro',
+      'La mezcla está saturada, sin precipitado neto',
+      'Se consume toda la plata',
+    ],
+    correct: 1,
+    reason: 'La precipitación neta requiere que Q supere Kₚₛ. En el límite la mezcla ya está saturada.',
+    source: openstax + 'j-solubility-products',
+    sourceTitle: 'OpenStax · Productos de solubilidad',
+  },
+  masa: {
+    defaults: [75, 2, 40],
+    controls: controls.masa,
+    axis: 'Balanza (g)',
+    target:
+      'Compara la lectura del matraz abierto y cerrado con el mismo avance. Localiza el CO₂ que falta en la balanza.',
+    theory:
+      'El ácido acético y el bicarbonato de sodio producen acetato de sodio, agua y dióxido de carbono. Los átomos se reagrupan. El avance es una fracción de la reacción máxima posible según el reactivo limitante. El modelo supone que todo el CO₂ pasa a gas. En el sistema cerrado lo recoge un globo. En el abierto escapa. Se descuenta la tara del material y se omiten evaporación y empuje del aire. El avance no mide el tiempo.',
+    equation: 'NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂',
+    question: '¿Cómo reconstruyes la masa inicial del sistema abierto?',
+    answers: [
+      'Sumo el CO₂ que escapó a la lectura',
+      'Resto la masa del agua formada',
+      'Sumo otra vez el bicarbonato',
+    ],
+    correct: 0,
+    reason:
+      'La balanza registra solo lo que queda sobre ella. Al incluir el gas que cruzó el límite se recupera la masa inicial.',
+    source: openstax + '4-1-writing-and-balancing-chemical-equations',
+  },
+  conductividad: {
+    defaults: [25, 1, 1],
+    controls: controls.conductividad,
+    axis: 'κ (µS/cm)',
+    target:
+      'Separa las placas sin cambiar la muestra ni la temperatura. Compara qué pasa con la conductancia G y la conductividad κ.',
+    theory:
+      'Los iones móviles transportan carga en el líquido. La conductividad κ depende de la muestra y la temperatura. La conductancia G también depende de la geometría. Para placas paralelas ideales, K = d/A. Se ignoran efectos de borde y polarización. Los patrones de KCl se expresan en moles por kilogramo de agua. El agua de referencia está en equilibrio con el CO₂ del aire y también conduce. Los signos del dibujo representan iones del KCl de forma cualitativa.',
+    equation: 'κ = G · d/A  ·  G = 1/R',
+    question: 'Si duplicas la separación con área, muestra y temperatura fijas, ¿qué cambia?',
+    answers: ['κ se duplica', 'G se duplica', 'G se reduce a la mitad'],
+    correct: 2,
+    reason:
+      'Al duplicar d, la constante de celda se duplica y G baja a la mitad. La conductividad de la muestra se mantiene.',
+    source: 'https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication260-142.pdf#page=20',
+    sourceTitle: 'NIST · Tabla 3 (PDF)',
+  },
   titulacion: {
     defaults: [20, 25, 0.1],
     controls: controls.titulacion,
@@ -80,9 +146,11 @@ export const experiments: Record<Experiment, Setup> = {
     source: openstax + '9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law',
   },
 }
-export function defaults(kind: Experiment, salt: Salt = 'NaCl'): Conditions {
+export function defaults(kind: Experiment, option?: string): Conditions {
+  const variant = option ?? Object.keys(optionsFor(kind)?.values ?? {})[0] ?? ''
+  if (!accepts(kind, variant)) throw Error('Opción inválida.')
   const [x, y, z] = experiments[kind].defaults
-  return { x, y, z, salt }
+  return { x, y, z, variant }
 }
 // g de sal por 100 mL de agua entre 0 y 80 °C. Tabla y unidades en SCIENTIFIC_SOURCES.
 const table: Record<Salt, (number | null)[]> = {
@@ -110,10 +178,18 @@ export function acidBase(base: number, acid: number, concentration: number) {
 }
 export const gasConstant = 8.314462618
 export const display = (v: number, d = 2) => num(Number(v.toFixed(d)))
+export const smallAmount = (n: number) =>
+  n > 0 && n < 0.001 ? n.toExponential(2).replace('.', ',') : display(n, 4)
+function ratioLabel(ratio: number) {
+  const diff = Math.abs(ratio - 1)
+  if (diff > 1e-12 && diff < 1e-5) return ratio > 1 ? '> 1' : '< 1'
+  return display(ratio, 5)
+}
 type Metric = [string, string]
-type Reading = { value: number; mark?: number; metrics: Metric[]; message: string }
+export type Reading = { value: number; mark?: number; metrics: Metric[]; message: string }
 export function measure(kind: Experiment, p: Conditions): Reading {
-  const { x, y, z, salt } = p
+  const { x, y, z, variant } = p
+  if (!accepts(kind, variant)) throw Error('Opción inválida.')
   if (
     !experiments[kind].controls.every(({ min, max }, i) => {
       const value = [x, y, z][i]
@@ -122,6 +198,71 @@ export function measure(kind: Experiment, p: Conditions): Reading {
   )
     throw Error('Valor fuera del intervalo de la simulación.')
   switch (kind) {
+    case 'precipitacion': {
+      const m = precipitation(p)
+      return {
+        value: m.mass,
+        mark: m.threshold,
+        metrics: [
+          [m.crystal + ' sólido', smallAmount(m.mass) + ' µg'],
+          ['Q / Kₚₛ', ratioLabel(m.ratio)],
+          ['Ag⁺ libre', smallAmount(m.silver) + ' µmol/L'],
+          [m.ion + ' libre', smallAmount(m.halide) + ' µmol/L'],
+        ],
+        message:
+          m.state === 'saturado'
+            ? 'Q = Kₚₛ. La mezcla está justo en el límite de saturación.'
+            : m.state === 'precipitado'
+              ? 'Q > Kₚₛ. Se forma ' + m.crystal + ' y quedan iones libres en equilibrio.'
+              : 'Q < Kₚₛ. ' +
+                (m.threshold === undefined
+                  ? 'No se alcanza la saturación en este intervalo.'
+                  : 'La mezcla sigue insaturada. No hay sólido.'),
+      }
+    }
+    case 'masa': {
+      const m = massBalance(p)
+      return {
+        value: m.reading,
+        metrics: [
+          ['Masa inicial', display(m.initial) + ' g'],
+          ['Balanza', display(m.reading, 4) + ' g'],
+          ['CO₂ retenido', display(m.trapped, 4) + ' g'],
+          ['CO₂ liberado', display(m.escaped, 4) + ' g'],
+          ['Masa total', display(m.total, 4) + ' g'],
+        ],
+        message: !x
+          ? 'La mezcla aún no ha reaccionado. La balanza marca la masa inicial.'
+          : variant === 'cerrado'
+            ? 'El globo retiene el CO₂. La balanza sigue marcando ' + display(m.initial) + ' g.'
+            : 'Han salido ' +
+              display(m.escaped, 4) +
+              ' g de CO₂. Al sumarlos a la lectura se recuperan ' +
+              display(m.total) +
+              ' g.',
+      }
+    }
+    case 'conductividad': {
+      const c = conductivity(p)
+      return {
+        value: c.kappa,
+        mark: 25,
+        metrics: [
+          ['Conductividad κ', display(c.kappa, 3) + ' µS/cm'],
+          ['Conductancia G', display(c.conductance, 3) + ' µS'],
+          ['Resistencia R', display(c.resistance, 3) + ' Ω'],
+          ['Constante K', display(c.cell, 4) + ' cm⁻¹'],
+        ],
+        message:
+          (c.interpolated ? 'Interpolación' : 'Referencia NIST') +
+          ' a ' +
+          display(x) +
+          ' °C. ' +
+          (x === 25
+            ? 'Cambia la separación y observa G.'
+            : 'A 25 °C la misma muestra da ' + display(c.at25, 2) + ' µS/cm.'),
+      }
+    }
     case 'titulacion': {
       const { ph, equivalent, excess } = acidBase(x, y, z)
       return {
@@ -146,6 +287,7 @@ export function measure(kind: Experiment, p: Conditions): Reading {
       }
     }
     case 'sales': {
+      const salt = variant as Salt
       const s = solubility(salt, z),
         limit = (s * y) / 100,
         dissolved = Math.min(limit, x)
@@ -229,8 +371,16 @@ export function series(kind: Experiment, state: Conditions) {
         if (v >= min && v <= max) x.push(v)
       }
     }
+  if (kind === 'conductividad') x.push(18, 20, 25, 30, 35, 40, 45)
   x.push(state.x)
   return [...new Set(x)]
     .sort((a, b) => a - b)
-    .map((v) => ({ x: v, y: measure(kind, { ...state, x: v }).value }))
+    .map((v) => {
+      const p = { ...state, x: v }
+      // El trazado solo necesita el valor numérico de cada muestra.
+      if (kind === 'precipitacion') return { x: v, y: precipitation(p).mass }
+      if (kind === 'masa') return { x: v, y: massBalance(p).reading }
+      if (kind === 'conductividad') return { x: v, y: conductivity(p).kappa }
+      return { x: v, y: measure(kind, p).value }
+    })
 }

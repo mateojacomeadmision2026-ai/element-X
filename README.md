@@ -2,7 +2,7 @@
 
 **Explora la materia. Comprende el universo.**
 
-Aplicación de química en español para estudiar los 118 elementos. La versión 0.4 funciona con recursos locales. Incluye tabla, fichas científicas, construcción de configuraciones, comparador, atlas de Bohr y núcleo, orbitales de hidrógeno, galerías, constructor molecular 3D, Lewis, redes iónicas, laboratorio virtual, masa molar, composición porcentual y balanceo. La plataforma completa continúa en desarrollo.
+Aplicación de química en español para estudiar los 118 elementos. La versión 0.5 funciona con recursos locales. Incluye tabla, fichas científicas, construcción de configuraciones, comparador, atlas de Bohr y núcleo, orbitales de hidrógeno, galerías, constructor molecular 3D, Lewis, redes iónicas, laboratorio virtual, masa molar, composición porcentual y balanceo. La plataforma completa continúa en desarrollo.
 
 ![Tabla periódica en modo oscuro](docs/images/tabla.png)
 
@@ -28,10 +28,15 @@ En **Moléculas** gira la cafeína, elige un átomo y alterna Geometría local y
 
 - **Lewis y resonancia** · Escribe `NO3-` o `SO₄²⁻` en `#lewis`. Sigue los nueve pasos. En el séptimo alterna entre las formas y el híbrido y toca cada átomo para ver su carga formal media. Prueba `C2H6O` para elegir entre etanol y éter dimetílico.
 - **Redes iónicas** · Introduce `NaCl` en Lewis o abre `#redes`. Arrastra para girar, amplía con dos dedos y compara los entornos de los iones. Prueba CaF₂ para ver dos coordinaciones distintas. NaCl y KCl enlazan con su práctica de disolución.
-- **Prácticas** · En `#laboratorio`, arrastra la bureta o usa los controles. Toca **Equivalencia** y comprueba cómo cambia el pH al añadir 0,01 mL. Compara la curva con el indicador. El menú permite cambiar a disolución y saturación, dilución o gases ideales.
-- **Cuaderno** · Pulsa **Anotar** para guardar hasta 50 lecturas locales. Al pie de la práctica, recupera las condiciones de una lectura, exporta CSV o vacía el cuaderno con confirmación. La copia JSON del perfil incluye el cuaderno. Al importar una copia antigua se inicia un cuaderno vacío.
+- **Prácticas** · En `#laboratorio`, arrastra la bureta o usa los controles. Toca **Equivalencia** y comprueba cómo cambia el pH al añadir 0,01 mL. Compara la curva con el indicador. Hay siete prácticas. Además de titulación, disolución y saturación, dilución y gases ideales, puedes explorar estos tres montajes.
+- **Precipitación** · Busca «probeta» o abre `#laboratorio/precipitacion`. Pulsa **Umbral** y sube de 2,50 a 2,51 mL. Observa el cambio en el tubo y en la gráfica de masa de sólido. Cambia de NaCl a NaBr para comparar los dos haluros de plata.
+- **Conservación de la masa** · En `#laboratorio/masa`, cambia de **Cerrado** a **Abierto** sin tocar el avance. Suma a la lectura de la balanza la masa del CO₂ liberado. Abre **Qué ocurre a escala molecular** para localizar cada componente.
+- **Conductividad** · En `#laboratorio/conductividad`, mueve el termómetro y separa los electrodos. A igual temperatura y con la misma muestra, observa qué lectura depende de la geometría. Compara el agua con los tres patrones de KCl.
+- **Cuaderno** · Pulsa **Anotar** para guardar hasta 50 lecturas locales. Al pie de la práctica, recupera las condiciones de una lectura, exporta CSV o vacía el cuaderno con confirmación. La copia JSON del perfil incluye el cuaderno. Las copias de la 0.4 conservan las lecturas. Las de la 0.3 y anteriores inician un cuaderno vacío.
 
-![Nitrato en el paso de resonancia](docs/images/lewis.png)
+![Precipitación de AgCl en el laboratorio](docs/images/precipitacion.png)
+
+[Matraz y balanza](docs/images/balanza.png) · [Conductímetro](docs/images/conductividad.png) · [Lewis y resonancia](docs/images/lewis.png)
 
 [Red de NaCl](docs/images/redes.png) · [Titulación](docs/images/laboratorio.png) · [Modelos y fuentes](docs/SCIENTIFIC_SOURCES.md)
 
@@ -75,6 +80,6 @@ La app guarda tema, favoritos, último elemento, cuaderno e historiales en el na
 
 ## Fuentes, licencias y alcance
 
-Datos y referencias de CIAAW 2024, PubChem, Mendeleev 1.4.0, Royal Society of Chemistry y NIST DLMF. El [registro científico](docs/SCIENTIFIC_SOURCES.md) explica magnitudes, convenciones, transformaciones y límites. Revisa las [licencias de dependencias](public/THIRD_PARTY.txt) y de [Mendeleev](public/mendeleev-LICENSE.txt). El titular aún no ha elegido una licencia para el código propio. El icono y los esquemas SVG son originales. Las fotografías de [Images of Chemical Elements, Jumk.de](https://images-of-elements.com/) se incluyen bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Consulta los [créditos por archivo](public/gallery-credits.txt).
+Datos y referencias de CIAAW 2024, PubChem, Mendeleev 1.4.0, Royal Society of Chemistry, OpenStax y NIST. El [registro científico](docs/SCIENTIFIC_SOURCES.md) explica magnitudes, convenciones, transformaciones y límites. Revisa las [licencias de dependencias](public/THIRD_PARTY.txt) y de [Mendeleev](public/mendeleev-LICENSE.txt). El titular aún no ha elegido una licencia para el código propio. El icono y los esquemas SVG son originales. Las fotografías de [Images of Chemical Elements, Jumk.de](https://images-of-elements.com/) se incluyen bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Consulta los [créditos por archivo](public/gallery-credits.txt).
 
-Los datos de referencia no equivalen a una revisión experimental individual. Hay 13 mapas, siete pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. El laboratorio de orbitales representa un electrón en hidrógeno. El constructor admite 13 elementos y 80 átomos por estructura. La geometría propuesta es educativa. El generador cubre 107 estructuras de conectividad conocida. Once muestran formas equivalentes. Hay seis redes y cuatro prácticas idealizadas. Quedan por desarrollar el resto del laboratorio, la academia, los juegos y el tutor. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).
+Los datos de referencia no equivalen a una revisión experimental individual. Hay 13 mapas, siete pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. El laboratorio de orbitales representa un electrón en hidrógeno. El constructor admite 13 elementos y 80 átomos por estructura. La geometría propuesta es educativa. El generador cubre 107 estructuras de conectividad conocida. Once muestran formas equivalentes. Hay seis redes y siete prácticas idealizadas. Quedan por desarrollar el resto del laboratorio, la academia, los juegos y el tutor. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).

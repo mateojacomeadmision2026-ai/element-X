@@ -11,7 +11,7 @@ const areas = [
   { id: 'redes', title: 'Redes iónicas', Icon: Boxes },
 ]
 export default function Laboratory({ path, store }: { path: string; store: Store }) {
-  const [section, initial, salt] = path.split('/')
+  const [section, initial, initialOption] = path.split('/')
   return (
     <div className="xLab">
       <div className="xAreas">
@@ -28,7 +28,7 @@ export default function Laboratory({ path, store }: { path: string; store: Store
         ) : section === 'redes' ? (
           <Lattices initial={initial} />
         ) : (
-          <Experiments store={store} initial={initial} salt={salt} />
+          <Experiments store={store} initial={initial} initialOption={initialOption} />
         )}
       </Suspense>
     </div>

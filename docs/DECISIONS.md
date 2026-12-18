@@ -28,3 +28,11 @@
 - La resonancia conserva el esqueleto. Solo se promedian contribuyentes equivalentes de la misma convención. Las representaciones de octeto y de capa expandida se comparan por separado.
 - La red se genera con fracciones exactas de arista y proyecta las coordenadas tridimensionales en Canvas 2D. Se evita abrir un contexto WebGL para un máximo de 388 sitios y se reutilizan dos imágenes de esfera. Se conserva el control por teclado además de los gestos.
 - El primer banco incluye cuatro prácticas que conectan escala molecular y lecturas. Los parámetros y los datos tabulados están disponibles sin conexión. El cuaderno requiere una acción explícita para anotar. Se amplía el perfil a versión 2 con migración de la versión 1 para que ir de una práctica a una red conserve las lecturas.
+
+## Entrega 0.5
+
+- Se añaden tres montajes para los objetivos 09, 10 y 30. Se conserva la entrada por titulación. Buscador, guía y enlaces por práctica permiten llegar directamente a cada instrumento.
+- En precipitación se escoge un intervalo que incluye el primer umbral y termina al igualarse los volúmenes. El punto inicial de comparación de NaCl permite alcanzar exactamente Q = Kₚₛ. Se informa del valor teórico cuando la escala no permite representarlo exactamente.
+- El balance suma las masas de productos, disolvente, reactivos remanentes y gas. El usuario manipula el avance relativo. Así se evita suponer una velocidad de reacción. Las curvas abierta y cerrada comparten el mismo eje.
+- En la celda, cambiar d o A afecta a G y R. Los cambios de temperatura afectan también a κ. Se limita la elección de muestras a las referencias tabuladas. Se mantiene una sola unidad de κ en el CSV para comparar filas.
+- Las prácticas usan SVG, sin contexto GPU dedicado. Las gráficas responden al tacto y conservan controles de precisión equivalentes. El cuaderno v3 registra la variante, conserva la información de v2 y migra v1 con cero lecturas.

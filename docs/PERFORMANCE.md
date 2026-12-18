@@ -1,6 +1,38 @@
-# Rendimiento · entrega 0.4
+# Rendimiento · entrega 0.5
 
-## Redes iónicas
+## Instrumentos táctiles
+
+Compilación de producción, Chromium 161.0.8219.4 headless en Linux, dos orientaciones en píxeles CSS, DPR 2 y entrada táctil emulada mediante el protocolo de Chromium. Ejecución con `node scripts/profile-practices.mjs http://127.0.0.1:3000/` sin otros ensayos simultáneos. Cada gesto envía 48 movimientos y solo se miden los que cambian las cifras. Temperatura y separación tienen pasos de 1 °C y 0,05 cm, respectivamente.
+
+| Instrumento y recorrido | Ventana | Cambios | Mediana en ms | p95 en ms |
+| --- | --- | ---: | ---: | ---: |
+| Probeta de 8 a 0 mL añadidos | 1180 × 820 | 48 | 3,4 | 5,0 |
+| Matraz del 75 al 0 % de avance | 1180 × 820 | 48 | 2,9 | 4,2 |
+| Termómetro de 25 a 50 °C | 1180 × 820 | 25 | 1,2 | 2,1 |
+| Separación de 1 a 2 cm | 1180 × 820 | 20 | 1,6 | 3,1 |
+| Probeta | 820 × 1180 | 48 | 4,9 | 10,5 |
+| Matraz | 820 × 1180 | 48 | 3,6 | 5,4 |
+| Termómetro | 820 × 1180 | 25 | 1,5 | 2,5 |
+| Separación | 820 × 1180 | 20 | 1,6 | 4,0 |
+
+Tiempo desde la captura de `pointermove` hasta que `MutationObserver` ve cambiar el panel numérico. Los ocho gestos llegaron al extremo previsto. En las ocho ventanas de un segundo en reposo se observaron cero mutaciones en el SVG del montaje. Cada toque de Anotar agregó una sola fila y Repetir restauró el control.
+
+Las series se reutilizan mientras solo cambia la abscisa. Cambiar las placas tampoco regenera la curva κ(T). La lectura que reciben la gráfica y el panel se calcula una vez por renderizado. No se abre WebGL para las prácticas. En una primera ronda antes de los últimos ajustes, las medianas fueron 1,3–4,0 ms y se observó un p95 de 22,7 ms en la probeta horizontal. La variación entre rondas y el número de muestras impiden estimar una ganancia cuantitativa.
+
+La medición excluye el tiempo anterior al evento y la presentación del cuadro en pantalla. No mide latencia física, FPS, energía ni temperatura. Queda pendiente el [protocolo en iPad A16](TESTING.md).
+
+## Tamaño de producción 0.5
+
+159 archivos y 11 412 667 bytes sin compresión. El núcleo ocupa 1 550 909 bytes e incluye el service worker y 43 recursos precargados. Crece 30 361 bytes respecto a la 0.4. Las 115 fotos opcionales ocupan 9 861 758 bytes. Los siguientes tamaños de Vite se expresan en kB decimales.
+
+| Recurso | kB | kB gzip |
+| --- | ---: | ---: |
+| Entrada JS | 358,77 | 103,64 |
+| Navegación del laboratorio | 1,40 | 0,76 |
+| CSS del laboratorio | 10,86 | 3,10 |
+| Prácticas e instrumentos | 51,60 | 18,93 |
+
+## Redes iónicas · entrega 0.4
 
 Se midió la compilación de producción con `node scripts/profile-lab.mjs http://127.0.0.1:3000/` en Linux, Chromium 161 headless, 1180 × 820 CSS, razón de píxeles 2 y tacto emulado. La prueba simula un arrastre mediante eventos de puntero durante aproximadamente 3,1 s. Usa fluorita en 3 × 3 × 3 con 388 sitios visibles en el modelo, incluidos los compartidos en el límite. Se contaron 388 dibujos de esfera en cada actualización, dos imágenes reutilizadas y un lienzo de proyección 3D en Canvas 2D. El visor no requiere GPU WebGL ni malla de triángulos.
 

@@ -749,7 +749,7 @@ test('Importa un perfil de 0.3 y recupera su cuaderno tras exportar y restablece
   ])
   const path = await copy.path()
   const saved = JSON.parse(await readFile(path, 'utf8'))
-  expect(saved.version).toBe(2)
+  expect(saved.version).toBe(3)
   expect(saved.favorites).toEqual(old.favorites)
   expect(saved.notebook[0].p.x).toBe(25)
   await button(page, 'Restablecer').click()
@@ -760,4 +760,132 @@ test('Importa un perfil de 0.3 y recupera su cuaderno tras exportar y restablece
   await button(page, 'Laboratorio').click()
   await button(page, 'Recuperar lectura 1').click()
   await expect(page.locator('.xNumbers')).toContainText('7,00')
+})
+
+test('Precipitación, umbral, iones libres y control desde la gráfica', async ({ page }) => {
+  await page.goto('./#laboratorio/precipitacion')
+  const data = page.locator('.xNumbers')
+  await expect(data).toContainText('7,3557 µg')
+  await button(page, 'Umbral').click()
+  await expect(page.locator('#param-x')).toHaveValue('2.5')
+  await expect(page.locator('.xReading')).toContainText('Q = Kₚₛ')
+  await expect(data).toContainText('0 µg')
+  await button(page, 'Aumentar Volumen añadido').click()
+  await expect(page.locator('.xReading')).toContainText('Q > Kₚₛ')
+  await page.getByLabel('Reactivo', { exact: true }).selectOption('NaBr')
+  await button(page, 'Repetir').click()
+  await expect(data).toContainText('37,4033 µg')
+  const graph = page.locator('.xChart svg')
+  await graph.scrollIntoViewIfNeeded()
+  const [x, y] = await graph.evaluate((el) => {
+    const p = new DOMPoint(269, 90).matrixTransform((el as SVGSVGElement).getScreenCTM()!)
+    return [p.x, p.y]
+  })
+  await page.mouse.click(x, y)
+  expect(Math.abs(Number(await page.locator('#param-x').inputValue()) - 5)).toBeLessThan(0.04)
+  await page.locator('.xInfo summary').click()
+  await expect(page.locator('.xInfo')).toContainText('5,0 × 10⁻¹³')
+  await button(page, 'La mezcla está saturada, sin precipitado neto').click()
+  await expect(page.locator('.xQuiz [role=status]')).toContainText('Correcto')
+})
+
+test('Balanza y globo con los mismos reactivos y masa total en CSV', async ({ page }) => {
+  await page.goto('./#laboratorio/masa')
+  await expect(page.locator('.xChart polyline')).toHaveCount(2)
+  const data = page.locator('.xNumbers b')
+  await expect(data).toHaveText(['42 g', '42 g', '0,7858 g', '0 g', '42 g'])
+  await button(page, 'Anotar').click()
+  await page.getByLabel('Sistema', { exact: true }).selectOption('abierto')
+  await expect(data).toHaveText(['42 g', '41,2142 g', '0 g', '0,7858 g', '42 g'])
+  await button(page, 'Anotar · 1').click()
+  await button(page, 'Completar').click()
+  await expect(page.locator('#param-x')).toHaveValue('100')
+  await page.locator('.xInfo summary').click()
+  await expect(page.locator('.xInfo')).toContainText('NaHCO₃ restante0 g')
+  await button(page, 'Volver al inicio').click()
+  await expect(data).toHaveText(['42 g', '42 g', '0 g', '0 g', '42 g'])
+  const [file] = await Promise.all([page.waitForEvent('download'), button(page, 'CSV').click()])
+  const csv = await readFile(await file.path(), 'utf8')
+  expect(csv).toContain('Cerrado · Con globo')
+  expect(csv).toContain('Abierto · Sin globo')
+  expect(csv).toContain('Balanza 41,2142 g')
+  await page.reload()
+  await button(page, 'Recuperar lectura 2').click()
+  await expect(page.getByLabel('Sistema', { exact: true })).toHaveValue('abierto')
+  await expect(data.nth(1)).toHaveText('41,2142 g')
+})
+
+test('Busca el conductímetro, ajusta la celda y compara con el agua', async ({ page }) => {
+  const box = page.getByRole('textbox')
+  await box.fill('conductimetro')
+  await box.press('Enter')
+  const data = page.locator('.xNumbers b')
+  await expect(data.first()).toHaveText('1409,33 µS/cm')
+  await button(page, 'Aumentar Separación de placas').click()
+  await expect(data.first()).toHaveText('1409,33 µS/cm')
+  await expect(data.nth(1)).toHaveText('1342,219 µS')
+  const sample = page.getByLabel('Muestra', { exact: true })
+  await sample.selectOption('KCl-10')
+  await expect(data.first()).toHaveText('108621,1 µS/cm')
+  await button(page, '+5 °C').click()
+  await expect(data.first()).toHaveText('118241,2 µS/cm')
+  await button(page, 'A 25 °C').click()
+  await sample.selectOption('agua')
+  await expect(data.first()).toHaveText('1,1 µS/cm')
+  await expect(page.locator('.xChart svg')).toHaveAccessibleName(/µS\/cm/)
+  await button(page, 'G se reduce a la mitad').click()
+  await expect(page.locator('.xQuiz [role=status]')).toContainText('Correcto')
+})
+
+test('Importa la versión 0.4 y combina lecturas de ambos cuadernos sin conexión', async ({
+  page,
+  context,
+}) => {
+  page.on('dialog', (d) => d.accept())
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  await context.setOffline(true)
+  await page.reload()
+  await button(page, 'Configuración').click()
+  const backup = {
+    version: 2,
+    last: 17,
+    theme: 'light',
+    history: ['NaCl'],
+    favorites: [8],
+    recent: [],
+    notebook: [{ kind: 'sales', p: { x: 40, y: 100, z: 20, salt: 'KCl' } }],
+  }
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'v2.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(backup)),
+  })
+  await expect(page.locator('dialog')).toContainText('1 lectura')
+  await close(page)
+  for (const id of ['precipitacion/NaBr', 'masa/abierto', 'conductividad/KCl-1']) {
+    await page.goto('./#laboratorio/' + id)
+    await expect(page.locator('.xSolutionBench')).toBeVisible()
+    await page.locator('.xInfo summary').click()
+    for (const [width, height] of [
+      [320, 568],
+      [390, 844],
+      [820, 1180],
+      [1180, 820],
+    ]) {
+      await page.setViewportSize({ width, height })
+      expect(
+        await page.locator('dialog').evaluate((d) => d.scrollWidth - d.clientWidth),
+      ).toBeLessThanOrEqual(1)
+    }
+  }
+  await expect(page.locator('.xNumbers')).toContainText('12825,7 µS/cm')
+  await button(page, 'Anotar · 1').click()
+  await button(page, 'Recuperar lectura 1').click()
+  await expect(page.getByLabel('Sal', { exact: true })).toHaveValue('KCl')
+  await expect(page.locator('.xNumbers')).toContainText('34,2 g')
+  await page.reload()
+  await button(page, 'Recuperar lectura 2').click()
+  await expect(page.getByLabel('Muestra', { exact: true })).toHaveValue('KCl-1')
+  await context.setOffline(false)
 })

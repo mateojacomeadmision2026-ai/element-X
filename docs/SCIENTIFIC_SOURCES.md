@@ -1,4 +1,4 @@
-# Registro científico · datos base y suplementos hasta 0.3
+# Registro científico · datos base y suplementos hasta 0.5
 
 La tabla local de `src/data/elements.json` se regenera con `python3 scripts/elements.py DIRECTORIO`. El importador usa la biblioteca estándar de Python 3.11 o posterior. No se necesitan Python ni conexión para utilizar la app compilada.
 
@@ -153,3 +153,39 @@ Modelos en [experiments.ts](../src/chemistry/lab/experiments.ts) y dominios de e
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | NaCl | 35,65 | 35,72 | 35,89 | 36,09 | 36,37 | 36,69 | 37,04 | 37,46 | 37,93 |
 | KCl | 28 | 31,2 | 34,2 | 37,2 | 40,1 | 42,6 | 45,8 | sin dato | 51,3 |
+
+## Tres montajes de la entrega 0.5
+
+Los modelos se implementan en [models.ts](../src/chemistry/lab/models.ts) y se contrastan en [labModels.test.ts](../src/tests/labModels.test.ts). Los valores representan simulaciones didácticas. Las cifras de pantalla sirven para seguir los cálculos. No expresan la precisión de un aparato real. Se redondea al mostrar, sin añadir ruido aleatorio.
+
+### Precipitación · 09
+
+[Equilibrios de precipitación, OpenStax Chemistry 2e §15.1](https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution) y [productos de solubilidad, apéndice J](https://openstax.org/books/chemistry-2e/pages/j-solubility-products). A 25 °C se toman Kₚₛ de 1,6 × 10⁻¹⁰ para AgCl y 5,0 × 10⁻¹³ para AgBr. Se supone disociación completa de los reactivos, actividades ideales, volúmenes aditivos y ausencia de especies complejas. El cociente con Kₚₛ se calcula usando los valores numéricos de las concentraciones en mol/L.
+
+El tubo parte de 10 mL de AgNO₃. La probeta representa entre 0 y 10 mL vertidos de NaCl o NaBr. Si V es el volumen añadido, las concentraciones diluidas antes de reaccionar son a = 10 C₁/(10 + V) y b = V C₂/(10 + V), en µmol/L. El producto iónico inicial es Q = ab × 10⁻¹². Si Q ≤ Kₚₛ y no había sólido, no hay precipitado neto. El umbral se obtiene de la primera raíz de Q(V) = Kₚₛ. En el intervalo de la probeta Q es creciente hasta su máximo en V = 10 mL.
+
+Para Q > Kₚₛ se resuelve (a − s)(b − s) = k con k = 10¹² Kₚₛ. La raíz física racionalizada es s = 2(ab − k)/(a + b + √((a − b)² + 4k)). Multiplicar s por el volumen total en mL da nmol de sólido. Con M en g/mol, m en µg es n × M / 1000. Se descuentan los mismos nmol de cada ion. Para C₁ = 40 y C₂ = 25 µmol/L, a 2,50 mL las concentraciones son 32 y 5 µmol/L. El AgCl está en el umbral, mientras que el AgBr ya precipita.
+
+### Conservación de la masa · 10
+
+[Ecuaciones y conservación, OpenStax §4.1](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations) y [reactivo limitante, §4.4](https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields). La ecuación es NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂. Las masas molares de las cinco especies y de los dos precipitados proceden de los pesos atómicos del proyecto por medio de `composition`. Se comprueba la igualdad de la suma de masas molares de los dos lados para estos coeficientes.
+
+Se fija una fracción másica de ácido de 0,05. El resto de la disolución inicial es agua. El avance en mol es la fracción elegida del menor número de moles de ambos reactivos. Se resta el avance a cada reactivo y se añade a cada producto. Se suma el agua inicial una sola vez. La balanza tarada suma el contenido y el CO₂ retenido. La verificación suma a la lectura el gas que salió. Se omiten evaporación, disolución de CO₂, empuje del aire, cinética y pérdidas de otros componentes. El globo y las burbujas son esquemáticos.
+
+### Conductividad de soluciones · 30
+
+[NIST SP 260-142, tabla 3, página impresa 10](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication260-142.pdf#page=20). Se usan las columnas centrales de valor de conductividad en µS/cm de los patrones molales de KCl en la escala ITS-90. El pie de tabla excluye el disolvente. Se suma una vez la columna de agua, en equilibrio con CO₂ atmosférico según el §2.2. Se ofrece también el agua sola. Las incertidumbres tabuladas no se simulan.
+
+| °C | Agua | 0,01 mol/kg | 0,1 mol/kg | 1 mol/kg |
+| ---: | ---: | ---: | ---: | ---: |
+| 15 | 0,89 | 1141,45 | 10437,1 | 89900 |
+| 18 | 0,95 | 1219,93 | 11140,6 | sin dato |
+| 20 | 0,99 | 1273,03 | 11615,9 | 99170 |
+| 25 | 1,10 | 1408,23 | 12824,6 | 108620 |
+| 30 | 1,20 | 1546,63 | 14059,2 | 118240 |
+| 35 | 1,30 | 1687,79 | 15316,0 | 127970 |
+| 40 | 1,40 | 1831,27 | 16591,0 | 137810 |
+| 45 | 1,51 | 1976,62 | 17880,6 | 147720 |
+| 50 | 1,61 | 2123,43 | 19180,9 | 157670 |
+
+Interpolación lineal independiente por columna, sin extrapolar ni interpolar entre molalidades. Para KCl de 1 mol/kg a 18 °C se interpola el soluto entre 15 y 20 °C y se usa el agua tabulada a 18 °C. Para placas paralelas ideales con d en cm y A en cm², K = d/A en cm⁻¹, G = κ/K en µS y R = 10⁶/G en Ω. Se ignoran polarización y efectos de borde. La gráfica y el conductímetro convierten κ a mS/cm para muestras con KCl. El panel de resultados y los ejes del CSV conservan µS/cm. No hay compensación automática a 25 °C.

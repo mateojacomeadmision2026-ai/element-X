@@ -1,10 +1,11 @@
 import { useRef } from 'react'
+import { SolutionBench } from './SolutionBench'
 import {
   display,
   experiments,
   type Conditions,
   type Experiment,
-  measure,
+  type Reading,
 } from '../../chemistry/lab/experiments'
 
 function Glass() {
@@ -220,19 +221,22 @@ function Piston({ p, value }: { p: Conditions; value: number }) {
 export default function Bench({
   kind,
   p,
+  reading: r,
   change,
 }: {
   kind: Experiment
   p: Conditions
-  change: (v: number) => void
+  reading: Reading
+  change: (k: 'x' | 'y' | 'z', v: number) => void
 }) {
-  const r = measure(kind, p)
   const { x, y, z } = p
   const tit = kind === 'titulacion',
     salt = kind === 'sales'
   const min = experiments[kind].controls[0].min,
     max = experiments[kind].controls[0].max
   const grab = useRef<{ y: number; x: number; id: number } | null>(null)
+  if (kind === 'masa' || kind === 'conductividad' || kind === 'precipitacion')
+    return <SolutionBench kind={kind} p={p} change={change} glass={<Glass />} />
   const color = salt
     ? '#3688b7'
     : tit
@@ -246,7 +250,7 @@ export default function Bench({
   const caption = tit
     ? 'Bureta · NaOH 0,100 mol/L'
     : salt
-      ? 'Agua + ' + p.salt
+      ? 'Agua + ' + p.variant
       : kind === 'gases'
         ? 'Cilindro con émbolo'
         : 'Pipeta y agua'
@@ -285,6 +289,7 @@ export default function Bench({
           if (e.pointerId !== grab.current?.id) return
           const dy = (e.clientY - grab.current.y) / e.currentTarget.getScreenCTM()!.a
           change(
+            'x',
             grab.current.x + (kind === 'gases' ? -dy / 25 : tit ? dy / 1.5 : (-dy * (max - min)) / 180),
           )
         }}

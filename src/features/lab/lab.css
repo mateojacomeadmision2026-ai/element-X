@@ -734,3 +734,83 @@ dialog.wide:has(.xLab) {
     font-size: 0.88rem;
   }
 }
+.xSolutionBench .xApparatus {
+  top: 61px;
+  height: calc(100% - 104px);
+}
+.xSolutionBench > small {
+  padding: 6px 12px 12px;
+}
+.xChart svg {
+  touch-action: pan-y;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.xChart small {
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 4px 5px;
+}
+.xChart .xOther {
+  stroke: #eca545;
+}
+[data-theme='light'] .xChart .xOther {
+  stroke: #a34909;
+}
+.xInfo ol {
+  padding-left: 24px;
+  line-height: 1.58;
+}
+.xInfo li {
+  padding: 4px 0 4px 5px;
+}
+.xInfo li::marker {
+  color: var(--link);
+}
+.xInfo .lMath {
+  max-width: 460px;
+}
+.xSource {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.xControls .select {
+  max-width: 100%;
+}
+.xApparatus text {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 940px) {
+  .xControls > .select {
+    min-width: 0;
+    flex: 1 1 185px;
+  }
+  .xControls > .select:first-child {
+    min-width: min(214px, 100%);
+  }
+}
+@media (max-width: 760px) {
+  .xControls > .select:first-child {
+    flex: 1 1 245px;
+  }
+  .xControls > .select:nth-child(2) {
+    flex-basis: 210px;
+  }
+  .xSolutionBench .xSceneTop strong {
+    font-size: 1rem;
+  }
+  .xSolutionBench .xSceneTop small {
+    font-size: 0.77rem;
+  }
+  .xSolutionBench .xApparatus {
+    top: 63px;
+    height: calc(100% - 112px);
+  }
+  .xSolutionBench .xSceneTop {
+    padding: 12px 10px;
+  }
+}

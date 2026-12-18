@@ -57,6 +57,12 @@ export default function Guide() {
         repetirla o descarga el CSV. La copia del perfil incluye el cuaderno.
       </p>
       <p>
+        En <a href="#laboratorio/precipitacion">Precipitación</a>, arrastra el nivel de la probeta. En{' '}
+        <a href="#laboratorio/masa">Conservación de la masa</a>, compara las dos lecturas de la balanza
+        con el mismo avance. En <a href="#laboratorio/conductividad">Conductividad</a>, mueve las placas
+        o el termómetro. Puedes tocar las gráficas para probar otros valores.
+      </p>
+      <p>
         En <a href="#lewis">Lewis y resonancia</a>, prueba NO3- o CO3^2- y avanza hasta el paso 7.
         Compara los dibujos con el híbrido. Para estudiar sales, abre <a href="#redes">Redes iónicas</a>{' '}
         y selecciona el entorno de cada ion.
