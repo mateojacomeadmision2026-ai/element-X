@@ -21,3 +21,10 @@
 - Se optó por validar la biblioteca con RDKit durante la preparación y reutilizar en el navegador los cálculos de masa y composición. No se añadió una dependencia de ejecución. Las reglas de valencia se limitan a un conjunto explícito de 13 elementos.
 - Se usa un único contexto WebGL para el constructor, con esferas analíticas, varillas instanciadas y una marca de selección. Los diagramas SVG pueden usarse sin WebGL. Los perfiles controlan el presupuesto de píxeles y permiten priorizar consumo o detalle.
 - La galería usa un paquete opcional por su coste de almacenamiento. Los modelos, datos y créditos están incluidos en el núcleo offline. Las copias personales se gestionan desde el editor y están separadas del perfil.
+
+## Entrega 0.4
+
+- La clave de Lewis combina recuentos y carga. Una consulta con varias coincidencias ofrece una selección. Un compuesto sin esqueleto conocido se explica como fuera de cobertura. Los seis sólidos tienen rutas propias.
+- La resonancia conserva el esqueleto. Solo se promedian contribuyentes equivalentes de la misma convención. Las representaciones de octeto y de capa expandida se comparan por separado.
+- La red se genera con fracciones exactas de arista y proyecta las coordenadas tridimensionales en Canvas 2D. Se evita abrir un contexto WebGL para un máximo de 388 sitios y se reutilizan dos imágenes de esfera. Se conserva el control por teclado además de los gestos.
+- El primer banco incluye cuatro prácticas que conectan escala molecular y lecturas. Los parámetros y los datos tabulados están disponibles sin conexión. El cuaderno requiere una acción explícita para anotar. Se amplía el perfil a versión 2 con migración de la versión 1 para que ir de una práctica a una red conserve las lecturas.

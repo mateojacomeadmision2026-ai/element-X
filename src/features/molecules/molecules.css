@@ -593,3 +593,10 @@ dialog.wide:has(.builder) {
   color: #b0ddff;
   overflow-wrap: anywhere;
 }
+.mTutor {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 8px;
+  text-decoration: none;
+}

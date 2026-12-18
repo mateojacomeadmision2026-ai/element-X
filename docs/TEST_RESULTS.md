@@ -1,6 +1,6 @@
-# Resultados de verificación · 0.3
+# Resultados de verificación · 0.4
 
-**212 pruebas unitarias y 51 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
+**343 pruebas unitarias y 66 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
 
 ## Entorno
 
@@ -9,8 +9,8 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 | Control | Evidencia |
 | --- | --- |
 | Compilación | TypeScript estricto y Vite completados. Artefacto estático con manifest, iconos y caché de versión. |
-| Motor y almacenamiento | Vitest, ocho archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
-| Navegadores | Diecisiete casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
+| Motor y almacenamiento | Vitest, nueve archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
+| Navegadores | Veintidós casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
 | Sin red | En cada motor, recarga en /element-x/ sin red, apertura de la ficha de Cu, cálculo de H₂O y en un segundo recorrido apertura de Orbitales con comparación, cambio de n y funcionamiento del worker sin haber cargado esos módulos antes de desconectar. |
 | Actualización | Prueba de la versión 0.1. En servidor estático local bajo /element-X/ se cambió el identificador del service worker en una copia de prueba. Se comprobó instalación en espera, activación tras cerrar la página, eliminación de la caché anterior y conservación del favorito O en Chromium. |
 | Gráficos | Chromium con SwiftShader. Se probó rotación comparando capturas, sustitución de isótopo, carga, perfiles, núcleo y diez cambios de elemento con un lienzo activo. La prueba en otros motores valida la alternativa 2D cuando WebGL no está disponible, como ocurrió en Firefox. |
@@ -22,6 +22,19 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 Se comprobó selección táctil, apertura de la ficha y ausencia de desbordamiento horizontal exterior en 320 × 568, 375 × 667, 390 × 844, 430 × 932, 768 × 1024, 820 × 1180, 1180 × 820, 1024 × 1366, 1366 × 768, 1440 × 900 y 1920 × 1080.
 
 El flujo de Orbitales se comprobó también a 1180 × 820, 820 × 1180, 390 × 844 y 320 × 568. La prueba de rendimiento independiente ejecutó dos rondas de 16 elementos y dos rondas de 16 orbitales. Se verificó que al quedar en reposo no se generaran cuadros adicionales. La mejora posterior del giro usa un subconjunto de los vértices mientras se arrastra. La prueba de rendimiento comprueba la restauración de la geometría al terminar el gesto. Tras este último ajuste se repitieron los nueve recorridos que afectan a fichas, orbitales y WebGL, todos superados.
+
+## Comprobaciones de 0.4
+
+- Los nueve estados de los 107 recorridos se verificaron en todas las formas disponibles y en las dos convenciones cuando procede. Se probaron el presupuesto electrónico, la suma de cargas, la invariancia de posiciones y conectividad, los 89 vínculos por CID, la notación de iones, las fórmulas ambiguas y los trece ejemplos requeridos. Hay pruebas específicas para radicales, dueto, sexteto, capa expandida, cargas medias y órdenes fraccionarios.
+- Para cada red se comprobaron coordinación, distancias, neutralidad, proporción y multiplicidades ponderadas de 1 a 3 repeticiones por eje. La densidad ideal de NaCl es 2,163 g/cm³ con los datos de referencia.
+- Se verificaron la electroneutralidad y el producto iónico alrededor de la equivalencia y en los extremos. Se probaron solubilidad, límites de dominio, interpolación, conservación del soluto, relación inversa presión-volumen y muestras finitas de las cuatro gráficas.
+- Los navegadores siguieron el nitrato hasta el híbrido, eligieron un átomo, abrieron su modelo 3D, volvieron a Lewis, compararon convenciones de sulfato y eligieron entre isómeros. Sin conexión, recargaron Lewis, abrieron la red de NaCl, pasaron a CaF₂, giraron con teclado y compararon entornos. Desde KCl llegaron al vaso y comprobaron la saturación.
+- Se probó el arrastre de la bureta, la gráfica, la equivalencia, la respuesta al cuestionario, la lectura del fichero CSV, la recuperación después de recargar y el borrado confirmado. Una copia de perfil v1 pasó a v2, se anotó una lectura y se recuperó desde una copia nueva tras restablecer los datos. También se probaron entradas de cuaderno corruptas en Vitest.
+- En las tres rutas se comprobó el ancho del diálogo a 320 × 568, 390 × 844, 820 × 1180 y 1180 × 820. En la revisión visual se corrigieron las cargas SVG superpuestas y la escala que tapaba el electrodo. [Lewis](images/lewis.png) · [Redes](images/redes.png) · [Prácticas](images/laboratorio.png).
+
+Tras el ajuste de resolución se repitieron los cinco recorridos de laboratorio en los tres motores. Las 15 ejecuciones pasaron, incluida la selección de los cuatro perfiles. En Chromium con dos contactos táctiles emulados se comprobó además la pinza, el cambio de resolución de 1112 × 509 a 674 × 309, su restauración y la recuperación de la imagen inicial al centrar.
+
+En una secuencia táctil rápida, Chromium omitió en ocasiones el evento de clic después de recibir la pulsación y la liberación en Equivalencia. La lectura anotada seguía siendo la del arrastre anterior. Se reprodujo en una de 20 rondas y en dos de 30 al probar solo el ajuste de CSS. Ahora los accesos de la práctica y Anotar atienden la liberación de un toque dentro del botón y evitan duplicarlo con el clic posterior. Tras el cambio, 40 de 40 ciclos de arrastrar la bureta, tocar Equivalencia y anotar produjeron pH 7,00 con una sola entrada por ciclo. La prueba automatizada incluye un toque sin clic y otro con clic adicional.
 
 ## Comprobaciones de 0.3
 

@@ -1,4 +1,4 @@
-# Arquitectura · 0.3
+# Arquitectura · 0.4
 
 La entrada de Vite carga React y la hoja de estilos. La tabla se renderiza con HTML y CSS Grid. El esquema del elemento es SVG. La interfaz de navegación usa fragmentos de URL, por ejemplo `#ficha/26` y `#atlas/8`. La recarga solicita el mismo documento al servidor, incluso si el despliegue está en un subdirectorio.
 
@@ -7,7 +7,7 @@ La entrada de Vite carga React y la hoja de estilos. La tabla se renderiza con H
 1. `scripts/elements.py` transforma fuentes descargadas y verifica la alineación de símbolos y números atómicos. El proyecto incluye el JSON resultante.
 2. `src/chemistry` define búsquedas, configuraciones, iones, magnitudes, transiciones, análisis de fórmulas y balanceo. No depende del DOM ni de componentes.
 3. `src/features` transforma resultados en controles y vistas. La navegación abre diálogos nativos. Los paneles pesados se importan mediante React.lazy.
-4. `src/storage/profile.ts` aloja la versión 1 del perfil en IndexedDB con idb-keyval. Carga antes de guardar, valida al importar y al leer, y ofrece uso temporal si se bloquea el almacenamiento. Una nueva versión deberá migrar la versión 1 antes de llamar a validate.
+4. `src/storage/profile.ts` aloja la versión 2 del perfil en IndexedDB con idb-keyval. Carga antes de guardar, valida al importar y al leer, y ofrece uso temporal si se bloquea el almacenamiento. Al leer una copia de versión 1, `validate` conserva los datos existentes e inicia el cuaderno vacío.
 5. `scripts/offline.mjs` genera la lista de recursos y el identificador de la caché según el contenido de la compilación. Se limita al alcance de registro y no toca IndexedDB. Una versión nueva espera a que se cierren las pestañas de la versión anterior.
 
 ## Fichas
@@ -43,3 +43,12 @@ Stage conecta los diagramas SVG y una escena WebGL 2 bajo demanda. Los cambios d
 ## Extensión
 
 Al sumar un módulo, mantener el cálculo puro y probado fuera de React, definir procedencia y límites antes de mostrar resultados y registrar la ruta solo al disponer de una función utilizable. Mantener las descargas grandes fuera del precache cuando se añadan bibliotecas de imágenes y modelos.
+
+## Laboratorio virtual · 0.4
+
+`src/features/lab/Laboratory.tsx` carga por separado Prácticas, Lewis y Redes. Las rutas `#laboratorio`, `#lewis/943`, `#redes/CaF2` y `#laboratorio/sales/KCl` permiten pasar de un modelo de referencia a su explicación o a la práctica correspondiente. Los componentes y datos se incluyen en el núcleo offline. Las consultas a fuentes externas son opcionales.
+
+- `chemistry/lab/lewis.ts` normaliza fórmula y carga, resuelve estructuras sencillas con restricciones de capa o consulta el grafo existente y produce nueve estados didácticos. El diagrama SVG del editor recibe enlaces, cargas y asignaciones de electrones por etapa. La selección del contribuyente y la vista híbrida no modifican el modelo original.
+- `chemistry/lab/lattice.ts` separa las bases cristalográficas de la vista. Calcula peso de sitios compartidos, vecindad periódica y densidad. `features/lab/crystalView.ts` rota coordenadas 3D, proyecta ortogonalmente, ordena por profundidad y dibuja imágenes de esfera reutilizables en Canvas 2D. Solo solicita un cuadro cuando cambian el modelo, la cámara o el tamaño. Libera observadores, eventos y cuadros al desmontar.
+- `chemistry/lab/conditions.ts` define escalas, unidades y validación de las entradas del cuaderno. `experiments.ts` calcula resultados y curvas. La gráfica conserva sus muestras mientras solo cambia la abscisa. La lectura activa se calcula en las condiciones exactas. Los instrumentos SVG, los controles y la exportación utilizan el mismo modelo.
+- Cada lectura guarda identificador, tres cantidades y sal. Al leer o importar se comprueban tipo, intervalo y paso de cada variable. Se descartan campos extra y se recalculan los resultados. El JSON conserva las condiciones y el CSV incluye los valores calculados. No hay servicios de datos en ejecución.

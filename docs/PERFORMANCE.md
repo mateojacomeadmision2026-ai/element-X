@@ -1,6 +1,41 @@
-# Rendimiento · entrega 0.3
+# Rendimiento · entrega 0.4
 
-## Constructor molecular
+## Redes iónicas
+
+Se midió la compilación de producción con `node scripts/profile-lab.mjs http://127.0.0.1:3000/` en Linux, Chromium 161 headless, 1180 × 820 CSS, razón de píxeles 2 y tacto emulado. La prueba simula un arrastre mediante eventos de puntero durante aproximadamente 3,1 s. Usa fluorita en 3 × 3 × 3 con 388 sitios visibles en el modelo, incluidos los compartidos en el límite. Se contaron 388 dibujos de esfera en cada actualización, dos imágenes reutilizadas y un lienzo de proyección 3D en Canvas 2D. El visor no requiere GPU WebGL ni malla de triángulos.
+
+La primera medición a resolución constante de 1112 × 509 registró 139 cuadros, media de 44,5 FPS e intervalo p95 de 52,9 ms. Se redujeron los cálculos trigonométricos de la proyección a una vez por cuadro y se ajustó la resolución en Automática durante el arrastre y la pinza de redes con 100 sitios o más. Los modelos pequeños conservan la resolución. Los controles HTML mantienen su tamaño y densidad. Se probaron los cuatro perfiles por separado.
+
+| Perfil | Píxeles en reposo | Píxeles girando | Cuadros | FPS | Mediana en ms | p95 en ms |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Automática · 1 | 1112 × 509 | 674 × 309 | 148 | 44,7 | 16,7 | 30,3 |
+| Ahorro | 674 × 309 | 674 × 309 | 166 | 53,2 | 16,7 | 17,2 |
+| Equilibrada | 909 × 417 | 909 × 417 | 184 | 59,0 | 16,7 | 19,6 |
+| Alta | 1348 × 618 | 1348 × 618 | 185 | 59,4 | 16,7 | 18,1 |
+| Automática · 2 | 1112 × 509 | 674 × 309 | 187 | 60,0 | 16,7 | 17,0 |
+
+En Automática el número de píxeles de la prueba baja un 63 % durante el gesto. El límite es 980 000 píxeles y DPR 1,65 en reposo. En movimiento con redes densas y en Ahorro es de 300 000 y 1. En Equilibrada es de 610 000 y 1,35. En Alta es de 1 250 000 y 2. El script verifica que el giro cambia la imagen, que se restaura la resolución de reposo y que no se solicitan dibujos adicionales en dos ventanas de 1,2 s. Se observaron cero en ambas ventanas de cada prueba.
+
+El contador observa llamadas a Canvas desde JavaScript. La variabilidad en el entorno compartido impide atribuir a los perfiles una ganancia de velocidad concreta o inferir el consumo energético. Están pendientes el rendimiento sostenido con Safari, la presentación física de cuadros, la memoria y el calentamiento de un iPad A16.
+
+## Tamaño de producción 0.4
+
+159 archivos y 11 382 306 bytes sin compresión. El núcleo ocupa 1 520 548 bytes, con el service worker y 43 recursos precargados para el uso sin conexión. Las 115 fotos opcionales ocupan 9 861 758 bytes. El núcleo creció 73 443 bytes desde la 0.3. Los nuevos módulos se ejecutan bajo demanda. Los tamaños de Vite están en kB decimales.
+
+| Recurso | kB | kB gzip |
+| --- | ---: | ---: |
+| Entrada JS | 356,68 | 102,94 |
+| Navegación del laboratorio | 1,39 | 0,76 |
+| CSS del laboratorio | 9,75 | 2,83 |
+| Prácticas e instrumentos | 24,44 | 9,62 |
+| Lewis | 18,85 | 7,42 |
+| Diagrama compartido | 7,83 | 3,81 |
+| Vista de redes | 10,11 | 4,40 |
+| Cálculo de redes | 2,81 | 1,52 |
+
+## Mediciones históricas de 0.3
+
+### Constructor molecular
 
 Medición local de la compilación de producción con `node scripts/profile-molecules.mjs http://127.0.0.1:3000/`. Playwright, Chromium 161, Linux, SwiftShader, 1180 × 820 CSS, razón de píxeles 2 y tacto emulado. Se simula un arrastre con eventos de puntero durante 3,1 s. El contador usa llamadas WebGL desde JavaScript. No mide la presentación física de cada fotograma. Estos datos no permiten certificar el rendimiento de Safari ni de la GPU del A16.
 

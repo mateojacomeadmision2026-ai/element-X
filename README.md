@@ -2,7 +2,7 @@
 
 **Explora la materia. Comprende el universo.**
 
-Aplicación de química en español para estudiar los 118 elementos. La versión 0.3 funciona con recursos locales. Incluye tabla, fichas científicas, construcción de configuraciones, comparador, atlas de Bohr y núcleo, orbitales de hidrógeno, galerías, constructor molecular 3D, masa molar, composición porcentual y balanceo. La plataforma completa continúa en desarrollo.
+Aplicación de química en español para estudiar los 118 elementos. La versión 0.4 funciona con recursos locales. Incluye tabla, fichas científicas, construcción de configuraciones, comparador, atlas de Bohr y núcleo, orbitales de hidrógeno, galerías, constructor molecular 3D, Lewis, redes iónicas, laboratorio virtual, masa molar, composición porcentual y balanceo. La plataforma completa continúa en desarrollo.
 
 ![Tabla periódica en modo oscuro](docs/images/tabla.png)
 
@@ -23,6 +23,17 @@ Abre la ficha de cobre y revisa la conductividad a 293 K en Propiedades. En Gale
 En **Moléculas** gira la cafeína, elige un átomo y alterna Geometría local y Lewis. Biblioteca contiene 89 modelos. El filtro VSEPR reúne diez ejemplos. Prueba **Nuevo → C → C → O → Completar H** para construir etanol. Usa Guardar para crear una copia personal. Archivo permite descargar SDF o volver a importar un JSON de modelo.
 
 ![Constructor con cafeína y controles táctiles en pantalla horizontal](docs/images/moleculas.png)
+
+## Laboratorio virtual
+
+- **Lewis y resonancia** · Escribe `NO3-` o `SO₄²⁻` en `#lewis`. Sigue los nueve pasos. En el séptimo alterna entre las formas y el híbrido y toca cada átomo para ver su carga formal media. Prueba `C2H6O` para elegir entre etanol y éter dimetílico.
+- **Redes iónicas** · Introduce `NaCl` en Lewis o abre `#redes`. Arrastra para girar, amplía con dos dedos y compara los entornos de los iones. Prueba CaF₂ para ver dos coordinaciones distintas. NaCl y KCl enlazan con su práctica de disolución.
+- **Prácticas** · En `#laboratorio`, arrastra la bureta o usa los controles. Toca **Equivalencia** y comprueba cómo cambia el pH al añadir 0,01 mL. Compara la curva con el indicador. El menú permite cambiar a disolución y saturación, dilución o gases ideales.
+- **Cuaderno** · Pulsa **Anotar** para guardar hasta 50 lecturas locales. Al pie de la práctica, recupera las condiciones de una lectura, exporta CSV o vacía el cuaderno con confirmación. La copia JSON del perfil incluye el cuaderno. Al importar una copia antigua se inicia un cuaderno vacío.
+
+![Nitrato en el paso de resonancia](docs/images/lewis.png)
+
+[Red de NaCl](docs/images/redes.png) · [Titulación](docs/images/laboratorio.png) · [Modelos y fuentes](docs/SCIENTIFIC_SOURCES.md)
 
 ## Ejecución y pruebas
 
@@ -49,15 +60,15 @@ La compilación ejecuta `npm run check` y genera el sitio estático en `dist/`. 
 
 En Safari del iPad o iPhone, abre el sitio HTTPS, toca Compartir y selecciona **Añadir a pantalla de inicio**. Activa la opción de abrir como app web si aparece. Inicia la app instalada con conexión y verifica la disponibilidad en Configuración. Después prueba en modo avión. El navegador puede eliminar datos por falta de espacio. Exporta una copia JSON en Configuración antes de borrar los datos del sitio o cambiar de dispositivo.
 
-El núcleo incluye la biblioteca y funciona sin conexión tras la primera descarga en producción. Las 115 fotos se guardan al verlas si hay espacio. Para descargar el paquete completo de 9,86 MB, abre Galería → Fotos sin conexión. Una actualización puede renovar esta caché. Los modelos personales se exportan uno por uno desde Moléculas → Archivo, por separado de la copia del perfil.
+La biblioteca y el laboratorio se incluyen en el núcleo, disponible sin conexión tras la primera descarga en producción. Las 115 fotos se guardan al verlas si hay espacio. Para descargar el paquete completo de 9,86 MB, abre Galería → Fotos sin conexión. Una actualización puede renovar esta caché. Los modelos personales se exportan uno por uno desde Moléculas → Archivo, por separado de la copia del perfil.
 
-La app guarda tema, favoritos, último elemento e historiales en el navegador. El historial de cálculos conserva 30 entradas. No hay cuentas, telemetría ni sincronización. Las páginas externas de las fuentes requieren conexión.
+La app guarda tema, favoritos, último elemento, cuaderno e historiales en el navegador. El historial de cálculos conserva 30 entradas. No hay cuentas, telemetría ni sincronización. Las páginas externas de las fuentes requieren conexión.
 
 ## Estructura y continuidad
 
 - `src/app`, `src/components` y `src/styles` contienen navegación, controles, gráficos y diseño adaptable.
 - `src/chemistry` y `src/data` contienen algoritmos y datos. `scripts/elements.py`, `scripts/science.py` y `scripts/molecules.py` reproducen la importación a partir de las fuentes.
-- `src/features` reúne tabla, ficha, comparación, atlas, laboratorio de orbitales, moléculas, cálculos y configuración. `src/storage` gestiona el perfil.
+- `src/features` reúne tabla, ficha, comparación, atlas, laboratorio de orbitales, moléculas, laboratorio virtual, cálculos y configuración. `src/storage` gestiona el perfil.
 - `src/tests` y `e2e` contienen las pruebas. `public` y `scripts/offline.mjs` preparan la PWA.
 - Empieza por la [especificación](docs/SPECIFICATION.md), la [hoja de ruta](docs/ROADMAP.md), el [avance y trazabilidad](docs/PROGRESS.md) y el [siguiente paso](docs/NEXT_STEPS.md).
 - Consulta la [arquitectura](docs/ARCHITECTURE.md), las [decisiones](docs/DECISIONS.md), los [resultados](docs/TEST_RESULTS.md), el [rendimiento](docs/PERFORMANCE.md) y la [publicación en Pages o Cloudflare](docs/DEPLOYMENT.md).
@@ -66,4 +77,4 @@ La app guarda tema, favoritos, último elemento e historiales en el navegador. E
 
 Datos y referencias de CIAAW 2024, PubChem, Mendeleev 1.4.0, Royal Society of Chemistry y NIST DLMF. El [registro científico](docs/SCIENTIFIC_SOURCES.md) explica magnitudes, convenciones, transformaciones y límites. Revisa las [licencias de dependencias](public/THIRD_PARTY.txt) y de [Mendeleev](public/mendeleev-LICENSE.txt). El titular aún no ha elegido una licencia para el código propio. El icono y los esquemas SVG son originales. Las fotografías de [Images of Chemical Elements, Jumk.de](https://images-of-elements.com/) se incluyen bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Consulta los [créditos por archivo](public/gallery-credits.txt).
 
-Los datos de referencia no equivalen a una revisión experimental individual. Hay 13 mapas, siete pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. El laboratorio de orbitales representa un electrón en hidrógeno. El constructor admite 13 elementos y 80 átomos por estructura. La geometría propuesta es educativa. El laboratorio de experimentos, la academia, los juegos y el tutor siguen pendientes. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).
+Los datos de referencia no equivalen a una revisión experimental individual. Hay 13 mapas, siete pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. El laboratorio de orbitales representa un electrón en hidrógeno. El constructor admite 13 elementos y 80 átomos por estructura. La geometría propuesta es educativa. El generador cubre 107 estructuras de conectividad conocida. Once muestran formas equivalentes. Hay seis redes y cuatro prácticas idealizadas. Quedan por desarrollar el resto del laboratorio, la academia, los juegos y el tutor. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).

@@ -1,0 +1,736 @@
+dialog.wide:has(.xLab) {
+  width: min(1150px, 97vw);
+  max-height: 96dvh;
+}
+.dialogContent:has(.xLab) {
+  padding: 14px 20px 22px;
+}
+.xLab .control,
+.xLab .primary,
+.xLab .iconButton,
+.xLab .select,
+.xLab select {
+  min-height: 44px;
+}
+.xLab button {
+  touch-action: manipulation;
+}
+.xLab .iconButton {
+  width: 44px;
+}
+.xLab .row {
+  gap: 9px;
+}
+.xLab h3 {
+  margin: 0 0 9px;
+  font-size: 1.16rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.xLab p {
+  margin: 8px 0 14px;
+  line-height: 1.5;
+}
+.xAreas {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.xAreas a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 0 16px 8px;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+}
+.xAreas a[aria-current] {
+  color: var(--link);
+  border-color: var(--blue);
+}
+.xAreas a:hover {
+  color: var(--link);
+}
+.xControls {
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+.xControls .select:first-child {
+  min-width: 230px;
+}
+.xControls .control,
+.xControls .xToggle {
+  margin-left: auto;
+}
+.xToggle {
+  display: flex;
+  padding: 3px;
+  background: var(--bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  gap: 3px;
+}
+.xToggle button {
+  flex: 1;
+  font-size: 0.93rem;
+  min-height: 44px;
+  border-radius: 9px;
+  padding: 0 14px;
+  color: var(--muted);
+  font-weight: 530;
+  white-space: nowrap;
+}
+.xToggle button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--link);
+}
+.xSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.64fr) minmax(330px, 1fr);
+  gap: 15px;
+}
+.xScene {
+  position: relative;
+  border: 1px solid #345379;
+  border-radius: 16px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #edf5ff;
+  background: radial-gradient(ellipse at 45% 52%, #1c385d, #10233e 53%, #081224);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(382px, 49dvh, 535px);
+}
+.xScene:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#b1d8ff22 0.75px, transparent 1px) center / 21px 21px;
+  z-index: -1;
+}
+.xScene small {
+  color: #c1d3eb;
+  display: block;
+  font-size: 0.9rem;
+}
+.xSceneTop,
+.xLegend,
+.lBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+}
+.xSceneTop {
+  align-items: flex-start;
+}
+.xSceneTop strong {
+  font-size: 1.4rem;
+  letter-spacing: -0.025em;
+  font-weight: 580;
+  display: block;
+}
+.xSceneTop > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #98f1dc;
+  font-size: 0.86rem;
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #0a3c44;
+  border: 1px solid #58d7cb38;
+}
+.xSceneTop > span:before {
+  content: '';
+  background: #76ead1;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.xIcons {
+  display: flex;
+  flex-shrink: 0;
+  border: 1px solid #49678e99;
+  background: #0f213ad9;
+  border-radius: 12px;
+}
+.xIcons button {
+  color: #d7eaff;
+}
+.xIcons button:hover {
+  background: #233e62;
+}
+.xPanel {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 17px;
+}
+.xPanel b {
+  font-weight: 550;
+  color: var(--text);
+}
+.xPanel > small {
+  color: var(--link);
+  display: block;
+  margin-bottom: 4px;
+}
+.xPanel .link {
+  display: block;
+}
+.xNumbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 13px 0;
+}
+.xNumbers > div {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: fit-content;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+.xNumbers b {
+  font-size: 1.13rem;
+  font-weight: 585;
+  letter-spacing: -0.02em;
+}
+.xFoot {
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+.xFoot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  text-decoration: none;
+  padding: 0 14px 0 0;
+}
+.xFoot a:hover {
+  text-decoration: underline;
+}
+.xInfo {
+  border-top: 1px solid var(--border);
+}
+.xInfo summary {
+  padding: 16px 0;
+  cursor: pointer;
+  font-weight: 550;
+}
+.xInfo p {
+  margin-top: 0;
+}
+.lSearch {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lSearch input {
+  background: var(--panel);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 16px;
+  min-height: 44px;
+  padding: 0 12px;
+  flex: 1;
+  min-width: 120px;
+}
+.lSearch .select {
+  flex: 1;
+  min-width: 210px;
+}
+.lSearch + .xPanel {
+  margin-top: 14px;
+}
+.lSteps {
+  display: flex;
+  position: relative;
+  gap: 6px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+  isolation: isolate;
+}
+.lSteps:before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  border-top: 1px solid var(--border);
+  z-index: -1;
+}
+.lSteps button {
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+  position: relative;
+  font-size: 0.93rem;
+  font-weight: 540;
+}
+.lSteps button:before {
+  position: absolute;
+  inset: 5px;
+  content: '';
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  z-index: -1;
+}
+.lSteps button.done {
+  color: var(--link);
+}
+.lSteps button.done:before {
+  background: var(--tint);
+}
+.lSteps button[aria-current] {
+  color: white;
+  font-weight: 650;
+}
+.lSteps button[aria-current]:before {
+  background: var(--action);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px var(--tint);
+}
+.lSteps button:hover:before {
+  border-color: var(--blue);
+}
+.xLab .mDiagram,
+.xCrystal canvas,
+.xApparatus {
+  position: absolute;
+  left: 0;
+  top: 67px;
+  inset-inline: 0;
+  width: 100%;
+  height: calc(100% - 134px);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.xLab .mDiagram:active,
+.xCrystal canvas:active,
+.xApparatus:active {
+  cursor: grabbing;
+}
+.lScene .xSceneTop {
+  z-index: 1;
+  pointer-events: none;
+}
+.lScene .xIcons {
+  pointer-events: auto;
+}
+.lScene .xSceneTop strong {
+  font-size: 1.55rem;
+}
+.lBottom {
+  justify-content: center;
+  min-height: 61px;
+  text-align: center;
+  padding: 8px;
+}
+.lForms {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.lForms button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border: 1px solid #4f6994;
+  border-radius: 9px;
+  background: #10203c;
+  color: #d5e8ff;
+}
+.lForms button[aria-pressed='true'] {
+  background: #215dba;
+  border-color: #6db6ff;
+  color: white;
+}
+.lPanel {
+  display: flex;
+  flex-direction: column;
+}
+.lPanel .select {
+  align-self: flex-start;
+  margin-bottom: 10px;
+}
+.lPanel .lActions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.lActions button {
+  flex: 1;
+}
+.lPanel p {
+  font-size: 0.97rem;
+}
+.lMath {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 5px 0 10px;
+  padding: 5px 14px;
+}
+.lMath > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  color: var(--muted);
+  min-height: 36px;
+}
+.lMath > div + div {
+  border-top: 1px solid var(--line);
+}
+.lMath strong {
+  color: var(--link);
+  font-weight: 580;
+}
+.lEquation {
+  font-weight: 550;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--link);
+  padding: 13px 15px;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.lConvention {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.lConvention input {
+  height: 18px;
+  width: 18px;
+  flex-shrink: 0;
+  accent-color: var(--blue);
+}
+.xCrystal canvas {
+  top: 60px;
+  height: calc(100% - 126px);
+}
+.xLegend {
+  justify-content: flex-start;
+  gap: 16px;
+}
+.xLegend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 560;
+}
+.xLegend i {
+  width: 12px;
+  height: 12px;
+  background: #599fff;
+  border-radius: 50%;
+}
+.xLegend span + span i {
+  background: #30d4bb;
+}
+.xLegend small {
+  margin-left: auto;
+}
+.xLegend .xIcons {
+  margin-left: auto;
+}
+.xBench {
+  background: radial-gradient(ellipse at 42% 66%, #214265, #0d2038 65%, #09182e);
+}
+.xBench .xSceneTop strong {
+  font-size: 1.2rem;
+}
+.xBench > small {
+  text-align: center;
+  padding: 9px 8px 13px;
+}
+.xBench .xApparatus {
+  top: 62px;
+  height: calc(100% - 107px);
+  cursor: ns-resize;
+}
+.xParams {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.xDial {
+  margin-top: 6px;
+}
+.xDial > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.xDial b {
+  font-weight: 560;
+  white-space: nowrap;
+}
+.xDial label {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.xDial input {
+  flex: 1;
+  cursor: pointer;
+  height: 44px;
+  accent-color: var(--blue);
+  min-width: 0;
+  max-width: 100%;
+}
+.xDial .iconButton {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.xDial .iconButton .lucide {
+  width: 17px;
+}
+.xPresets {
+  margin-top: 12px;
+}
+.xPresets button {
+  flex: 1;
+  padding: 0 8px;
+  color: var(--link);
+  background: var(--tint);
+}
+.xParams .xReading {
+  margin: 13px 0 0;
+  color: var(--text);
+  font-size: 0.94rem;
+  min-height: 3em;
+}
+.xChart {
+  min-width: 0;
+}
+.xChart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--muted);
+  max-height: 238px;
+}
+.xChart text {
+  fill: currentColor;
+  font-size: 14px;
+}
+@media (max-width: 540px) {
+  .xChart text {
+    font-size: 16px;
+  }
+}
+.xLearn {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.xQuiz,
+.xNotebook {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.xQuiz .control {
+  white-space: normal;
+  text-align: left;
+}
+.xNotebook h3 {
+  margin: 0 auto 0 0;
+}
+.xNotebook > small {
+  display: block;
+  margin: 9px 0;
+}
+.xEntries {
+  display: grid;
+  overflow: auto;
+  max-height: 260px;
+  gap: 8px;
+}
+.xEntries .link {
+  justify-self: start;
+  min-height: 44px;
+}
+.xEntries > div {
+  display: grid;
+  gap: 4px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+@media (max-width: 940px) {
+  .dialogContent:has(.xLab) {
+    padding: 10px 12px 18px;
+  }
+  .xPanel {
+    padding: 12px;
+  }
+  .xSplit {
+    grid-template-columns: minmax(0, 1fr) 307px;
+    gap: 10px;
+  }
+  .xNumbers > div {
+    padding: 11px 9px;
+  }
+  .xNumbers b {
+    font-size: 1rem;
+  }
+  .xSceneTop {
+    padding: 12px;
+  }
+  .xToggle button {
+    padding: 0 8px;
+  }
+  .xLearn {
+    gap: 10px;
+  }
+  .xBench .xSceneTop strong {
+    font-size: 1.03rem;
+  }
+}
+@media (max-width: 760px) {
+  .xSplit,
+  .xLearn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xAreas a {
+    flex: 1;
+    text-align: center;
+    font-size: 0.92rem;
+    padding: 0 3px 9px;
+    gap: 4px;
+  }
+  .xAreas a svg {
+    display: none;
+  }
+  .xControls > .select:first-child {
+    flex: 1;
+    min-width: min(220px, 100%);
+  }
+  .xControls > .control {
+    margin-left: 0;
+  }
+  .xControls > .control,
+  .xControls > .primary {
+    flex: 1;
+  }
+  .xControls .xToggle {
+    flex: 1;
+  }
+  .xToggle button {
+    font-size: 0.83rem;
+    padding: 0 5px;
+    white-space: normal;
+  }
+  .lSearch .select {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+  .lSearch input {
+    min-width: 110px;
+  }
+  .lSteps {
+    gap: 0;
+  }
+  .lSteps button {
+    flex: 1;
+    min-width: 0;
+  }
+  .lSteps button:before {
+    height: auto;
+    aspect-ratio: 1;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(31px, 90%);
+  }
+  .xScene {
+    min-height: clamp(300px, 45dvh, 380px);
+  }
+  .xBench {
+    min-height: clamp(318px, 77vw, 415px);
+  }
+
+  .xSceneTop > span {
+    font-size: 0.76rem;
+    padding: 5px 8px;
+  }
+  .xSceneTop strong {
+    font-size: 1.15rem;
+  }
+  .xLegend {
+    padding: 9px;
+    gap: 10px;
+  }
+  .xLegend small {
+    display: none;
+  }
+  .lForms {
+    gap: 4px;
+  }
+  .lForms button {
+    min-width: 32px;
+    padding: 0 8px;
+  }
+  .xFoot {
+    font-size: 0.94rem;
+  }
+  .xNumbers > div {
+    flex-basis: 28%;
+  }
+  .xBench > small {
+    font-size: 0.82rem;
+  }
+  .xScene small {
+    font-size: 0.82rem;
+  }
+  .xBench .xSceneTop {
+    gap: 4px;
+  }
+}
+@media (max-width: 374px) {
+  .xLab .primary,
+  .xLab .control {
+    padding: 0 8px;
+  }
+  .xIcons .iconButton {
+    width: 38px;
+  }
+  .xBench .xSceneTop > span {
+    display: none;
+  }
+  .lForms button {
+    min-width: 28px;
+    padding: 0 5px;
+  }
+  .xDial label {
+    font-size: 0.88rem;
+  }
+}

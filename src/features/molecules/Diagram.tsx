@@ -15,7 +15,18 @@ export function Diagram({
   select,
   style,
   zoom,
-}: Selection & { style: Style2D; zoom: number }) {
+  allocation,
+}: Selection & {
+  style: Style2D
+  zoom: number
+  allocation?: {
+    free: number[]
+    charges: number[]
+    bonds: Graph['bonds']
+    average?: number[]
+    skeleton?: boolean
+  }
+}) {
   const [offset, pan] = useState({ x: 0, y: 0 })
   const start = useRef<{ x: number; y: number; scale: number } | null>(null)
   const info = g.atoms.map((_, i) => siteInfo(g, i))
@@ -35,7 +46,10 @@ export function Diagram({
       x: a.u,
       y: -a.v,
       grouped,
-      label: a.s + (n ? 'H' + (n > 1 ? chemicalText(String(n)) : '') : '') + chargeLabel(a.q),
+      label:
+        a.s +
+        (n ? 'H' + (n > 1 ? chemicalText(String(n)) : '') : '') +
+        chargeLabel(allocation?.charges[i] ?? a.q),
     }
   })
   const shown = sites.filter((a) => !a.grouped)
@@ -65,15 +79,17 @@ export function Diagram({
         start.current = null
       }}
     >
-      {g.bonds.map(({ a, b, order }) => {
+      {(allocation?.bonds ?? g.bonds).map(({ a, b, order }, index) => {
+        const target = allocation?.average?.[index] ?? order
+        const count = allocation?.skeleton ? 1 : Math.ceil(target)
         const p = sites[a],
           q = sites[b]
         if (p.grouped || q.grouped) return null
         const t = Math.atan2(q.y - p.y, q.x - p.x)
         return (
           <g key={a + '-' + b}>
-            {Array.from({ length: order }, (_, j) => {
-              const shift = (j - (order - 1) / 2) * 0.138,
+            {Array.from({ length: count }, (_, j) => {
+              const shift = (j - (count - 1) / 2) * 0.138,
                 dx = Math.sin(t) * shift,
                 dy = -Math.cos(t) * shift
               return (
@@ -83,7 +99,10 @@ export function Diagram({
                   y1={p.y + dy}
                   x2={q.x + dx}
                   y2={q.y + dy}
-                  stroke="#b2c8e7"
+                  stroke={allocation?.average && !Number.isInteger(target) ? '#64e4de' : '#b2c8e7'}
+                  strokeDasharray={
+                    allocation?.skeleton || (j >= target - 1 && target < count) ? '.09 .085' : undefined
+                  }
                   strokeWidth=".05"
                 />
               )
@@ -93,8 +112,8 @@ export function Diagram({
       })}
       {sites.map((a, i) => {
         if (a.grouped) return null
-        const half = Math.max(0.31, 0.119 * a.label.length + 0.06)
-        const n = info[i].nonbond
+        const half = Math.max(0.31, 0.122 * a.label.length + 0.09)
+        const n = allocation?.average ? 0 : (allocation?.free[i] ?? info[i].nonbond)
         const bonds = info[i].near.map((b) => Math.atan2(sites[b.index].y - a.y, sites[b.index].x - a.x))
         const directions: number[] = []
         // Repartir pares y electrones sin cruzar las direcciones de enlace.
@@ -128,13 +147,26 @@ export function Diagram({
               stroke={i === active ? '#70ecff' : palette[a.s].color}
               strokeWidth={i === active ? 0.055 : 0.028}
             />
-            <text textAnchor="middle" y=".12" fontSize=".355" fontWeight="600" fill="#f4f8ff">
+            <text
+              textAnchor="middle"
+              y="12"
+              fontSize="35.5"
+              transform="scale(.01)"
+              fontWeight="600"
+              fill="#f4f8ff"
+            >
               {a.label}
             </text>
             {directions.map((t, k) => (
               <g key={k} transform={'rotate(' + (t * 180) / Math.PI + ')'} fill="#f3d07b">
-                <circle cx=".46" cy={n === k * 2 + 1 ? 0 : -0.075} r=".049" />
-                {n > k * 2 + 1 && <circle cx=".46" cy=".075" r=".049" />}
+                <circle
+                  cx={0.46 + (half - 0.31) * Math.abs(Math.cos(t))}
+                  cy={n === k * 2 + 1 ? 0 : -0.075}
+                  r=".049"
+                />
+                {n > k * 2 + 1 && (
+                  <circle cx={0.46 + (half - 0.31) * Math.abs(Math.cos(t))} cy=".075" r=".049" />
+                )}
               </g>
             ))}
           </g>

@@ -106,3 +106,50 @@ Las 115 fotografías de 82 colecciones proceden de [Images of Chemical Elements,
 - [OpenStax Chemistry 2e, 7.3–7.6](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity) como referencia didáctica para Lewis, cargas y VSEPR. Se cuentan dominios enlazantes por vecino. Electrones no enlazantes = electrones de valencia del átomo neutro − carga formal asignada − suma de órdenes. Se contabilizan pares y electrones impares. La notación AXₙEₘ y la geometría electrónica se calculan para los casos tabulados. Los ángulos se miden por producto escalar en las coordenadas del modelo.
 - Reglas y límites exactos en `src/chemistry/molecules/graph.ts`. Hasta seis vecinos, carga formal por sitio entre −1 y +1, dueto de H, octeto de los elementos ligeros, sexteto permitido para B neutro y excepciones hipervalentes acotadas. Se permite editar fragmentos y capas incompletas. El editor no infiere estabilidad, resonancia, estado fundamental ni energía. El O₂ se dibuja con enlace doble en la convención de Lewis. La representación no resuelve su estado triplete.
 - El relleno espacial emplea valores aproximados de van der Waals en Å, según las convenciones de [Bondi](https://doi.org/10.1021/j100785a001) y [Mantina et al.](https://doi.org/10.1021/jp8111556). La colocación de átomos utiliza radios covalentes y una búsqueda angular local. Modificar el orden de enlace no ajusta automáticamente posiciones. La masa usa los pesos abreviados de la tabla sin corrección por electrones transferidos.
+
+## Lewis y resonancia · 0.4
+
+Referencias didácticas de OpenStax, *Chemistry 2e*, [estructuras de Lewis](https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures), [carga formal y resonancia](https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance) y [estructura molecular](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity). El catálogo usa los 89 CID de la biblioteca de 0.3 y añade 18 recorridos didácticos sin conformación 3D asociada. Los esquemas adicionales se definen en [lewis.ts](../src/chemistry/lab/lewis.ts).
+
+1. Composición y carga neta q definen la búsqueda. E = Σ nᵢvᵢ − q, con vᵢ electrones de valencia. Las fórmulas condensadas se reducen a recuentos. Hay más de una opción registrada para C₂H₆O, C₆H₁₄, C₆H₁₂O₆ y C₆H₁₃NO₂. Una sola coincidencia tampoco garantiza unicidad química.
+2. En 37 plantillas con centro y extremos conocidos se fija la ocupación objetivo de cada capa. La suma de ocupaciones cuenta dos veces cada electrón compartido. La suma de órdenes es por tanto (Σ ocupaciones − E) / 2. Se prueban órdenes de 1 a 3, solo 1 para H, y se descartan ocupaciones imposibles. Se minimiza la suma de valores absolutos de carga formal entre los candidatos válidos. Las restantes 70 estructuras usan órdenes dados por el grafo, incluido el éter dimetílico didáctico.
+3. Carga formal de un sitio = valencia − electrones libres − suma de órdenes incidentes. Para explicar la formación de enlaces múltiples, se devuelven los pares adicionales a un extremo en el reparto inicial. Esta secuencia representa una forma de realizar la contabilidad electrónica. No modela una reacción ni el movimiento temporal de electrones.
+4. Se contemplan duetos, sextetos, radicales y capas expandidas. Las convenciones alternativas en SO₂, SO₃, SO₄²⁻, SO₃²⁻ y PO₄³⁻ cambian la ocupación del centro. El dibujo hipervalente no presupone hibridación con orbitales d. O₂ ilustra la limitación de Lewis para el estado fundamental triplete. VSEPR se aplica de forma local y cualitativa.
+
+| Formas equivalentes de la convención inicial | Ejemplos |
+| ---: | --- |
+| 2 | O₃, NO₂⁻, NO₂, SO₂ y las dos representaciones de Kekulé del benceno |
+| 3 | NO₃⁻, CO₃²⁻, SO₃ y SO₃²⁻ |
+| 4 | PO₄³⁻ |
+| 6 | SO₄²⁻ |
+
+El híbrido promedia los órdenes y las cargas formales de los contribuyentes equivalentes mostrados. En nitrato, cada enlace N–O tiene orden medio 4/3 y cada oxígeno tiene carga formal media −2/3. La suma con +1 del N es −1. Es una media de representaciones. Las cargas parciales físicas requieren otro modelo. El catálogo no enumera todas las formas posibles, por ejemplo en moléculas orgánicas conjugadas.
+
+## Redes de sólidos · 0.4
+
+Se usan celdas convencionales ideales y [coordenadas fraccionarias](../src/chemistry/lab/lattice.ts). Referencia de geometría y conteo en [OpenStax 10.6](https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids). Aristas de las fichas indicadas, en Å. Se mantienen las cifras publicadas, sin suponer iguales condiciones de temperatura, presión y pureza.
+
+| Compuesto y origen de a | a en Å | Estructura | Z | Coordinación catión / anión |
+| --- | ---: | --- | ---: | --- |
+| [NaCl · halita](https://webmineral.com/data/Halite.shtml) | 5,6402 | Fm3̅m | 4 | 6 / 6 |
+| [KCl · silvita](https://webmineral.com/data/Sylvite.shtml) | 6,2931 | Fm3̅m | 4 | 6 / 6 |
+| [MgO · periclasa](https://webmineral.com/data/Periclase.shtml) | 4,203 | Fm3̅m | 4 | 6 / 6 |
+| [CsCl · referencia secundaria, 0,4119 nm](https://en.wikipedia.org/w/index.php?oldid=1385771434) | 4,119 | Pm3̅m | 1 | 8 / 8 |
+| [CaF₂ · fluorita](https://webmineral.com/data/Fluorite.shtml) | 5,463 | Fm3̅m | 4 | 8 / 4 |
+| [ZnS · esfalerita](https://webmineral.com/data/Sphalerite.shtml) | 5,406 | F4̅3m | 4 | 4 / 4 |
+
+Los vértices, aristas, caras e interiores aportan ⅛, ¼, ½ y 1 respectivamente. Se cuentan todos los sitios en el límite para dibujarlos y se ponderan al calcular la fórmula. La primera esfera reúne vecinos de especie opuesta a la distancia mínima entre 27 celdas trasladadas. Distancias teóricas a/2 en halita, √3 a/2 en CsCl y √3 a/4 en fluorita y blenda. La densidad ideal en g/cm³ es ZM / (Nₐ a³ × 10⁻²⁴) con M en g/mol y Nₐ = 6,02214076 × 10²³ mol⁻¹. El modelo de ZnS asigna cargas formales en una estructura con carácter covalente apreciable.
+
+## Prácticas · 0.4
+
+Modelos en [experiments.ts](../src/chemistry/lab/experiments.ts) y dominios de entrada en [conditions.ts](../src/chemistry/lab/conditions.ts). Las cifras corresponden a simulaciones. La precisión de la pantalla no representa incertidumbre experimental.
+
+- [Titulación ácido-base, OpenStax 14.7](https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations). HCl y NaOH fuertes a 25 °C, NaOH 0,100 mol/L, volúmenes aditivos, actividades ideales y producto iónico del agua 10⁻¹⁴. Con Δ = (CₐVₐ − CᵦVᵦ)/(Vₐ+Vᵦ), el balance de carga da h − Kw/h = Δ. Se resuelve la raíz positiva para hidronio, usando Kw dividido por la concentración de hidróxido cuando sobra base para evitar cancelación numérica. El azul de bromotimol usa tres colores ilustrativos, con transición aproximada entre pH 6,0 y 7,6.
+- [Molaridad y dilución, OpenStax 3.3](https://openstax.org/books/chemistry-2e/pages/3-3-molarity). Soluto coloreado ideal, sin reacción. C₂ = C₁V₁/(V₁ + V de agua). Con concentración molar y volúmenes en mL, el producto da mmol.
+- [Gas ideal, OpenStax 9.2](https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law). P = nRT/V. Se usa R = 8,314462618 kPa·L/(mol·K), equivalente a J/(mol·K). Las partículas del émbolo son esquemáticas, sin dinámica molecular.
+- [Solubility table, revisión 1351761616](https://en.wikipedia.org/w/index.php?oldid=1351761616), filas Sodium chloride y Potassium chloride. Fuente secundaria para solubilidad en g por 100 mL de agua a 1 atm. Se extraen las cifras de 0 a 80 °C. Se interpola linealmente entre vecinos disponibles sin extrapolar. Para KCl a 70 °C se obtiene 48,55 entre 45,8 y 51,3. La masa disuelta en equilibrio es el mínimo entre la masa añadida y S × V de agua / 100. La masa remanente se obtiene por diferencia.
+
+| °C | 0 | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| NaCl | 35,65 | 35,72 | 35,89 | 36,09 | 36,37 | 36,69 | 37,04 | 37,46 | 37,93 |
+| KCl | 28 | 31,2 | 34,2 | 37,2 | 40,1 | 42,6 | 45,8 | sin dato | 51,3 |

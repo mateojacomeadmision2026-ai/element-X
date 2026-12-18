@@ -29,7 +29,8 @@ export default function SettingsPane({
       <h3>Datos en este dispositivo</h3>
       <p>
         {profile.favorites.length} {profile.favorites.length === 1 ? 'favorito' : 'favoritos'} ·{' '}
-        {profile.recent.length} elementos consultados · {profile.history.length} fórmulas guardadas
+        {profile.recent.length} elementos consultados · {profile.history.length} fórmulas guardadas ·{' '}
+        {profile.notebook.length} {profile.notebook.length === 1 ? 'lectura' : 'lecturas'} de laboratorio
       </p>
       <p>
         Estos controles gestionan el perfil. Las moléculas se guardan aparte. Puedes exportarlas en
@@ -56,7 +57,7 @@ export default function SettingsPane({
               try {
                 if (file.size > 100000) throw Error()
                 const copy = validate(JSON.parse(await file.text()))
-                if (confirm('¿Reemplazar los datos locales por los de esta copia?')) {
+                if (confirm('¿Reemplazar el perfil y el cuaderno por los de esta copia?')) {
                   patch(copy)
                   notify('Copia importada.')
                 }
@@ -69,7 +70,11 @@ export default function SettingsPane({
         <button
           className="subtle"
           onClick={() => {
-            if (confirm('¿Restablecer preferencias, favoritos e historiales en este dispositivo?')) {
+            if (
+              confirm(
+                '¿Restablecer preferencias, favoritos, historiales y cuaderno en este dispositivo?',
+              )
+            ) {
               patch(defaults)
               notify('Datos restablecidos.')
             }

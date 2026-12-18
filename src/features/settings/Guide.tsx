@@ -50,6 +50,17 @@ export default function Guide() {
         </a>
         .
       </p>
+      <h3>Laboratorio virtual</h3>
+      <p>
+        En <a href="#laboratorio">Prácticas</a>, elige un experimento y arrastra el instrumento o usa los
+        controles. Pulsa Anotar para comparar resultados en el cuaderno. Recupera una lectura para
+        repetirla o descarga el CSV. La copia del perfil incluye el cuaderno.
+      </p>
+      <p>
+        En <a href="#lewis">Lewis y resonancia</a>, prueba NO3- o CO3^2- y avanza hasta el paso 7.
+        Compara los dibujos con el híbrido. Para estudiar sales, abre <a href="#redes">Redes iónicas</a>{' '}
+        y selecciona el entorno de cada ion.
+      </p>
       <h3>Convenciones y fuentes</h3>
       <p>
         Se sitúan La y Ac en el grupo 3 y se separan las series 57–71 y 89–103. Otros esquemas colocan Lu

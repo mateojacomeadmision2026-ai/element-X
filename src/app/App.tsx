@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import {
   Grid3X3,
+  FlaskConical,
+  Boxes,
+  Workflow,
   Network,
   Orbit,
   Atom,
@@ -21,6 +24,7 @@ import { Modal, List, IconButton } from '../components/UI'
 import PeriodicTable from '../features/periodic-table/PeriodicTable'
 import Guide from '../features/settings/Guide'
 import SettingsPane from '../features/settings/SettingsPane'
+const Laboratory = lazy(() => import('../features/lab/Laboratory'))
 const Molecules = lazy(() => import('../features/molecules/Builder'))
 const Lab = lazy(() => import('../features/quantum-orbitals/Lab'))
 function orbitals(n: number, index: number) {
@@ -35,6 +39,7 @@ const sections = [
   { id: 'atlas', name: 'Atlas 3D', title: 'Atlas atómico', Icon: Atom },
   { id: 'orbitales', name: 'Orbitales', title: 'Orbitales cuánticos', Icon: Orbit },
   { id: 'moleculas', name: 'Moléculas', title: 'Constructor molecular', Icon: Network },
+  { id: 'laboratorio', name: 'Laboratorio', title: 'Laboratorio virtual', Icon: FlaskConical },
   { id: 'calculos', name: 'Cálculos', title: 'Calculadoras químicas', Icon: Calculator },
   { id: 'favoritos', name: 'Favoritos', title: 'Favoritos', Icon: Star },
   { id: 'historial', name: 'Historial', title: 'Historial de consultas', Icon: History },
@@ -59,13 +64,21 @@ export default function App() {
   const [section, num] = path.split('/')
   const current = byZ(Number(num)) ?? byZ(profile.last)
   const results = search(q).slice(0, 6)
+  const lab = ['laboratorio', 'redes', 'lewis'].includes(section)
   const tools = sections
     .slice(1)
+    .concat([
+      { id: 'lewis', name: 'Lewis', title: 'Lewis y resonancia', Icon: Workflow },
+      { id: 'redes', name: 'Redes', title: 'Redes iónicas', Icon: Boxes },
+    ])
     .filter((s) =>
       normalize(
         s.title +
           ' ' +
           s.name +
+          (s.id === 'laboratorio'
+            ? ' titulación pH disolución sales dilución gases ideales experimentos'
+            : '') +
           (s.id === 'calculos' ? ' masa molar composición fórmulas balanceo ecuaciones' : ''),
       ).includes(normalize(q)),
     )
@@ -73,6 +86,8 @@ export default function App() {
     sections.find((s) => s.id === section && s.id !== 'tabla')?.title ??
     (
       {
+        lewis: 'Laboratorio virtual',
+        redes: 'Laboratorio virtual',
         ficha: 'Ficha del elemento',
         ajustes: 'Configuración',
         comparar: 'Comparar elementos',
@@ -231,10 +246,13 @@ export default function App() {
               clear()
               go(id)
             }}
-            aria-current={section === id ? 'page' : undefined}
+            aria-current={section === id || (lab && id === 'laboratorio') ? 'page' : undefined}
+            aria-label={name}
+            data-module={id}
           >
             <Icon />
             <span>{name}</span>
+            {id === 'laboratorio' && <span className="xShort">Lab</span>}
           </button>
         ))}
       </nav>
@@ -256,7 +274,7 @@ export default function App() {
           key={section}
           title={modalTitle}
           close={close}
-          wide={['comparar', 'atlas', 'orbitales', 'moleculas'].includes(section)}
+          wide={lab || ['comparar', 'atlas', 'orbitales', 'moleculas'].includes(section)}
         >
           <Suspense fallback={<p>Cargando…</p>}>
             {section === 'ficha' && (
@@ -267,6 +285,7 @@ export default function App() {
               <Lab key={path} n={Number(num)} index={Number(path.split('/')[2])} />
             )}
             {section === 'moleculas' && <Molecules initial={Number(num)} key={path} />}
+            {lab && <Laboratory store={store} path={path} key={path} />}
             {section === 'calculos' && <CalculatorPane store={store} />}
             {section === 'comparar' && <Compare selection={selection} select={select} open={open} />}
             {section === 'guia' && <Guide />}

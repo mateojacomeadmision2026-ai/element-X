@@ -115,6 +115,11 @@ export default function Builder({ initial }: { initial: number }) {
           entry={library.find((e) => e.cid === cid)}
         />
       )}
+      {cid && (
+        <a className="mTutor" href={'#lewis/' + cid}>
+          Estudiar Lewis y resonancia paso a paso →
+        </a>
+      )}
       <details className="mData">
         <summary>
           Rendimiento 3D <span>{quality}</span>

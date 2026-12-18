@@ -523,3 +523,241 @@ test('galería opcional, celda de cobre y apertura de otra colección en modo av
     .toBeGreaterThan(0)
   await context.setOffline(false)
 })
+
+test('Lewis progresivo, resonancia, isómeros y enlace con el constructor', async ({ page }) => {
+  await button(page, 'Laboratorio').click()
+  await page.getByRole('link', { name: 'Lewis y resonancia' }).click()
+  const drawing = page.locator('.lScene .mDiagram')
+  const panel = page.locator('.lPanel')
+  await expect(panel).toContainText('24 e⁻')
+  await expect(drawing.locator('line')).toHaveCount(0)
+  for (const [lines, dots] of [
+    [3, 0],
+    [3, 0],
+    [3, 18],
+    [4, 16],
+    [4, 16],
+  ]) {
+    await button(page, 'Siguiente').click()
+    await expect(drawing.locator('line')).toHaveCount(lines)
+    await expect(drawing.locator('circle')).toHaveCount(dots)
+  }
+  await expect(drawing).toContainText('N⁺')
+  await page.getByLabel('Átomo de Lewis').selectOption('1')
+  await expect(panel).toContainText('6 − 6 − 1 = −1')
+  await button(page, 'Paso 7 · Resonancia').click()
+  await expect(panel).toContainText('1,333')
+  await button(page, 'Forma 2').click()
+  await expect(drawing.locator('text').nth(2)).toHaveText('O')
+  await button(page, 'Híbrido').click()
+  await page.getByLabel('Átomo de Lewis').selectOption('3')
+  await expect(panel).toContainText('Carga formal media −0,667')
+  await expect(drawing.locator('line[stroke-dasharray]')).toHaveCount(3)
+  await button(page, 'Paso 9 · Geometría molecular').click()
+  await expect(panel).toContainText('AX₃')
+  await page.getByRole('link', { name: 'Abrir modelo 3D' }).click()
+  await expect(page).toHaveURL(/#moleculas\/943$/)
+  await page.locator('.mTutor').click()
+  await expect(page).toHaveURL(/#lewis\/943$/)
+  const input = page.getByLabel('Fórmula de Lewis')
+  await input.fill('SO₄²⁻')
+  await button(page, 'Generar').click()
+  await button(page, 'Paso 7 · Resonancia').click()
+  await expect(page.locator('.lForms [aria-label]')).toHaveCount(6)
+  await page.getByRole('checkbox', { name: /Usar 8/ }).check()
+  await expect(panel).toContainText('una sola representación')
+  await input.fill('C2H6O')
+  await button(page, 'Generar').click()
+  await button(page, 'Éter dimetílico').click()
+  await expect(page.locator('.lScene')).toContainText('Éter dimetílico')
+  await input.fill('FeCl3')
+  await input.press('Enter')
+  await expect(page.getByRole('alert')).toContainText('conectividad revisada')
+})
+test('Redes iónicas, coordinación periódica y simulación de disolución sin conexión', async ({
+  page,
+  context,
+}) => {
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  await context.setOffline(true)
+  await page.goto('./#lewis')
+  await page.reload()
+  await page.getByLabel('Fórmula de Lewis').fill('NaCl')
+  await button(page, 'Generar').click()
+  await page.getByRole('link', { name: /Explorar la red/ }).click()
+  const crystal = page.getByLabel('Cristal', { exact: true })
+  await crystal.selectOption('CaF2')
+  await button(page, '3 × 3 × 3').click()
+  await expect(page.locator('.xPanel')).toContainText('108 unidades fórmula')
+  const canvas = page.locator('.xCrystal canvas')
+  await expect
+    .poll(() => canvas.evaluate((c: HTMLCanvasElement) => c.width * c.height))
+    .toBeGreaterThan(1000)
+  expect(await canvas.evaluate((c: HTMLCanvasElement) => c.width * c.height)).toBeLessThanOrEqual(980000)
+  const frame = () => canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL())
+  const before = await frame()
+  await canvas.press('ArrowRight')
+  await expect.poll(frame).not.toBe(before)
+  await page.locator('.xInfo summary').filter({ hasText: 'Rendimiento de la red' }).click()
+  for (const [mode, limit] of [
+    ['Ahorro', 300000],
+    ['Equilibrada', 610000],
+    ['Alta', 1250000],
+    ['Automática', 980000],
+  ] as const) {
+    await page.getByLabel('Calidad de la red').selectOption(mode)
+    await expect(page.locator('.xInfo[open] summary')).toContainText(mode)
+    await canvas.scrollIntoViewIfNeeded()
+    await expect
+      .poll(() => canvas.evaluate((c: HTMLCanvasElement) => c.width * c.height))
+      .toBeLessThanOrEqual(limit)
+  }
+  await button(page, 'Entorno de Ca²⁺').click()
+  await expect(page.locator('.xPanel h3')).toContainText('8 vecinos')
+  await button(page, 'Entorno de F⁻').click()
+  await expect(page.locator('.xPanel h3')).toContainText('4 vecinos')
+  await crystal.selectOption('KCl')
+  await page.getByRole('link', { name: /Simular disolución/ }).click()
+  await expect(page.getByLabel('Sal', { exact: true })).toHaveValue('KCl')
+  await expect(page.locator('.xNumbers')).toContainText('34,2 g')
+  await button(page, 'Saturar').click()
+  await expect(page.locator('.xReading')).toContainText('sin exceso de sólido')
+  await context.setOffline(false)
+})
+test('Instrumentos, equivalencia, gráfica, cuestionario y exportación CSV', async ({ page }) => {
+  await button(page, 'Laboratorio').click()
+  const data = page.locator('.xNumbers')
+  const bench = page.locator('.xApparatus')
+  await expect(data).toContainText('1,95')
+  const graph = page.locator('.xChart circle')
+  const x = await graph.getAttribute('cx')
+  const box = (await bench.boundingBox())!
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.28)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.32, { steps: 4 })
+  await page.mouse.up()
+  await expect(graph).not.toHaveAttribute('cx', x!)
+  // Algunos navegadores omiten el click sintético del primer toque tras un arrastre.
+  const tapWithoutClick = async (name: string) => {
+    const target = button(page, name)
+    await target.scrollIntoViewIfNeeded()
+    await target.evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      for (const type of ['pointerdown', 'pointerup']) {
+        el.dispatchEvent(
+          new PointerEvent(type, {
+            pointerType: 'touch',
+            isPrimary: true,
+            pointerId: 4,
+            clientX: r.x + r.width / 2,
+            clientY: r.y + r.height / 2,
+            bubbles: true,
+          }),
+        )
+      }
+    })
+  }
+  await tapWithoutClick('Equivalencia')
+  await expect(data).toContainText('7,00')
+  await button(page, 'Anotar').click()
+  await button(page, 'Aumentar NaOH añadido').click()
+  await expect(page.locator('.xReading')).toContainText('Exceso de base')
+  const kind = page.getByLabel('Práctica', { exact: true })
+  await kind.selectOption('dilucion')
+  await button(page, '+10 mL').click()
+  await button(page, 'Duplicar volumen').click()
+  await expect(data).toContainText('0,1 mol/L')
+  await button(page, 'Los moles de soluto').click()
+  await expect(page.locator('.xQuiz [role=status]')).toContainText('Correcto')
+  await button(page, 'Anotar · 1').click()
+  await kind.selectOption('gases')
+  await tapWithoutClick('Mitad del volumen')
+  await page
+    .getByRole('button', { name: /Mitad del volumen/ })
+    .evaluate((el) => el.dispatchEvent(new MouseEvent('click', { detail: 1, bubbles: true })))
+  await expect(data).toContainText('199,55 kPa')
+  await button(page, 'Repetir').click()
+  await expect(data).toContainText('99,77 kPa')
+  const [saved] = await Promise.all([page.waitForEvent('download'), button(page, 'CSV').click()])
+  const csv = await readFile(await saved.path(), 'utf8')
+  expect(csv).toContain('pH 7,00')
+  expect(csv).toContain('Concentración 0,1 mol/L')
+  await page.reload()
+  await button(page, 'Recuperar lectura 1').click()
+  await expect(data).toContainText('7,00')
+  await button(page, 'Recuperar lectura 2').click()
+  await expect(kind).toHaveValue('dilucion')
+  await button(page, 'Vaciar cuaderno').click()
+  await button(page, 'Confirmar borrado').click()
+  await expect(button(page, 'CSV')).toBeDisabled()
+})
+test('Laboratorio adaptable en teléfono y tableta', async ({ page }) => {
+  for (const [route, selector] of [
+    ['laboratorio', '.xApparatus'],
+    ['redes', '.xCrystal canvas'],
+    ['lewis', '.lScene'],
+  ]) {
+    await page.goto('./#' + route)
+    await expect(page.locator(selector)).toBeVisible()
+    if (route === 'lewis') {
+      await page.getByLabel('Ejemplos de Lewis').selectOption('SO4^2-')
+      await button(page, 'Paso 7 · Resonancia').click()
+    }
+    for (const [width, height] of [
+      [320, 568],
+      [390, 844],
+      [820, 1180],
+      [1180, 820],
+    ]) {
+      await page.setViewportSize({ width, height })
+      expect(
+        await page.locator('dialog').evaluate((d) => d.scrollWidth - d.clientWidth),
+      ).toBeLessThanOrEqual(1)
+    }
+  }
+})
+
+test('Importa un perfil de 0.3 y recupera su cuaderno tras exportar y restablecer', async ({ page }) => {
+  page.on('dialog', (d) => d.accept())
+  await button(page, 'Configuración').click()
+  const file = page.locator('input[type=file]')
+  const old = {
+    version: 1,
+    last: 26,
+    theme: 'light',
+    history: ['CO2'],
+    favorites: [26, 8],
+    recent: [26],
+  }
+  await file.setInputFiles({
+    name: 'v1.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(old)),
+  })
+  await expect(page.locator('dialog')).toContainText('2 favoritos')
+  await expect(page.locator('dialog')).toContainText('0 lecturas')
+  await close(page)
+  await button(page, 'Laboratorio').click()
+  await button(page, 'Equivalencia').click()
+  await button(page, 'Anotar').click()
+  await close(page)
+  await button(page, 'Configuración').click()
+  const [copy] = await Promise.all([
+    page.waitForEvent('download'),
+    button(page, 'Exportar JSON').click(),
+  ])
+  const path = await copy.path()
+  const saved = JSON.parse(await readFile(path, 'utf8'))
+  expect(saved.version).toBe(2)
+  expect(saved.favorites).toEqual(old.favorites)
+  expect(saved.notebook[0].p.x).toBe(25)
+  await button(page, 'Restablecer').click()
+  await expect(page.locator('dialog')).toContainText('0 lecturas')
+  await file.setInputFiles(path)
+  await expect(page.locator('dialog')).toContainText('1 lectura')
+  await close(page)
+  await button(page, 'Laboratorio').click()
+  await button(page, 'Recuperar lectura 1').click()
+  await expect(page.locator('.xNumbers')).toContainText('7,00')
+})

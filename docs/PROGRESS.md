@@ -1,6 +1,6 @@
-# ELEMENT X · Informe de entrega 0.3
+# ELEMENT X · Informe de entrega 0.4
 
-**Estado global [~]**. Tercera entrega funcional centrada en propiedades de materiales, galerías y construcción molecular. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
+**Estado global [~]**. Cuarta entrega funcional. Continúa la 0.3 con Lewis, resonancia, redes iónicas y el primer banco de prácticas. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
 
 ## Matriz de trazabilidad
 
@@ -13,12 +13,12 @@
 | 2 · 7, 13, 25 | [x] 118 identidades, pesos y referencias, configuraciones, unidades térmicas, iones seleccionados, fórmulas y conservación en src/chemistry. [x] Registro de fuentes por magnitud en Propiedades, SCIENTIFIC_SOURCES y scripts/science.py. | Metadatos químicos y verificación independiente. |
 | 3 · 5–6, 17–18 | [~] src/features/periodic-table, element-detail y compare. Tabla clásica y de 32 columnas, compacta, lista y práctica. Leyenda, filtros, mapas, detalles y comparación de 2–6 elementos con barras, CSV e impresión. | Micrografías, historia, reactividad y tendencias. |
 | 4 · 8–9, 22 | [~] src/features/atomic-viewer y quantum-orbitals. Bohr, corte nuclear, transparencia, etiquetas para A ≤ 20, isótopos, iones, cuatro perfiles en el atlas, recuperación WebGL, modelos 2D y orbitales de H. | Medir en iPad A16, ampliar controles y captura de imagen. |
-| 5 · 10–11 | [~] src/chemistry/molecules y src/features/molecules. Grafo, VSEPR, biblioteca verificada, representación de Lewis a partir del grafo, edición, copias y exportación. | Generador de Lewis por pasos, resonancia y redes iónicas. |
+| 5 · 10–11 | [~] src/chemistry/molecules y src/features/molecules. Grafo, VSEPR, biblioteca verificada, edición, copias, exportación y recorridos de Lewis. Cálculo de coordinación y densidad en src/chemistry/lab. | Ampliar deslocalización y estructuras cristalinas. |
 | 6 · 13 | [~] src/features/calculators. Masa molar, composición y balanceo con pasos, ejemplos e historial. | Otras 37 operaciones y nomenclatura. |
-| 7 · 12 | [ ] Sin experimentos virtuales. | Ecuaciones e instrumentos del primer escenario. |
+| 7 · 12 | [~] Cuatro prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Ampliar hasta cubrir los 30 experimentos con sus objetivos individuales. |
 | 8 · 14 | [ ] Sin contenido de academia. | Definir y revisar la primera lección. |
 | 9 · 15–17 | [~] src/chemistry/properties.ts estima fases a presión fija. | Bioquímica, medicina, universo, historia y simulador de partículas. |
-| 10 · 19–21 | [~] Preferencias e historial de uso almacenados. | Tutor, desafíos, progreso académico y repaso espaciado. |
+| 10 · 19–21 | [~] Perfil v2 con preferencias, historial y cuaderno de prácticas. Migración de v1. | Tutor, desafíos, progreso académico y repaso espaciado. |
 | 11 · 24 | [~] public, scripts/offline.mjs y sw.template.js. Manifest, iconos, offline y sustitución de caché conservando datos. | Paquete opcional de fotos implementado. Falta comprobar cuota e instalación física. |
 | 12 · 22–23, 25–27, 30 | [~] src/tests, e2e, TEST_RESULTS y PERFORMANCE. [!] Sin equipo Apple físico. | Rendimiento y revisión de módulos futuros. |
 | 13 · 31–34 | [~] Artefacto estático, preparación de workflow y guía de despliegue. | Publicación solo con configuración y autorización. |
@@ -32,15 +32,16 @@
 - Dos vistas 3D esquemáticas, un modelo de estado a presión fija y tres operaciones de cálculo en dos pestañas.
 - 90 descripciones de aspecto, 83 clasificaciones magnéticas y 63 entradas cristalográficas. 29 celdas cúbicas giratorias. 115 fotos de 82 elementos con enlaces de atribución.
 - 89 estructuras con identidad contrastada con PubChem. 81 conformaciones de PubChem3D y 8 modelos geométricos didácticos. Diez ejemplos VSEPR, cuatro representaciones 3D y tres diagramas 2D. El editor admite 13 símbolos y hasta 80 sitios.
-- Cero experimentos de laboratorio, lecciones, preguntas de banco, ejercicios académicos, tarjetas de estudio y juegos completos.
-- 212 casos unitarios y 17 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
+- 107 recorridos de nueve pasos para 102 combinaciones de composición y carga. 37 plantillas con cálculo de órdenes y 70 grafos con conectividad y órdenes dados. Once ejemplos de resonancia, cinco comparaciones entre convenciones de capa y seis redes cúbicas en cuatro familias.
+- Cuatro prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Se agrupan varios objetivos del laboratorio en una misma práctica. No se contabilizan como experimentos adicionales. La academia, su banco, las tarjetas y los juegos siguen pendientes.
+- 343 casos unitarios y 22 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
 
 ## Cambios del hito
 
-- [x] Fichas, mapas y comparador. Los [datos](SCIENTIFIC_SOURCES.md) incluyen condiciones, procedencia y límites. Las galerías distinguen muestras, aplicaciones, emisiones y materiales relacionados. Los [créditos](../public/gallery-credits.txt) incluyen huellas por archivo.
-- [x] [Constructor](images/moleculas.png) en `#moleculas`. El editor incorpora enlaces, cargas, hidrógenos, historial, manipulación 3D, copias en IndexedDB y exportación SDF y JSON. Los diagramas en SVG permiten continuar si se pierde WebGL. Ver [arquitectura](ARCHITECTURE.md).
-- [x] Medición de 57,2 FPS en el giro de sacarosa durante 3,1 s con SwiftShader a 1180 × 820 y tacto emulado. Un contexto en 16 cambios y cero cuadros en reposo. Núcleo de 1,45 MB y fotografías opcionales de 9,86 MB.
-- [~] Queda pendiente la medición física de Safari en iPad A16. Ver [límites](KNOWN_ISSUES.md) y [protocolo](TESTING.md). Continúan abiertas otras fases de la plataforma.
+- [x] [Lewis y resonancia](images/lewis.png) en `#lewis`. Se cubren los 13 ejemplos exigidos en la sección 11, incluidos iones y excepciones al octeto. También hay radicales, comparación de contribuyentes e híbrido. Los 89 modelos de referencia enlazan con su recorrido. Una consulta ambigua pide elegir.
+- [x] [Redes iónicas](images/redes.png) en `#redes`. Giro, pinza, zoom, réplica hasta 27 celdas, primer entorno, proporciones, electroneutralidad y densidad ideal con [fuentes](SCIENTIFIC_SOURCES.md). Cuatro perfiles de calidad y dibujo bajo demanda. En dos giros de fluorita con 388 sitios, Chromium registró 44,7 y 60,0 FPS en Automática. El núcleo offline ocupa 1,52 MB y las fotos opcionales, 9,86 MB.
+- [x] [Laboratorio](images/laboratorio.png) en `#laboratorio`. Titulación de ácido y base fuertes con indicador, disolución y saturación de dos sales, dilución y gas ideal. Los montajes se pueden recuperar desde el cuaderno, descargar en CSV y llevar en la copia JSON del perfil.
+- [~] En [arquitectura](ARCHITECTURE.md) se describen la integración y la migración. En [resultados](TEST_RESULTS.md) y [rendimiento](PERFORMANCE.md) se distinguen los ensayos de navegador de las pruebas físicas pendientes en Safari y iPad A16. La plataforma completa sigue en desarrollo.
 
 ## Continuidad
 
