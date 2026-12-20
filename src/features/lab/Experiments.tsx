@@ -1,6 +1,7 @@
 import { notebookLimit, optionsFor, accepts, type Entry as Row } from '../../chemistry/lab/conditions'
-import { useState, useMemo, useRef, type ReactNode } from 'react'
-import { Download, Minus, Plus, RotateCcw, NotebookPen, Trash2 } from 'lucide-react'
+import { heating, limits, stages, phaseChange } from '../../chemistry/lab/thermal'
+import { useEffect, useState, useMemo, useRef, type ReactNode } from 'react'
+import { Play, Pause, Download, Minus, Plus, RotateCcw, NotebookPen, Trash2 } from 'lucide-react'
 import { IconButton, Select } from '../../components/UI'
 import { download, type Store } from '../../storage/profile'
 import {
@@ -194,7 +195,44 @@ export default function Experiments({
   const rows = store.profile.notebook
   const record = (notebook: Row[]) => store.patch({ notebook })
   const start = useRef<HTMLDivElement>(null)
+  const [running, run] = useState(false)
+  const [rate, setRate] = useState(10)
+  const timed = kind === 'estados' || kind === 'calentamiento'
+  const duration =
+    kind === 'estados' ? phaseChange(p).duration : kind === 'calentamiento' ? heating(p).duration : 0
+  const maximum = experiments[kind].controls[0].max
+  const origin = useRef(0)
+  // Cuenta tiempo real transcurrido, sin acumular redondeo ni avanzar en segundo plano.
+  useEffect(() => {
+    if (!running || !duration) return
+    const start = performance.now()
+    const tick = () => {
+      const seconds = ((performance.now() - start) * rate) / 1000
+      const x = Math.min(maximum, Number((origin.current + (seconds * maximum) / duration).toFixed(1)))
+      update((cur) => (cur.x === x ? cur : { ...cur, x }))
+      if (x === maximum) run(false)
+    }
+    const pause = () => {
+      if (document.hidden) run(false)
+    }
+    const timer = window.setInterval(tick, 80)
+    document.addEventListener('visibilitychange', pause)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', pause)
+    }
+  }, [running, rate, maximum, duration])
+  function play() {
+    if (running) {
+      run(false)
+      return
+    }
+    origin.current = p.x === maximum ? 0 : p.x
+    if (p.x === maximum) update({ ...p, x: 0 })
+    run(true)
+  }
   function recall(row: Row) {
+    run(false)
     set(row.kind)
     update(row.p)
     pick(-1)
@@ -205,11 +243,13 @@ export default function Experiments({
   const setup = experiments[kind],
     r = measure(kind, p)
   function reset(id: Experiment) {
+    run(false)
     set(id)
     update(defaults(id, id === kind ? p.variant : undefined))
     pick(-1)
   }
   function change(key: 'x' | 'y' | 'z', v: number) {
+    run(false)
     const { min, max, step } = setup.controls[{ x: 0, y: 1, z: 2 }[key]]
     const value = +Math.max(min, Math.min(max, Math.round(v / step) * step)).toFixed(4)
     update((cur) => (cur[key] === value ? cur : { ...cur, [key]: value }))
@@ -226,6 +266,9 @@ export default function Experiments({
   const unit = setup.controls[0].unit
   const atLimit = kind === 'gases' ? p.x === setup.controls[0].min : p.x === setup.controls[0].max
   const labels: Record<Experiment, string> = {
+    estados: p.x === maximum ? 'Al inicio' : 'Completar',
+    calentamiento: p.x === maximum ? 'Al inicio' : 'Siguiente tramo',
+    calorimetria: 'Igualar a 20 °C',
     titulacion: 'Equivalencia',
     dilucion: 'Duplicar volumen',
     sales: 'Saturar',
@@ -234,7 +277,13 @@ export default function Experiments({
     masa: p.x === 100 ? 'Volver al inicio' : 'Completar',
     conductividad: 'A 25 °C',
   }
-  const mark = kind === 'gases' ? p.x / 2 : kind === 'masa' ? (p.x === 100 ? 0 : 100) : r.mark
+  const shortcuts: Partial<Record<Experiment, number>> = {
+    calentamiento: limits.find((q) => q > p.x) ?? 0,
+    estados: p.x === maximum ? 0 : maximum,
+    masa: p.x === 100 ? 0 : 100,
+    gases: p.x / 2,
+  }
+  const mark = shortcuts[kind] ?? r.mark
   function jump() {
     if (mark === undefined) return
     const step = setup.controls[0].step
@@ -258,6 +307,7 @@ export default function Experiments({
             onChange={(e) => {
               const v = e.target.value
               if (accepts(kind, v)) {
+                run(false)
                 update({ ...p, variant: v })
                 pick(-1)
               }
@@ -277,7 +327,10 @@ export default function Experiments({
         <LabButton
           className="primary"
           disabled={rows.length >= notebookLimit}
-          onClick={() => record([...rows, { kind, p }])}
+          onClick={() => {
+            run(false)
+            record([...rows, { kind, p }])
+          }}
         >
           <NotebookPen />
           Anotar{rows.length ? ' · ' + rows.length : ''}
@@ -327,10 +380,17 @@ export default function Experiments({
             )
           })}
           <div className="row xPresets">
-            <LabButton className="control" disabled={atLimit} onClick={() => change('x', p.x + next)}>
-              {next > 0 ? '+' : '−'}
-              {Math.abs(next)} {unit}
-            </LabButton>
+            {timed ? (
+              <LabButton className="primary xPlay" onClick={play}>
+                {running ? <Pause /> : <Play />}
+                {running ? 'Pausar' : p.x === maximum ? 'Reiniciar' : 'Iniciar'}
+              </LabButton>
+            ) : (
+              <LabButton className="control" disabled={atLimit} onClick={() => change('x', p.x + next)}>
+                {next > 0 ? '+' : '−'}
+                {Math.abs(next)} {unit}
+              </LabButton>
+            )}
             <LabButton
               className="control"
               disabled={
@@ -341,11 +401,48 @@ export default function Experiments({
               {labels[kind]}
             </LabButton>
           </div>
-          <p className="xReading" aria-live="polite">
+          {timed && (
+            <div className="xSpeed">
+              <span>Reloj</span>
+              {[1, 10, 60].map((v) => (
+                <button
+                  key={v}
+                  className="control"
+                  type="button"
+                  aria-label={'Velocidad ×' + v}
+                  aria-pressed={rate === v}
+                  onClick={() => {
+                    if (rate !== v) {
+                      origin.current = p.x
+                      setRate(v)
+                    }
+                  }}
+                >
+                  {v}×
+                </button>
+              ))}
+            </div>
+          )}
+          <p className="xReading" aria-live={running ? 'off' : 'polite'}>
             {r.message}
           </p>
         </div>
       </div>
+      {kind === 'calentamiento' && (
+        <div className="xStages" role="group" aria-label="Tramos de calentamiento">
+          {stages.map((name, i) => (
+            <button
+              type="button"
+              key={name}
+              aria-pressed={heating(p).stage === i}
+              onClick={() => change('x', (limits[i] + limits[i + 1]) / 2)}
+            >
+              <span>{i + 1}</span>
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="xNumbers">
         {r.metrics.map(([key, v]) => (
           <div key={key}>
@@ -355,11 +452,29 @@ export default function Experiments({
         ))}
       </div>
       <div className="xLearn">
-        <Curve kind={kind} p={p} reading={r} change={(v) => change('x', v)} />
+        <Curve key={kind} kind={kind} p={p} reading={r} change={(v) => change('x', v)} />
         <div>
           <h3>Objetivo</h3>
           <p>{setup.target}</p>
           <div className="lEquation">{setup.equation}</div>
+          {kind === 'estados' && (
+            <small>
+              Q es positivo cuando el agua recibe calor y negativo cuando lo entrega. El reloj indica
+              tiempo simulado.
+            </small>
+          )}
+          {kind === 'calentamiento' && (
+            <small>
+              Los cinco botones te llevan a la mitad de cada tramo. Siguiente tramo marca el inicio de la
+              etapa siguiente.
+            </small>
+          )}
+          {kind === 'calorimetria' && (
+            <small>
+              El termómetro de la izquierda muestra la temperatura inicial de la muestra. La sonda
+              central mide el equilibrio.
+            </small>
+          )}
           {kind === 'masa' && (
             <small>
               La línea continua es la lectura de la balanza. Alterna entre abierto y cerrado en el

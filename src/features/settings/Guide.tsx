@@ -63,6 +63,12 @@ export default function Guide() {
         o el termómetro. Puedes tocar las gráficas para probar otros valores.
       </p>
       <p>
+        En <a href="#laboratorio/estados">Cambios de estado</a>, compara fusión y solidificación. Usa el
+        cronómetro en la <a href="#laboratorio/calentamiento">curva de calentamiento</a> y toca cada
+        tramo para estudiarlo. En <a href="#laboratorio/calorimetria">Calorimetría</a>, arrastra el
+        termómetro de la muestra para cambiar el sentido del flujo de calor.
+      </p>
+      <p>
         En <a href="#lewis">Lewis y resonancia</a>, prueba NO3- o CO3^2- y avanza hasta el paso 7.
         Compara los dibujos con el híbrido. Para estudiar sales, abre <a href="#redes">Redes iónicas</a>{' '}
         y selecciona el entorno de cada ion.

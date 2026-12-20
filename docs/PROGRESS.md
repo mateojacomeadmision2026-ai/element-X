@@ -1,6 +1,6 @@
-# ELEMENT X · Informe de entrega 0.5
+# ELEMENT X · Informe de entrega 0.6
 
-**Estado global [~]**. Quinta entrega funcional. Amplía el laboratorio de la 0.4 con tres prácticas, instrumentos táctiles y gráficas que se pueden manipular. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
+**Estado global [~]**. Sexta entrega funcional. Amplía el laboratorio de la 0.5 con cambios de estado, curva de calentamiento y calorimetría. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
 
 ## Matriz de trazabilidad
 
@@ -15,7 +15,7 @@
 | 4 · 8–9, 22 | [~] src/features/atomic-viewer y quantum-orbitals. Bohr, corte nuclear, transparencia, etiquetas para A ≤ 20, isótopos, iones, cuatro perfiles en el atlas, recuperación WebGL, modelos 2D y orbitales de H. | Medir en iPad A16, ampliar controles y captura de imagen. |
 | 5 · 10–11 | [~] src/chemistry/molecules y src/features/molecules. Grafo, VSEPR, biblioteca verificada, edición, copias, exportación y recorridos de Lewis. Cálculo de coordinación y densidad en src/chemistry/lab. | Ampliar deslocalización y estructuras cristalinas. |
 | 6 · 13 | [~] src/features/calculators. Masa molar, composición y balanceo con pasos, ejemplos e historial. | Otras 37 operaciones y nomenclatura. |
-| 7 · 12 | [~] Siete prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Ampliar hasta cubrir los 30 experimentos con sus objetivos individuales. |
+| 7 · 12 | [~] Diez prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Ampliar hasta cubrir los 30 experimentos con sus objetivos individuales. |
 | 8 · 14 | [ ] Sin contenido de academia. | Definir y revisar la primera lección. |
 | 9 · 15–17 | [~] src/chemistry/properties.ts estima fases a presión fija. | Bioquímica, medicina, universo, historia y simulador de partículas. |
 | 10 · 19–21 | [~] Perfil v3 con preferencias, historial y cuaderno de prácticas. Migración de v1 y v2. | Tutor, desafíos, progreso académico y repaso espaciado. |
@@ -33,8 +33,24 @@
 - 90 descripciones de aspecto, 83 clasificaciones magnéticas y 63 entradas cristalográficas. 29 celdas cúbicas giratorias. 115 fotos de 82 elementos con enlaces de atribución.
 - 89 estructuras con identidad contrastada con PubChem. 81 conformaciones de PubChem3D y 8 modelos geométricos didácticos. Diez ejemplos VSEPR, cuatro representaciones 3D y tres diagramas 2D. El editor admite 13 símbolos y hasta 80 sitios.
 - 107 recorridos de nueve pasos para 102 combinaciones de composición y carga. 37 plantillas con cálculo de órdenes y 70 grafos con conectividad y órdenes dados. Once ejemplos de resonancia, cinco comparaciones entre convenciones de capa y seis redes cúbicas en cuatro familias.
-- Siete prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Se agrupan varios objetivos del laboratorio en una misma práctica. No se contabilizan como experimentos adicionales. La academia, su banco, las tarjetas y los juegos siguen pendientes.
-- 373 casos unitarios y 26 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
+- Diez prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Se agrupan varios objetivos del laboratorio en una misma práctica. No se contabilizan como experimentos adicionales. La academia, su banco, las tarjetas y los juegos siguen pendientes.
+- 405 casos unitarios y 30 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
+
+## Entrega 0.6
+
+- [x] 18 · [Cambios de estado](images/estados.png). Fusión, solidificación, vaporización y condensación del agua a 1 atm. Balance por fase, potencia, tiempo y calor absorbido o cedido. Ampliación molecular esquemática.
+- [x] 19 · [Curva de calentamiento](images/calentamiento.png). Recorrido continuo de −20 a 120 °C con las cinco etapas, dos mesetas y desglose de energía sensible y latente. Control por tiempo o energía específica.
+- [x] 20 · [Calorimetría](images/calorimetria.png). Temperatura de equilibrio de cuatro tipos de muestra en un baño de agua a 20 °C. Balance de los dos calores y dirección de transferencia. Escalas táctiles de temperatura y masa del baño.
+- [x] Reloj con pausa y tres velocidades, rueda de potencia, selector de tramos, acceso por búsqueda, cuestionarios y cuaderno. Se mantiene el formato v3 y se ha comprobado la actualización local de la 0.5 a la 0.6 con lecturas previas. Las diez prácticas se incluyen en el núcleo sin conexión.
+- [~] Simulaciones ideales con [fuentes, cálculos y límites explícitos](SCIENTIFIC_SOURCES.md). Se completaron las pruebas de Linux y la emulación de las orientaciones del iPad. [!] Quedan pendientes el dispositivo físico y Safari nativo.
+
+### Archivos y mantenimiento
+
+Los cálculos se encuentran en `src/chemistry/lab/thermal.ts` y se integran en `conditions.ts` y `experiments.ts`. Los instrumentos de `src/features/lab/ThermalBench.tsx` comparten las lecturas con los paneles, las gráficas y el cuaderno. Se modificaron la guía, el buscador, los estilos, la navegación, la versión de npm y los registros de documentación. No se añadieron dependencias. [Arquitectura](ARCHITECTURE.md) y [decisiones](DECISIONS.md).
+
+Los ensayos están en `src/tests/thermal.test.ts`, `e2e/app.spec.ts` y `scripts/profile-practices.mjs`. Se superaron 405 pruebas unitarias y 90 ejecuciones en Chromium, WebKit y Firefox. El núcleo de 1,58 MB se complementa con 9,86 MB de imágenes opcionales. Ver [resultados](TEST_RESULTS.md), [rendimiento](PERFORMANCE.md) y [protocolo físico pendiente](TESTING.md).
+
+Para ejecutar localmente, usar Node 24, `npm ci` y `npm run dev`. Para instalar en iPad desde un sitio HTTPS, elegir Compartir → Añadir a pantalla de inicio en Safari y completar la primera carga con conexión. La compilación estática se prepara en GitHub Actions. La publicación en Pages sigue siendo manual. El siguiente bloque propuesto es termoquímica y velocidad de reacción.
 
 ## Entrega 0.5
 

@@ -1,7 +1,123 @@
+import { phaseChange, heating, calorimetry, water, limits, stages } from '../../chemistry/lab/thermal'
 import { precipitation, conductivity, massBalance, silverVolume } from '../../chemistry/lab/models'
 import { display, smallAmount, type Conditions, type Experiment } from '../../chemistry/lab/experiments'
 
 export function Explanation({ kind, p }: { kind: Experiment; p: Conditions }) {
+  if (kind === 'estados') {
+    const t = phaseChange(p)
+    return (
+      <>
+        <h3>Balance de fases a {t.temperature} °C</h3>
+        <ol>
+          <li>
+            El {display(p.x)} % de {p.y} g equivale a {display(t.converted, 3)} g de {t.to.toLowerCase()}
+            . Permanecen {display(t.remaining, 3)} g de {t.from.toLowerCase()}.
+          </li>
+          <li>
+            El calor latente específico es {t.latent} J/g. Q = {t.direction === 1 ? '+' : '−'}
+            {display(t.converted, 3)} g × {t.latent} J/g = {display(t.heat, 3)} J.
+          </li>
+          <li>
+            Con una potencia de {p.z} J/s han pasado {display(t.seconds, 3)} s de los{' '}
+            {display(t.duration, 3)} s necesarios. El reloj cambia la velocidad de reproducción. El
+            cálculo conserva la potencia elegida.
+          </li>
+        </ol>
+        <p>
+          El modelo ideal comienza y termina a la temperatura de transición. Se ignoran pérdidas y
+          sobreenfriamiento. El dibujo representa las fases de forma esquemática. Incluimos en el balance
+          todo el vapor, aunque salga del recipiente.
+        </p>
+      </>
+    )
+  }
+  if (kind === 'calentamiento') {
+    const h = heating(p)
+    return (
+      <>
+        <h3>Balance de energía por etapas</h3>
+        <p>
+          La placa entrega {p.z} J/s. En {display(h.seconds, 3)} s, la muestra recibe{' '}
+          {display(h.heat, 3)} J, que equivalen a {display(p.x)} J/g para {p.y} g. El recorrido completo
+          dura {display(h.duration, 3)} s.
+        </p>
+        <div className="lMath">
+          {['−20 a 0 °C', '0 °C', '0 a 100 °C', '100 °C', '100 a 120 °C'].map((range, i) => (
+            <div key={i} aria-current={h.stage === i ? 'step' : undefined}>
+              <span>
+                {stages[i]} · {range}
+              </span>
+              <b>
+                {display((Math.max(0, Math.min(p.x, limits[i + 1]) - limits[i]) * p.y) / 1000, 4)} kJ
+              </b>
+            </div>
+          ))}
+        </div>
+        <div className="lEquation">
+          {display(h.sensible / 1000, 4)} kJ + {display(h.latent / 1000, 4)} kJ ≈{' '}
+          {display(h.heat / 1000, 4)} kJ
+        </div>
+        <p>
+          Se usan capacidades específicas constantes de {display(water.ice)} para el hielo,{' '}
+          {display(water.liquid, 3)} para el agua líquida y {display(water.steam)} para el vapor en
+          J/(g·°C). La fusión requiere {water.fusion} J/g y la vaporización {water.vaporization} J/g.
+        </p>
+        <p>
+          El recipiente y la ampliación molecular son esquemas. Se supone potencia neta constante, sin
+          pérdidas ni capacidad térmica del equipo. Los tiempos y las sumas se redondean solo al
+          mostrarlos.
+        </p>
+        <a
+          className="xSource"
+          href="https://openstax.org/books/college-physics-2e/pages/14-2-temperature-change-and-heat-capacity"
+          target="_blank"
+          rel="noreferrer"
+        >
+          OpenStax · Calores específicos →
+        </a>
+      </>
+    )
+  }
+  if (kind === 'calorimetria') {
+    const c = calorimetry(p)
+    return (
+      <>
+        <h3>Cómo se obtiene el equilibrio</h3>
+        <ol>
+          <li>
+            La muestra de {c.name.toLowerCase()} tiene una capacidad térmica de {p.y} g ×{' '}
+            {display(c.c, 3)} J/(g·°C) = {display(c.capacity, 3)} J/°C. El baño tiene {p.z} g ×{' '}
+            {display(water.liquid, 3)} J/(g·°C) = {display(c.bathCapacity, 3)} J/°C.
+          </li>
+          <li>
+            La temperatura final es un promedio ponderado por esas capacidades. Solo es el promedio
+            simple de dos temperaturas distintas cuando las capacidades son iguales.
+          </li>
+          <li>
+            La muestra cambia {display(c.final - p.x, 3)} °C y el baño {display(c.final - 20, 3)} °C.
+            Para cada uno se multiplica la capacidad por su cambio de temperatura. El signo positivo
+            indica calor absorbido.
+          </li>
+        </ol>
+        <div className="lEquation">
+          T final = ({display(c.capacity, 3)} × {p.x} + {display(c.bathCapacity, 3)} × 20) /{' '}
+          {display(c.capacity + c.bathCapacity, 3)} = {display(c.final, 3)} °C
+        </div>
+        <p>
+          El cálculo predice la temperatura común de equilibrio. El dibujo del baño representa su masa
+          inicial. Se omiten la rapidez del intercambio y las pérdidas al ambiente.
+        </p>
+        <a
+          className="xSource"
+          href="https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry"
+          target="_blank"
+          rel="noreferrer"
+        >
+          OpenStax · Calorimetría →
+        </a>
+      </>
+    )
+  }
   if (kind === 'precipitacion') {
     const m = precipitation(p)
     return (

@@ -1,6 +1,38 @@
-# Rendimiento · entrega 0.5
+# Rendimiento · entrega 0.6
 
-## Instrumentos táctiles
+## Montajes térmicos
+
+En Linux se ejecutó `node scripts/profile-practices.mjs http://127.0.0.1:3000/ --thermal` contra la compilación de producción sin otras pruebas simultáneas. Chromium 161.0.8219.4 en modo headless, DPR 2, entrada táctil emulada. Cada gesto envió 48 movimientos. Se cronometraron solo los que cambiaron las cifras. En particular, los movimientos que llegan al extremo de una escala pueden dejar el valor intacto.
+
+| Gesto | Ventana CSS | Cambios | Mediana en ms | p95 en ms |
+| --- | --- | ---: | ---: | ---: |
+| Avance del 50 al 0 % | 1180 × 820 | 44 | 4,8 | 9,6 |
+| Energía de 585,1 a 3090,8 J/g | 1180 × 820 | 46 | 4,2 | 9,1 |
+| Potencia de 200 a 500 W | 1180 × 820 | 30 | 3,6 | 8,7 |
+| Temperatura de 80 a 0 °C | 1180 × 820 | 45 | 3,7 | 5,6 |
+| Baño de 100 a 300 g | 1180 × 820 | 40 | 2,7 | 3,6 |
+| Avance del 50 al 0 % | 820 × 1180 | 44 | 3,3 | 4,6 |
+| Energía de 585,1 a 3090,8 J/g | 820 × 1180 | 46 | 3,2 | 9,0 |
+| Potencia de 200 a 500 W | 820 × 1180 | 30 | 2,8 | 8,4 |
+| Temperatura de 80 a 0 °C | 820 × 1180 | 45 | 3,3 | 5,4 |
+| Baño de 100 a 300 g | 820 × 1180 | 40 | 2,7 | 3,7 |
+
+Se mide desde el evento de puntero hasta el cambio de las cifras en el DOM. Los diez gestos llegaron al valor previsto. Se observaron cero mutaciones del SVG durante el segundo de reposo posterior a cada gesto, con el reloj parado. Se comprobó que cada toque de Anotar guarda una lectura y Repetir restaura el control. La gráfica principal de calentamiento se traza con las seis fronteras del modelo y el punto activo se evalúa por separado. El reloj en marcha actualiza las lecturas cada 80 ms aproximadamente y deriva el tiempo del reloj de alta resolución del navegador.
+
+El ensayo excluye el recorrido físico del dedo, el procesado anterior al evento y la presentación en pantalla. La emulación no reproduce la CPU, el consumo ni la temperatura del iPad A16. Falta [ensayo en Safari y pantalla de inicio](TESTING.md).
+
+## Tamaño de producción 0.6
+
+159 archivos y 11 441 271 bytes sin comprimir. El núcleo de 1 579 513 bytes creció 28 604 bytes frente a la 0.5. Contiene el service worker y 43 archivos precargados. Las 115 fotos opcionales ocupan otros 9 861 758 bytes.
+
+| Recurso | kB | kB gzip |
+| --- | ---: | ---: |
+| Entrada JS | 362,42 | 104,90 |
+| Navegación del laboratorio | 1,40 | 0,76 |
+| CSS del laboratorio | 12,13 | 3,34 |
+| Prácticas e instrumentos | 75,30 | 26,56 |
+
+## Instrumentos táctiles · entrega 0.5
 
 Compilación de producción, Chromium 161.0.8219.4 headless en Linux, dos orientaciones en píxeles CSS, DPR 2 y entrada táctil emulada mediante el protocolo de Chromium. Ejecución con `node scripts/profile-practices.mjs http://127.0.0.1:3000/` sin otros ensayos simultáneos. Cada gesto envía 48 movimientos y solo se miden los que cambian las cifras. Temperatura y separación tienen pasos de 1 °C y 0,05 cm, respectivamente.
 

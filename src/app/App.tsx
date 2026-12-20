@@ -71,6 +71,24 @@ export default function App() {
       { id: 'lewis', name: 'Lewis', title: 'Lewis y resonancia', Icon: Workflow },
       { id: 'redes', name: 'Redes', title: 'Redes iónicas', Icon: Boxes },
       {
+        id: 'laboratorio/estados',
+        name: 'hielo fusión solidificación vaporización condensación calor latente',
+        title: 'Cambios de estado',
+        Icon: FlaskConical,
+      },
+      {
+        id: 'laboratorio/calentamiento',
+        name: 'ebullición vapor placa calor sensible energía temperatura cronómetro',
+        title: 'Curva de calentamiento',
+        Icon: FlaskConical,
+      },
+      {
+        id: 'laboratorio/calorimetria',
+        name: 'calorímetro equilibrio térmico baño calor específico',
+        title: 'Calorimetría',
+        Icon: FlaskConical,
+      },
+      {
         id: 'laboratorio/precipitacion',
         name: 'haluros precipitado probeta tubo de ensayo AgCl AgBr',
         title: 'Precipitación',
@@ -289,7 +307,7 @@ export default function App() {
       </main>
       {modalTitle && (
         <Modal
-          key={section}
+          key={section === 'laboratorio' ? path : section}
           title={modalTitle}
           close={close}
           wide={lab || ['comparar', 'atlas', 'orbitales', 'moleculas'].includes(section)}

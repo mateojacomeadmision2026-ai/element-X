@@ -29,6 +29,13 @@
 - La red se genera con fracciones exactas de arista y proyecta las coordenadas tridimensionales en Canvas 2D. Se evita abrir un contexto WebGL para un máximo de 388 sitios y se reutilizan dos imágenes de esfera. Se conserva el control por teclado además de los gestos.
 - El primer banco incluye cuatro prácticas que conectan escala molecular y lecturas. Los parámetros y los datos tabulados están disponibles sin conexión. El cuaderno requiere una acción explícita para anotar. Se amplía el perfil a versión 2 con migración de la versión 1 para que ir de una práctica a una red conserve las lecturas.
 
+## Entrega 0.6
+
+- Se distinguen el avance de una transición isoterma y el calentamiento completo a 1 atm. La escala de energía por gramo permite guardar exactamente las fronteras entre fases con un paso de 0,1 J/g. El eje de tiempo es una transformación lineal de esa escala para una potencia y una masa fijas.
+- Se adoptan constantes de un único conjunto de tablas para que coincidan las dos prácticas de agua y el calorímetro. Se usa la capacidad del vapor a presión constante. El balance del calorímetro calcula por separado el calor de cada parte a la misma temperatura final.
+- El reloj arranca por decisión del usuario. La reproducción se pausa al anotar, tocar un control de la muestra, cambiar de proceso o pasar a segundo plano. Las pausas y el eje elegido son ajustes de visualización. La lectura v3 conserva las condiciones suficientes para reconstruir el estado físico.
+- Se mantiene la ruta de entrada por titulación. La búsqueda y la guía abren los nuevos instrumentos directamente. Las rutas de prácticas distintas restablecen el desplazamiento del diálogo.
+
 ## Entrega 0.5
 
 - Se añaden tres montajes para los objetivos 09, 10 y 30. Se conserva la entrada por titulación. Buscador, guía y enlaces por práctica permiten llegar directamente a cada instrumento.

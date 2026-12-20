@@ -1,3 +1,4 @@
+import { phaseChange, heating, calorimetry, bathTemperature, limits, stages } from './thermal'
 import { num } from '../elements'
 import { precipitation, massBalance, conductivity } from './models'
 import {
@@ -25,7 +26,61 @@ type Setup = {
   sourceTitle?: string
 }
 const openstax = 'https://openstax.org/books/chemistry-2e/pages/'
+const physics = 'https://openstax.org/books/college-physics-2e/pages/'
+const latentSource = {
+  source: physics + '14-3-phase-change-and-latent-heat',
+  sourceTitle: 'OpenStax · Calor latente',
+}
 export const experiments: Record<Experiment, Setup> = {
+  estados: {
+    defaults: [50, 100, 200],
+    controls: controls.estados,
+    axis: 'Calor Q (kJ)',
+    target:
+      'Compara el calor necesario para fundir y vaporizar la misma masa de agua. Invierte el proceso y observa el signo de Q.',
+    theory:
+      'El agua pura comienza justo en su temperatura de transición a 1 atm. Durante la fusión se deshace la estructura ordenada del hielo. En la vaporización las moléculas se separan. En los procesos inversos se libera energía al formarse nuevas interacciones. Las moléculas de H₂O conservan su identidad.',
+    equation: 'Q = ±m transformada · L   ·   t = |Q| / P',
+    question: '¿Qué ocurre al extraer calor mientras coexisten agua y hielo en equilibrio a 1 atm?',
+    answers: ['Baja la temperatura', 'Se forma más hielo a 0 °C', 'Se evapora toda el agua'],
+    correct: 1,
+    reason:
+      'La solidificación libera calor latente mientras aumenta la fracción sólida a temperatura constante.',
+    ...latentSource,
+  },
+  calentamiento: {
+    defaults: [585.1, 100, 200],
+    controls: controls.calentamiento,
+    axis: 'Temperatura (°C)',
+    target:
+      'Recorre las cinco etapas. Compara las dos mesetas y prueba a duplicar la potencia manteniendo la masa y la energía por gramo.',
+    theory:
+      'Al calentar una fase aumenta la energía media asociada al movimiento de las moléculas. En una meseta el calor cambia la organización y separación de las moléculas. A presión constante la temperatura permanece fija hasta completar la transición. Se sigue la masa entera de H₂O, incluido el vapor, a 1 atm.',
+    equation: 'Q = P · t   ·   Q = m · c · ΔT   o   Q = m · L',
+    question: 'Si duplicas la potencia, ¿cuánto tarda en completarse la misma curva ideal?',
+    answers: ['La mitad de tiempo', 'El doble de tiempo', 'El mismo tiempo'],
+    correct: 0,
+    reason:
+      'El calor total necesario es el mismo. Como t = Q/P, duplicar la potencia reduce el tiempo a la mitad.',
+    ...latentSource,
+  },
+  calorimetria: {
+    defaults: [80, 100, 100],
+    controls: controls.calorimetria,
+    axis: 'Equilibrio (°C)',
+    target:
+      'Compara cobre, aluminio, hierro y agua en el mismo baño a 20 °C. Enfría la muestra por debajo de 20 °C para invertir el flujo de calor.',
+    theory:
+      'Las colisiones y las vibraciones transmiten energía entre la muestra y el agua. Al alcanzar la misma temperatura cesa el flujo neto. El sistema está aislado y la capacidad térmica del recipiente y de la sonda se considera despreciable. Las capacidades específicas son constantes. El agua se mantiene líquida, incluso si parte justo de 0 o 100 °C.',
+    equation: 'Qₘ + Qᵦ = 0   ·   Q = m · c · (T final − T inicial)',
+    question: 'Si el baño absorbe 500 J, ¿cuánto calor intercambia la muestra?',
+    answers: ['+500 J', '0 J', '−500 J'],
+    correct: 2,
+    reason:
+      'En el calorímetro ideal la energía que recibe el agua sale de la muestra con signo opuesto.',
+    source: physics + '14-2-temperature-change-and-heat-capacity',
+    sourceTitle: 'OpenStax · Capacidad calorífica',
+  },
   precipitacion: {
     defaults: [8, 40, 25],
     controls: controls.precipitacion,
@@ -198,6 +253,77 @@ export function measure(kind: Experiment, p: Conditions): Reading {
   )
     throw Error('Valor fuera del intervalo de la simulación.')
   switch (kind) {
+    case 'estados': {
+      const m = phaseChange(p)
+      return {
+        value: m.heat / 1000,
+        metrics: [
+          ['Temperatura', m.temperature + ' °C'],
+          [m.from, display(m.remaining, 3) + ' g'],
+          [m.to, display(m.converted, 3) + ' g'],
+          ['Calor Q', display(m.heat / 1000, 4) + ' kJ'],
+          ['Tiempo', display(m.seconds, 3) + ' s'],
+        ],
+        message:
+          x === 100
+            ? m.title + ' completa. Toda la muestra está en la fase final.'
+            : m.title +
+              ' a ' +
+              m.temperature +
+              ' °C. ' +
+              (m.direction === 1 ? 'La muestra absorbe calor' : 'La muestra cede calor') +
+              ' sin cambiar de temperatura.',
+      }
+    }
+    case 'calentamiento': {
+      const h = heating(p)
+      return {
+        value: h.temperature,
+        metrics: [
+          ['Temperatura', display(h.temperature) + ' °C'],
+          ['Calor total', display(h.heat / 1000, 4) + ' kJ'],
+          ['Calor sensible', display(h.sensible / 1000, 4) + ' kJ'],
+          ['Calor latente', display(h.latent / 1000, 4) + ' kJ'],
+          ['Tiempo', display(h.seconds, 3) + ' s'],
+        ],
+        message:
+          h.stage === 1 || h.stage === 3
+            ? stages[h.stage] +
+              ' a ' +
+              display(h.temperature) +
+              ' °C. Se ha ' +
+              (h.stage === 1
+                ? 'fundido el ' + display(h.liquid * 100) + ' % del hielo.'
+                : 'vaporizado el ' + display(h.steam * 100) + ' % del agua.')
+            : stages[h.stage] +
+              ' a ' +
+              display(h.temperature) +
+              ' °C. ' +
+              (x === limits[5] ? 'Fin de la curva.' : 'En este tramo el calor aumenta la temperatura.'),
+      }
+    }
+    case 'calorimetria': {
+      const c = calorimetry(p)
+      return {
+        value: c.final,
+        mark: bathTemperature,
+        metrics: [
+          ['Equilibrio', display(c.final, 3) + ' °C'],
+          ['Q de la muestra', display(c.sampleHeat, 2) + ' J'],
+          ['Q del baño', display(c.waterHeat, 2) + ' J'],
+          ['Balance', display(c.sampleHeat + c.waterHeat) + ' J'],
+        ],
+        message:
+          x === bathTemperature
+            ? 'Ambos parten de 20 °C. No hay intercambio neto de calor.'
+            : (x > bathTemperature
+                ? 'La muestra cede calor al baño.'
+                : 'El baño cede calor a la muestra.') +
+              ' Ambos alcanzan ' +
+              display(c.final, 3) +
+              ' °C.',
+      }
+    }
     case 'precipitacion': {
       const m = precipitation(p)
       return {
@@ -363,6 +489,13 @@ export function series(kind: Experiment, state: Conditions) {
   const axis = experiments[kind].controls[0]
   const { min, max } = axis
   const { mark } = measure(kind, state)
+  // Los trazos térmicos son lineales por tramos. Incluye cada frontera exacta.
+  if (kind === 'calentamiento' || kind === 'estados' || kind === 'calorimetria') {
+    const knots = kind === 'calentamiento' ? limits : [min, mark ?? min, max]
+    return [...new Set([...knots, state.x])]
+      .sort((a, b) => a - b)
+      .map((x) => ({ x, y: measure(kind, { ...state, x }).value }))
+  }
   const x = Array.from({ length: 121 }, (_, i) => min + ((max - min) * i) / 120)
   if (mark !== undefined)
     for (const delta of [0, 0.0001, 0.001, 0.01, 0.1]) {

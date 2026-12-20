@@ -4,12 +4,21 @@ import { strict as assert } from 'node:assert'
 
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
 const browser = await chromium.launch()
-const gestures = [
-  ['precipitacion', 'x', [144, 222], [144, 62], 0],
-  ['masa', 'x', [56, 91], [56, 223], 0],
-  ['conductividad', 'x', [65, 214], [65, 69], 50],
-  ['conductividad', 'y', [303, 221], [339, 221], 2],
-]
+const thermal = process.argv.includes('--thermal')
+const gestures = thermal
+  ? [
+      ['estados', 'x', [29, 171], [29, 286], 0],
+      ['calentamiento', 'x', [29, 237], [29, 55], 3090.8],
+      ['calentamiento', 'z', [321, 299], [428, 299], 500],
+      ['calorimetria', 'x', [29, 108], [29, 288], 0],
+      ['calorimetria', 'z', [245, 184], [245, 116], 300],
+    ]
+  : [
+      ['precipitacion', 'x', [144, 222], [144, 62], 0],
+      ['masa', 'x', [56, 91], [56, 223], 0],
+      ['conductividad', 'x', [65, 214], [65, 69], 50],
+      ['conductividad', 'y', [303, 221], [339, 221], 2],
+    ]
 
 try {
   console.log('Chromium', browser.version())
@@ -19,7 +28,7 @@ try {
   const cdp = await page.context().newCDPSession(page)
   const touch = (type, x, y) =>
     cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y, id: 0 }] })
-  const bench = page.locator('.xSolutionBench .xApparatus')
+  const bench = page.locator(thermal ? '.xThermalScene .xApparatus' : '.xSolutionBench .xApparatus')
   const results = []
   for (const [width, height] of [
     [1180, 820],

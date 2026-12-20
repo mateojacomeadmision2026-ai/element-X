@@ -1,4 +1,4 @@
-# Arquitectura · 0.5
+# Arquitectura · 0.6
 
 La entrada de Vite carga React y la hoja de estilos. La tabla se renderiza con HTML y CSS Grid. El esquema del elemento es SVG. La interfaz de navegación usa fragmentos de URL, por ejemplo `#ficha/26` y `#atlas/8`. La recarga solicita el mismo documento al servidor, incluso si el despliegue está en un subdirectorio.
 
@@ -44,7 +44,7 @@ Stage conecta los diagramas SVG y una escena WebGL 2 bajo demanda. Los cambios d
 
 Al sumar un módulo, mantener el cálculo puro y probado fuera de React, definir procedencia y límites antes de mostrar resultados y registrar la ruta solo al disponer de una función utilizable. Mantener las descargas grandes fuera del precache cuando se añadan bibliotecas de imágenes y modelos.
 
-## Laboratorio virtual · 0.5
+## Laboratorio virtual · 0.6
 
 `src/features/lab/Laboratory.tsx` carga por separado Prácticas, Lewis y Redes. Las rutas `#laboratorio`, `#lewis/943`, `#redes/CaF2` y `#laboratorio/sales/KCl` permiten pasar de un modelo de referencia a su explicación o a la práctica correspondiente. Los componentes y datos se incluyen en el núcleo offline. Las consultas a fuentes externas son opcionales.
 
@@ -55,3 +55,11 @@ Al sumar un módulo, mantener el cálculo puro y probado fuera de React, definir
 - `chemistry/lab/models.ts` resuelve el equilibrio de precipitación, el balance de componentes y la interpolación de conductividad. Las masas molares proceden del analizador de fórmulas de la aplicación. Las imágenes y el cuaderno usan las mismas funciones. `Explanation.tsx` desglosa las lecturas.
 - `Curve.tsx` convierte coordenadas de pantalla en unidades del eje mediante la matriz inversa del SVG. `SolutionBench.tsx` convierte el desplazamiento en cambios de volumen, avance, temperatura o separación. Tanto el gesto como los botones respetan paso y dominio. La curva de conductividad se reutiliza al cambiar el área y la separación. Los instrumentos no mantienen un bucle de animación.
 - Las rutas admiten opciones iniciales, por ejemplo `#laboratorio/precipitacion/NaBr`, `#laboratorio/masa/abierto` y `#laboratorio/conductividad/KCl-1` (0,1 mol/kg). Una opción de ruta desconocida abre la predeterminada. En una copia JSON se rechaza una opción incompatible.
+
+### Instrumentos térmicos · 0.6
+
+- `chemistry/lab/thermal.ts` contiene constantes, fronteras y tres funciones puras. `conditions.ts` define variantes, escalas y pasos. La lectura del cuaderno sigue siendo una práctica y tres cantidades con su variante. El perfil permanece en v3.
+- `#laboratorio/estados/condensacion`, `#laboratorio/calentamiento` y `#laboratorio/calorimetria/hierro` son ejemplos de acceso directo. Las prácticas también se abren desde la guía y el buscador. Al pasar entre rutas de prácticas se monta el diálogo al principio.
+- `ThermalBench.tsx` utiliza SVG y coordenadas locales. La posición del control vertical, el giro de la rueda, el nivel del baño, la sonda y la cantidad de cada fase se derivan del estado de la práctica. `Explanation.tsx` reconstruye el balance y las unidades.
+- `Experiments.tsx` activa un temporizador de 80 ms solo durante la reproducción. Calcula el avance desde la posición inicial y un reloj monótono. La velocidad afecta al tiempo reproducido, sin alterar el modelo físico. El intervalo se cancela al pausar o salir y el documento oculto detiene la reproducción.
+- `Curve.tsx` conserva los límites exactos de los cinco tramos y representa el calor cedido con signo negativo. En las dos prácticas con reloj, el tiempo y la cantidad de energía o el avance son proporcionales. Cambiar el eje horizontal solo transforma las etiquetas. El cuaderno conserva la abscisa original y el CSV indica su magnitud y unidad.

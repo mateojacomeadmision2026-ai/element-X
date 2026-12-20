@@ -1,6 +1,6 @@
-# Resultados de verificación · 0.5
+# Resultados de verificación · 0.6
 
-**373 pruebas unitarias y 78 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
+**405 pruebas unitarias y 90 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
 
 ## Entorno
 
@@ -9,8 +9,8 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 | Control | Evidencia |
 | --- | --- |
 | Compilación | TypeScript estricto y Vite completados. Artefacto estático con manifest, iconos y caché de versión. |
-| Motor y almacenamiento | Vitest, diez archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
-| Navegadores | Veintiséis casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
+| Motor y almacenamiento | Vitest, once archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
+| Navegadores | Treinta casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
 | Sin red | En cada motor, recarga en /element-x/ sin red, apertura de la ficha de Cu, cálculo de H₂O y en un segundo recorrido apertura de Orbitales con comparación, cambio de n y funcionamiento del worker sin haber cargado esos módulos antes de desconectar. |
 | Actualización | Prueba de la versión 0.1. En servidor estático local bajo /element-X/ se cambió el identificador del service worker en una copia de prueba. Se comprobó instalación en espera, activación tras cerrar la página, eliminación de la caché anterior y conservación del favorito O en Chromium. |
 | Gráficos | Chromium con SwiftShader. Se probó rotación comparando capturas, sustitución de isótopo, carga, perfiles, núcleo y diez cambios de elemento con un lienzo activo. La prueba en otros motores valida la alternativa 2D cuando WebGL no está disponible, como ocurrió en Firefox. |
@@ -22,6 +22,15 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 Se comprobó selección táctil, apertura de la ficha y ausencia de desbordamiento horizontal exterior en 320 × 568, 375 × 667, 390 × 844, 430 × 932, 768 × 1024, 820 × 1180, 1180 × 820, 1024 × 1366, 1366 × 768, 1440 × 900 y 1920 × 1080.
 
 El flujo de Orbitales se comprobó también a 1180 × 820, 820 × 1180, 390 × 844 y 320 × 568. La prueba de rendimiento independiente ejecutó dos rondas de 16 elementos y dos rondas de 16 orbitales. Se verificó que al quedar en reposo no se generaran cuadros adicionales. La mejora posterior del giro usa un subconjunto de los vértices mientras se arrastra. La prueba de rendimiento comprueba la restauración de la geometría al terminar el gesto. Tras este último ajuste se repitieron los nueve recorridos que afectan a fichas, orbitales y WebGL, todos superados.
+
+## Comprobaciones de 0.6
+
+- Línea de partida en `b89e52e`, con 373 pruebas unitarias y compilación correctas. Se añadieron 29 pruebas térmicas y tres casos de dominio y gráfica. Se recorrieron las 30 909 posiciones de la curva desde 0 hasta 3090,8 J/g. Se verificaron monotonía, fronteras, reparto de masas y conservación de la energía con un cálculo independiente.
+- Se comprobaron las cuatro transiciones, su signo, el efecto de masa y potencia, la coincidencia con las mesetas y las cuatro muestras del calorímetro. Se probaron temperaturas en ambos sentidos, equilibrio inicial, capacidades iguales, valores extremos, opciones no válidas y recuperación en el mismo esquema de perfil que la 0.5.
+- Cuatro recorridos nuevos por motor. Se verificaron el reloj, la pausa y el final automático, el paso por las mesetas, los ejes, la búsqueda, el balance de calor, las respuestas, el signo en CSV y la recuperación sin conexión de tres lecturas. Se abrió cada explicación con el diálogo a 320 × 568, 390 × 844, 820 × 1180 y 1180 × 820.
+- Durante la inspección se observó que al cambiar de enlace dentro del laboratorio podía quedar el desplazamiento de la práctica anterior. Se corrigió y se añadió una comprobación del primer control en pantalla. Se ajustaron la posición del hielo y el cable del calorímetro. Se comprobaron las etiquetas y el ancho en los extremos con tema claro en Chromium, además de la pausa al anotar y la reanudación del reloj.
+- En una comprobación independiente se sirvió localmente la compilación de la 0.5 en `/element-X/`. Se anotaron KCl de 0,1 mol/kg y el matraz cerrado. Se instaló el service worker de la 0.6, se cerró la pestaña y se reabrió sin red. Chromium conservó los dos registros, sustituyó la caché anterior y recuperó una tercera lectura de calentamiento tras recargar.
+- Capturas de [cambios de estado](images/estados.png), [curva de calentamiento](images/calentamiento.png) y [calorimetría](images/calorimetria.png). Los ensayos de rendimiento y sus límites se describen en [PERFORMANCE](PERFORMANCE.md).
 
 ## Comprobaciones de 0.5
 

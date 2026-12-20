@@ -1,3 +1,5 @@
+import { maxEnergy } from './thermal'
+
 export const titles = {
   titulacion: 'Titulación ácido-base',
   sales: 'Disolución y saturación',
@@ -6,10 +8,31 @@ export const titles = {
   precipitacion: 'Precipitación',
   masa: 'Conservación de la masa',
   conductividad: 'Conductividad de soluciones',
+  estados: 'Cambios de estado',
+  calentamiento: 'Curva de calentamiento',
+  calorimetria: 'Calorimetría',
 }
 export type Experiment = keyof typeof titles
 export type Salt = 'NaCl' | 'KCl'
 export const variants = {
+  estados: {
+    label: 'Proceso',
+    values: {
+      fusion: 'Fusión',
+      solidificacion: 'Solidificación',
+      vaporizacion: 'Vaporización',
+      condensacion: 'Condensación',
+    },
+  },
+  calorimetria: {
+    label: 'Muestra',
+    values: {
+      cobre: 'Cobre · Cu',
+      aluminio: 'Aluminio · Al',
+      hierro: 'Hierro · Fe',
+      agua: 'Agua · H₂O',
+    },
+  },
   sales: { label: 'Sal', values: { NaCl: 'NaCl', KCl: 'KCl' } },
   precipitacion: { label: 'Reactivo', values: { NaCl: 'NaCl · Cloruro', NaBr: 'NaBr · Bromuro' } },
   masa: { label: 'Sistema', values: { cerrado: 'Cerrado · Con globo', abierto: 'Abierto · Sin globo' } },
@@ -44,6 +67,21 @@ const control = (label: string, unit: string, min: number, max: number, step: nu
   step,
 })
 export const controls: Record<Experiment, [Range, Range, Range]> = {
+  estados: [
+    control('Avance', '%', 0, 100, 0.1),
+    control('Masa de agua', 'g', 10, 200, 5),
+    control('Potencia', 'W', 50, 500, 10),
+  ],
+  calentamiento: [
+    control('Energía por gramo', 'J/g', 0, maxEnergy, 0.1),
+    control('Masa de agua', 'g', 10, 200, 5),
+    control('Potencia', 'W', 50, 500, 10),
+  ],
+  calorimetria: [
+    control('Temperatura inicial', '°C', 0, 100, 1),
+    control('Masa de la muestra', 'g', 10, 300, 5),
+    control('Masa del baño', 'g', 50, 300, 5),
+  ],
   titulacion: [
     control('NaOH añadido', 'mL', 0, 60, 0.01),
     control('Volumen inicial de HCl', 'mL', 10, 30, 1),

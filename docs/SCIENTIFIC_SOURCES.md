@@ -1,4 +1,4 @@
-# Registro científico · datos base y suplementos hasta 0.5
+# Registro científico · datos base y suplementos hasta 0.6
 
 La tabla local de `src/data/elements.json` se regenera con `python3 scripts/elements.py DIRECTORIO`. El importador usa la biblioteca estándar de Python 3.11 o posterior. No se necesitan Python ni conexión para utilizar la app compilada.
 
@@ -189,3 +189,46 @@ Se fija una fracción másica de ácido de 0,05. El resto de la disolución inic
 | 50 | 1,61 | 2123,43 | 19180,9 | 157670 |
 
 Interpolación lineal independiente por columna, sin extrapolar ni interpolar entre molalidades. Para KCl de 1 mol/kg a 18 °C se interpola el soluto entre 15 y 20 °C y se usa el agua tabulada a 18 °C. Para placas paralelas ideales con d en cm y A en cm², K = d/A en cm⁻¹, G = κ/K en µS y R = 10⁶/G en Ω. Se ignoran polarización y efectos de borde. La gráfica y el conductímetro convierten κ a mS/cm para muestras con KCl. El panel de resultados y los ejes del CSV conservan µS/cm. No hay compensación automática a 25 °C.
+
+## Laboratorio térmico · 0.6
+
+Las prácticas 18–20 usan el mismo conjunto de datos en [thermal.ts](../src/chemistry/lab/thermal.ts). Las [pruebas de regresión](../src/tests/thermal.test.ts) comprueban calor, tiempo, masa y temperatura con referencias numéricas independientes. El simulador redondea las cifras al mostrarlas. El número de decimales sirve para comparar cálculos y no cuantifica la incertidumbre experimental.
+
+### Propiedades térmicas
+
+[OpenStax College Physics 2e, §14.2, tabla 14.1](https://openstax.org/books/college-physics-2e/pages/14-2-temperature-change-and-heat-capacity). Las capacidades específicas se dividen por 1000 para operar en gramos. Los valores tabulados son aproximaciones constantes en los intervalos simulados.
+
+| Sustancia | J/(kg·°C) | J/(g·°C) | Referencia de la tabla |
+| --- | ---: | ---: | --- |
+| Hielo | 2090 | 2,09 | Media de −50 a 0 °C |
+| Agua líquida | 4186 | 4,186 | A 15 °C |
+| Vapor | 2020 | 2,02 | Calor específico a presión constante a 100 °C |
+| Cobre | 387 | 0,387 | Sólido |
+| Hierro | 452 | 0,452 | Sólido |
+| Aluminio | 900 | 0,900 | Sólido |
+
+[OpenStax College Physics 2e, §14.3, tabla 14.2](https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat). A presión normal de 1 atm se toman las transiciones del agua pura a 0 y 100 °C. El calor latente de fusión es 334 kJ/kg y el de vaporización a 100 °C es 2256 kJ/kg. Cada kJ/kg equivale a un J/g. Se usa el valor de vaporización a la temperatura de ebullición. El calor a 37 °C de la fila siguiente corresponde a otra condición.
+
+### 18 · Cambios de estado
+
+Se parte de una sola fase en su temperatura de transición. Si f es el avance porcentual dividido por 100, la masa transformada es mf y la remanente es m(1 − f). El calor del agua es +mfL en fusión o vaporización y −mfL en solidificación o condensación. Con P como magnitud de la potencia neta, el tiempo transcurrido es |Q|/P. La temperatura permanece fija. Para 100 g con avance del 50 % y 200 W, fundir requiere 16,7 kJ y 83,5 s. Condensar la misma masa transformada libera 112,8 kJ en 564 s.
+
+### 19 · Curva de calentamiento
+
+[OpenStax Chemistry 2e, §10.3](https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions) describe los tramos de una curva de calentamiento. Se modela la energía suministrada por gramo q, con cero en el hielo a −20 °C. En las pendientes se suma cₚΔT y en las mesetas se suma L. La fracción transformada es la energía específica consumida dentro de la meseta dividida por su anchura.
+
+| Etapa | Temperatura | Incremento (J/g) | Acumulado final (J/g) |
+| --- | --- | ---: | ---: |
+| Hielo | −20 a 0 °C | 41,8 | 41,8 |
+| Fusión | 0 °C | 334 | 375,8 |
+| Agua líquida | 0 a 100 °C | 418,6 | 794,4 |
+| Ebullición | 100 °C | 2256 | 3050,4 |
+| Vapor | 100 a 120 °C | 40,4 | 3090,8 |
+
+El balance usa Q = mq = Pt. Para 100 g y 200 W se necesitan 309,08 kJ y 1545,4 s. La presión se mantiene a 1 atm. El sistema de cálculo incluye toda la masa de agua, también el vapor que se representa fuera del recipiente. No se incluyen inercia térmica del equipo, pérdidas, sobreenfriamiento, sobrecalentamiento metastable ni gradientes de temperatura. Las ampliaciones moleculares y los volúmenes del dibujo son esquemáticos.
+
+### 20 · Calorimetría
+
+[OpenStax Chemistry 2e, §5.2](https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry) y [College Physics 2e, ejemplo 14.3](https://openstax.org/books/college-physics-2e/pages/14-2-temperature-change-and-heat-capacity). La muestra y el baño intercambian energía sin pérdidas. El baño parte de 20 °C. No hay cambio de fase, reacción ni aporte del equipo. La capacidad térmica de cada parte es C = mc. Se calcula la temperatura final como Tᵦ + Cₘ(Tₘ − Tᵦ)/(Cₘ + Cᵦ). Después se evalúa el calor de cada parte por separado con Qᵢ = Cᵢ(T final − Tᵢ). Su suma es cero dentro de la precisión numérica.
+
+Para dos masas de 100 g de agua a 80 y 20 °C se obtienen 50 °C y calores de −12 558 y +12 558 J. Con las mismas condiciones y cobre como muestra se obtienen aproximadamente 25,078 °C y un intercambio de 2125,5 J. El montaje predice el equilibrio final. La tasa de intercambio dependería de condiciones de contacto y transporte que aquí se omiten.

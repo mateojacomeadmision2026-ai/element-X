@@ -814,3 +814,91 @@ dialog.wide:has(.xLab) {
     padding: 12px 10px;
   }
 }
+
+.xApparatus.xThermal {
+  top: 60px;
+  height: calc(100% - 108px);
+}
+.xThermal text {
+  font-variant-numeric: tabular-nums;
+}
+.xPresets .xPlay {
+  background: var(--action);
+  color: white;
+  justify-content: center;
+}
+.xSpeed,
+.xStages,
+.xAxis {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin: 8px 0 0;
+}
+.xInfo .lMath [aria-current='step'] {
+  color: var(--link);
+  font-weight: 600;
+}
+.xSpeed > span {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-right: auto;
+}
+.xSpeed .control,
+.xAxis button,
+.xStages button {
+  justify-content: center;
+  min-height: 44px;
+  min-width: 48px;
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.xSpeed button[aria-pressed='true'],
+.xAxis button[aria-pressed='true'],
+.xStages button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--link);
+  border-color: var(--link);
+}
+.xAxis {
+  justify-content: center;
+}
+.xStages {
+  margin: 13px 0;
+  flex-wrap: wrap;
+}
+.xStages button {
+  align-items: center;
+  display: flex;
+  gap: 7px;
+  flex: 1 1 auto;
+  font-weight: 550;
+}
+.xStages button span {
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  border: 1px solid;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+}
+@media (max-width: 510px) {
+  .xStages button {
+    font-size: 0.87rem;
+    gap: 5px;
+    padding: 5px;
+  }
+  .xThermalScene .xSceneTop strong {
+    font-size: 1rem;
+  }
+  .xThermalScene .xSceneTop small {
+    font-size: 0.75rem;
+  }
+  .xParams .xPresets button {
+    font-size: 0.86rem;
+  }
+}

@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { ThermalBench } from './ThermalBench'
 import { SolutionBench } from './SolutionBench'
 import {
   display,
@@ -235,6 +236,8 @@ export default function Bench({
   const min = experiments[kind].controls[0].min,
     max = experiments[kind].controls[0].max
   const grab = useRef<{ y: number; x: number; id: number } | null>(null)
+  if (kind === 'calorimetria' || kind === 'estados' || kind === 'calentamiento')
+    return <ThermalBench kind={kind} p={p} change={change} />
   if (kind === 'masa' || kind === 'conductividad' || kind === 'precipitacion')
     return <SolutionBench kind={kind} p={p} change={change} glass={<Glass />} />
   const color = salt

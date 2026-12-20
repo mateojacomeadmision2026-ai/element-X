@@ -21,6 +21,6 @@ La [especificación v1](SPECIFICATION.md) es la referencia completa. En cada ent
 
 El hito 0.4 amplía la fase 5 con recorridos de Lewis, resonancia y redes iónicas. Abre la fase 7 con cuatro prácticas y amplía la fase 10 con lecturas recuperables del cuaderno. Quedan pendientes nuevas prácticas y las pruebas físicas de los visores.
 
-El hito 0.5 añade los objetivos 09, 10 y 30 de la fase 7. El cuaderno reconoce los tres montajes y recupera los anteriores. El laboratorio suma siete prácticas. La siguiente propuesta agrupa los objetivos térmicos 18–20.
+El hito 0.5 añade los objetivos 09, 10 y 30 de la fase 7. El cuaderno reconoce los tres montajes y recupera los anteriores. El laboratorio suma siete prácticas. El hito 0.6 incorpora tres prácticas térmicas para los objetivos 18–20 con control por gestos y teclado. Hay diez prácticas en total. Los siguientes objetivos propuestos son reacciones exotérmicas y endotérmicas y velocidad de reacción.
 
 La instalación, pruebas y distribución se adelantan cuando sirven para validar una entrega parcial. Los estados y pendientes concretos viven en [PROGRESS](PROGRESS.md).

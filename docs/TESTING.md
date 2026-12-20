@@ -44,3 +44,16 @@ Tras las pruebas generales, iniciar la vista de producción con `npm run preview
 4. Buscar «conductímetro». Con KCl de 0,01 mol/kg a 25 °C, comprobar 1409,33 µS/cm. Arrastrar una placa de 1 a 2 cm de separación. Con área de 1 cm², la conductancia baja a 704,665 µS. Cambiar de muestra y mover el termómetro. Verificar la indicación de interpolación para 1 mol/kg a 18 °C.
 5. Importar en un perfil de prueba una copia de la 0.4 con lecturas de KCl y titulación. Anotar las prácticas nuevas. Guardar el CSV y la copia v3 en Archivos. Tras la primera carga completa, cerrar, activar modo avión y recuperar las lecturas. Comprobar las variantes y la gráfica también después de restaurar la copia v3.
 6. Mantener los arrastres y cambios de orientación durante un minuto por práctica. Volver de segundo plano y repetir tras 15 minutos. Registrar respuesta al tacto, cuadros largos, consumo de memoria, batería, calentamiento y cierres. Repetir con el cuaderno lleno y registrar la versión probada.
+
+## Entrega 0.6
+
+Tras `npm test`, `npm run build` y `npm run e2e`, iniciar `npm run preview`. Con el puerto predeterminado disponible, ejecutar `node scripts/profile-practices.mjs http://127.0.0.1:4173/ --thermal` sin otras pruebas simultáneas. La opción térmica selecciona los controles de avance, energía, potencia, temperatura inicial y masa del baño. El informe incluye la mediana y el percentil 95 hasta la actualización del DOM, el valor final y las mutaciones del instrumento en reposo.
+
+### Recorrido pendiente en iPad A16
+
+1. En Safari y desde la pantalla de inicio, registrar iPadOS, tamaño de la ventana, estado de batería y temperatura. Repetir en las dos orientaciones. Probar los botones, la rueda y las gráficas con el dedo. Revisar la navegación por teclado y VoiceOver.
+2. En Cambios de estado comprobar que 100 g de agua al 50 % y 200 W dan 16,7 kJ y 83,5 s en fusión. Cambiar a solidificación. La magnitud del calor se conserva y el signo cambia. En condensación comprobar −112,8 kJ y 564 s. Iniciar y pausar el reloj, cambiar entre 1×, 10× y 60×, anotar y comprobar que no se duplican las lecturas.
+3. En Curva de calentamiento ir del hielo al vapor. Con Siguiente tramo verificar las fronteras de 41,8, 375,8, 794,4 y 3050,4 J/g. Con 100 g y 200 W el final es 120 °C a 1545,4 s. Cambiar el eje a Tiempo, duplicar la potencia y comprobar 772,7 s. Poner la app en segundo plano en mitad de una meseta y verificar que regresa pausada.
+4. En Calorimetría, usar 100 g de agua a 80 °C con el baño de 100 g a 20 °C. Verificar 50 °C. Sustituir la muestra por cobre para obtener aproximadamente 25,078 °C. Arrastrar el termómetro por debajo de 20 °C y comprobar que se invierte el flujo y que los dos calores siguen sumando cero. Ajustar el baño mediante su nivel y comparar con el deslizador.
+5. Conservar lecturas anteriores a la actualización. Tras completar la descarga inicial probar los tres montajes en modo avión, guardar y recuperar las condiciones y abrir CSV y JSON en Archivos. Comprobar que la versión elegida permite leer las prácticas guardadas.
+6. Repetir después de 15 minutos con cambios de orientación y con el cuaderno lleno. Medir memoria, energía, estabilidad, temperatura y respuesta visual del reloj y los gestos. Separar los resultados físicos de la tabla de emulación.

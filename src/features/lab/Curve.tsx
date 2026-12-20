@@ -1,4 +1,5 @@
-import { useMemo, useRef } from 'react'
+import { limits, heating, phaseChange } from '../../chemistry/lab/thermal'
+import { useMemo, useRef, useState } from 'react'
 import {
   display,
   experiments,
@@ -9,6 +10,7 @@ import {
 } from '../../chemistry/lab/experiments'
 
 const references: Partial<Record<Experiment, string>> = {
+  calorimetria: 'la temperatura del baño antes del contacto',
   titulacion: 'la equivalencia',
   sales: 'la saturación',
   dilucion: 'el doble del volumen inicial',
@@ -35,6 +37,9 @@ export default function Curve({
   const { variant } = p
   const y = kind === 'conductividad' ? 1 : p.y
   const z = kind === 'conductividad' ? 1 : p.z
+  const [clock, setClock] = useState(false)
+  const duration =
+    kind === 'calentamiento' ? heating(p).duration : kind === 'estados' ? phaseChange(p).duration : 0
   const mass = kind === 'masa'
   const scale = kind === 'conductividad' && variant !== 'agua' ? 1000 : 1
   const legend = scale === 1000 ? 'κ (mS/cm)' : axis
@@ -48,8 +53,24 @@ export default function Curve({
     const top = Math.max(...values),
       bottom = Math.min(...values)
     const span = top - bottom
-    const floor = mass ? bottom - 0.08 * span : 0
-    const ceiling = kind === 'titulacion' ? 14 : mass ? top + 0.08 * span : Math.max(top * 1.08, 0.001)
+    const floor =
+      kind === 'calentamiento'
+        ? -20
+        : kind === 'estados'
+          ? Math.min(bottom, 0)
+          : mass || kind === 'calorimetria'
+            ? bottom - 0.08 * span
+            : 0
+    const ceiling =
+      kind === 'calentamiento'
+        ? 120
+        : kind === 'estados'
+          ? Math.max(top, 0)
+          : kind === 'titulacion'
+            ? 14
+            : mass || kind === 'calorimetria'
+              ? top + 0.08 * span
+              : Math.max(top * 1.08, 0.001)
     const px = (v: number) => 74 + ((v - min) / (max - min)) * 390
     const py = (v: number) => 145 - ((v - floor) / (ceiling - floor)) * 116
     const line = (points: typeof a) =>
@@ -97,8 +118,21 @@ export default function Curve({
         <text x="74" y="15">
           {legend}
         </text>
+        {kind === 'calentamiento' &&
+          [1, 3].map((i) => (
+            <rect
+              key={i}
+              x={px(limits[i])}
+              width={px(limits[i + 1]) - px(limits[i])}
+              y="29"
+              height="116"
+              fill={i === 1 ? '#36bfe5' : '#f69745'}
+              opacity=".16"
+            />
+          ))}
         {Array.from({ length: 5 }, (_, i) => {
-          const value = floor + ((ceiling - floor) * i) / 4,
+          const value =
+              kind === 'calentamiento' ? [-20, 0, 50, 100, 120][i] : floor + ((ceiling - floor) * i) / 4,
             position = min + ((max - min) * i) / 4
           return (
             <g key={i}>
@@ -107,15 +141,21 @@ export default function Curve({
                 {display(value / scale, decimals)}
               </text>
               <text x={px(position)} y="166" textAnchor="middle">
-                {display(position)}
+                {clock ? display((duration * i) / 4, duration > 100 ? 1 : 2) : display(position)}
               </text>
             </g>
           )
         })}
         <text x="269" textAnchor="middle" y="191">
-          {label} ({unit})
+          {clock ? 'Tiempo (s)' : label + ' (' + unit + ')'}
         </text>
-        <polygon points={'74,145 ' + path + ' 464,145'} fill="var(--blue)" opacity=".1" />
+        <polygon
+          points={
+            '74,' + py(ceiling === 0 ? 0 : floor) + ' ' + path + ' 464,' + py(ceiling === 0 ? 0 : floor)
+          }
+          fill="var(--blue)"
+          opacity=".1"
+        />
         {other && (
           <polyline
             points={other}
@@ -159,14 +199,26 @@ export default function Curve({
           strokeWidth="2"
         />
       </svg>
+      {duration > 0 && (
+        <div className="xAxis" role="group" aria-label="Eje horizontal">
+          <button aria-pressed={!clock} onClick={() => setClock(false)}>
+            {label}
+          </button>
+          <button aria-pressed={clock} onClick={() => setClock(true)}>
+            Tiempo
+          </button>
+        </div>
+      )}
       <small>
         Toca la curva o arrastra el punto.{' '}
-        {mass
-          ? 'La línea discontinua muestra el sistema ' +
-            (variant === 'abierto' ? 'cerrado.' : 'abierto.')
-          : reading.mark !== undefined && reading.mark <= max
-            ? 'La línea discontinua indica ' + references[kind] + '.'
-            : ''}
+        {kind === 'calentamiento'
+          ? 'Las franjas marcan la fusión a 0 °C y la ebullición a 100 °C.'
+          : mass
+            ? 'La línea discontinua muestra el sistema ' +
+              (variant === 'abierto' ? 'cerrado.' : 'abierto.')
+            : reading.mark !== undefined && reading.mark <= max
+              ? 'La línea discontinua indica ' + references[kind] + '.'
+              : ''}
       </small>
     </div>
   )
