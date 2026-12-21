@@ -29,6 +29,12 @@
 - La red se genera con fracciones exactas de arista y proyecta las coordenadas tridimensionales en Canvas 2D. Se evita abrir un contexto WebGL para un máximo de 388 sitios y se reutilizan dos imágenes de esfera. Se conserva el control por teclado además de los gestos.
 - El primer banco incluye cuatro prácticas que conectan escala molecular y lecturas. Los parámetros y los datos tabulados están disponibles sin conexión. El cuaderno requiere una acción explícita para anotar. Se amplía el perfil a versión 2 con migración de la versión 1 para que ir de una práctica a una red conserve las lecturas.
 
+## Entrega 0.9
+
+- La cobertura se cuenta por objetivos de las secciones 12 y 13, sin sumar variaciones, unidades o despejes. Las cinco prácticas acuosas separan fenómenos que antes se observaban dentro de otros montajes. Se conservan las rutas anteriores.
+- Las operaciones numéricas admiten cifras de salida. Los coeficientes de una ecuación balanceada y los subíndices se mantienen enteros. La elección de reactivo limitante se toma antes de redondear.
+- Se reutilizan las masas de la tabla, el balanceador de enteros y las constantes de pilas y gases. La transferencia desde el cuaderno busca una lectura compatible en el propio dispositivo. Se mantiene la versión de perfil 3 con el nuevo historial vacío en copias anteriores.
+
 ## Entrega 0.8
 
 - Las cuatro leyes de los gases se separan por variable independiente, restricciones y lectura. Las comparaciones de mitad y doble se refieren al mismo punto, también al cambiar las dos variables fijas. El montaje general de gases de la 0.4 conserva sus entradas.

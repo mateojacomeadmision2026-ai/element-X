@@ -2,7 +2,7 @@
 
 **Explora la materia. Comprende el universo.**
 
-Aplicación de química en español para estudiar los 118 elementos. La versión 0.8 funciona con recursos locales. Incluye tabla, fichas científicas, construcción de configuraciones, comparador, atlas de Bohr y núcleo, orbitales de hidrógeno, galerías, constructor molecular 3D, Lewis, redes iónicas, laboratorio virtual, masa molar, composición porcentual y balanceo. La plataforma completa continúa en desarrollo.
+Aplicación de química en español para estudiar los 118 elementos. La versión 0.9 funciona con recursos locales. Incluye tabla, fichas científicas, construcción de configuraciones, comparador, atlas de Bohr y núcleo, orbitales de hidrógeno, galerías, constructor molecular 3D, Lewis, redes iónicas, 30 prácticas de laboratorio y 40 calculadoras científicas. Consulta el [catálogo de herramientas y ejemplos](docs/CATALOG.md). La plataforma completa continúa en desarrollo.
 
 ![Tabla periódica en modo oscuro](docs/images/tabla.png)
 
@@ -24,11 +24,25 @@ En **Moléculas** gira la cafeína, elige un átomo y alterna Geometría local y
 
 ![Constructor con cafeína y controles táctiles en pantalla horizontal](docs/images/moleculas.png)
 
+## Calculadoras científicas
+
+En `#calculos` busca una operación o usa el selector por temas en vertical. El buscador de la tabla también enlaza las 40 rutas. **Ejemplo resuelto** restaura los datos de ejemplo de la operación elegida. **Calcular** conserva los datos en el historial local. Usa punto o coma decimal y notación como `2e-4`.
+
+1. Abre `#calculos/empirica`. Calcula la proporción de una muestra de C, H y O con 40,00 %, 6,71 % y 53,29 %. Obtendrás CH₂O. Con 180,16 g/mol, `#calculos/molecular` da C₆H₁₂O₆.
+2. En `#calculos/exceso`, usa `N2 + H2 → NH3` y las cantidades en mol `1 1,5`. Quedan 0,5 mol de N₂. Cambia a `1 3` para comprobar la proporción exacta.
+3. Anota una lectura de `#laboratorio/pilas` y pulsa **Calcular lectura** desde el cuaderno. Compara E con el voltímetro. Prueba cambiar de V a mV y recuperar los datos después de recargar.
+4. En `#calculos/unidades` compara la conversión de una temperatura de 32 °F y de un intervalo de 32 °F. Solo el primer cálculo desplaza el origen de la escala.
+
+[Reactivo en exceso en vertical](docs/images/exceso.png) · [Nernst en horizontal](docs/images/nernst.png)
+
 ## Laboratorio virtual
 
 - **Lewis y resonancia** · Escribe `NO3-` o `SO₄²⁻` en `#lewis`. Sigue los nueve pasos. En el séptimo alterna entre las formas y el híbrido y toca cada átomo para ver su carga formal media. Prueba `C2H6O` para elegir entre etanol y éter dimetílico.
 - **Redes iónicas** · Introduce `NaCl` en Lewis o abre `#redes`. Arrastra para girar, amplía con dos dedos y compara los entornos de los iones. Prueba CaF₂ para ver dos coordinaciones distintas. NaCl y KCl enlazan con su práctica de disolución.
-- **Prácticas** · En `#laboratorio`, arrastra la bureta o usa los controles. Toca **Equivalencia** y comprueba cómo cambia el pH al añadir 0,01 mL. Compara la curva con el indicador. El laboratorio reúne 25 prácticas, entre ellas titulación, disolución y saturación, dilución y gases ideales.
+- **Prácticas** · En `#laboratorio`, arrastra la bureta o usa los controles. Toca **Equivalencia** y comprueba cómo cambia el pH al añadir 0,01 mL. Compara la curva con el indicador. El laboratorio reúne 30 prácticas en ocho grupos, entre ellas titulación, disolución y saturación, dilución y gases ideales.
+- **Saturación** · En `#laboratorio/saturacion` calienta KCl a 60 °C y enfría a 0 °C. Observa la masa que cristaliza y la intersección con el límite de solubilidad.
+- **Concentración** · En `#laboratorio/concentracion`, arrastra el nivel del segundo vaso. Anota el resultado y compruébalo en Molaridad.
+- **Ácidos y bases** · En `#laboratorio/ph`, diluye una muestra cercana al punto neutro. En `#laboratorio/neutralizacion`, compara Antes, Sin exceso y Después. En `#laboratorio/indicadores`, guarda la muestra como referencia y prueba una unidad de pH por encima o por debajo del pK.
 - **Precipitación** · Busca «probeta» o abre `#laboratorio/precipitacion`. Pulsa **Umbral** y sube de 2,50 a 2,51 mL. Observa el cambio en el tubo y en la gráfica de masa de sólido. Cambia de NaCl a NaBr para comparar los dos haluros de plata.
 - **Conservación de la masa** · En `#laboratorio/masa`, cambia de **Cerrado** a **Abierto** sin tocar el avance. Suma a la lectura de la balanza la masa del CO₂ liberado. Abre **Qué ocurre a escala molecular** para localizar cada componente.
 - **Conductividad** · En `#laboratorio/conductividad`, mueve el termómetro y separa los electrodos. A igual temperatura y con la misma muestra, observa qué lectura depende de la geometría. Compara el agua con los tres patrones de KCl.
@@ -45,12 +59,12 @@ En **Moléculas** gira la cafeína, elige un átomo y alterna Geometría local y
 - **Difusión** · En `#laboratorio/difusion`, arrastra la sonda sobre el perfil, inicia el reloj y compara el momento de máxima concentración para glucosa, oxígeno y hemoglobina en agua.
 - **Presión osmótica** · En `#laboratorio/osmosis`, alterna entre sacarosa, NaCl y CaCl₂. Toca **Compensar** y después **Superar π** para comparar el sentido del flujo de agua a través de la membrana.
 - **Leyes de los gases** · Abre `#laboratorio/boyle`, `#laboratorio/charles`, `#laboratorio/gaylussac` o `#laboratorio/avogadro`. Prueba **Mitad** y **Doble** en cada montaje. La gráfica **Proporciones** y la tabla de estados permiten comprobar la magnitud que permanece constante.
-- **Curvas** · En las quince prácticas añadidas desde la 0.7, **Curva CSV** descarga las series de la gráfica visible con las condiciones y el punto actual. En Arrhenius también se incluye una columna con los cinco valores publicados.
-- **Cuaderno** · Pulsa **Anotar** para guardar hasta 50 lecturas locales. Al pie de la práctica, recupera las condiciones de una lectura, exporta CSV o vacía el cuaderno con confirmación. La copia JSON del perfil incluye el cuaderno. Las copias de la 0.4 a la 0.7 conservan las lecturas. Anotar pausa el reloj. Las de la 0.3 y anteriores inician un cuaderno vacío.
+- **Curvas** · En las veinte prácticas añadidas desde la 0.7, **Curva CSV** descarga las series de la gráfica visible con las condiciones y el punto actual. En Arrhenius también se incluye una columna con los cinco valores publicados.
+- **Cuaderno** · Pulsa **Anotar** para guardar hasta 50 lecturas locales. Al pie de la práctica, recupera las condiciones de una lectura, exporta CSV o vacía el cuaderno con confirmación. La copia JSON del perfil incluye el cuaderno. Las copias de la 0.4 a la 0.8 conservan las lecturas. Anotar pausa el reloj. Las de la 0.3 y anteriores inician un cuaderno vacío.
 
 ![Pila de zinc y cobre con voltímetro y puente salino](docs/images/pilas.png)
 
-[Balance redox](docs/images/redox.png) · [Difusión](docs/images/difusion.png) · [Ósmosis](docs/images/osmosis.png) · [Ley de Charles](docs/images/charles.png) · [Tres órdenes](docs/images/ordenes.png)
+[Saturación](docs/images/saturacion.png) · [Indicadores](docs/images/indicadores.png) · [Balance redox](docs/images/redox.png) · [Difusión](docs/images/difusion.png) · [Ósmosis](docs/images/osmosis.png) · [Ley de Charles](docs/images/charles.png) · [Tres órdenes](docs/images/ordenes.png)
 
 [Baño calorimétrico](docs/images/exotermicas.png) · [Cámara de reacción](docs/images/velocidad.png) · [Catálisis](docs/images/catalizadores.png) · [Pistón de gas](docs/images/lechatelier.png) · [Fusión del hielo](docs/images/estados.png)
 
@@ -91,7 +105,7 @@ En Safari del iPad o iPhone, abre el sitio HTTPS, toca Compartir y selecciona **
 
 La biblioteca y el laboratorio se incluyen en el núcleo, disponible sin conexión tras la primera descarga en producción. Las 115 fotos se guardan al verlas si hay espacio. Para descargar el paquete completo de 9,86 MB, abre Galería → Fotos sin conexión. Una actualización puede renovar esta caché. Los modelos personales se exportan uno por uno desde Moléculas → Archivo, por separado de la copia del perfil.
 
-La app guarda tema, favoritos, último elemento, cuaderno e historiales en el navegador. El historial de cálculos conserva 30 entradas. No hay cuentas, telemetría ni sincronización. Las páginas externas de las fuentes requieren conexión.
+La app guarda tema, favoritos, último elemento, cuaderno e historiales en el navegador. Hay dos historiales, uno de fórmulas y ecuaciones y otro de cálculos científicos, con hasta 30 entradas cada uno. No hay cuentas, telemetría ni sincronización. Las páginas externas de las fuentes requieren conexión.
 
 ## Estructura y continuidad
 
@@ -106,4 +120,4 @@ La app guarda tema, favoritos, último elemento, cuaderno e historiales en el na
 
 Datos y referencias de CIAAW 2024, PubChem, Mendeleev 1.4.0, Royal Society of Chemistry, OpenStax y NIST. El [registro científico](docs/SCIENTIFIC_SOURCES.md) explica magnitudes, convenciones, transformaciones y límites. Revisa las [licencias de dependencias](public/THIRD_PARTY.txt) y de [Mendeleev](public/mendeleev-LICENSE.txt). El titular aún no ha elegido una licencia para el código propio. El icono y los esquemas SVG son originales. Las fotografías de [Images of Chemical Elements, Jumk.de](https://images-of-elements.com/) se incluyen bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Consulta los [créditos por archivo](public/gallery-credits.txt).
 
-Los datos de referencia no equivalen a una revisión experimental individual. Hay 13 mapas, siete pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. El laboratorio de orbitales representa un electrón en hidrógeno. El constructor admite 13 elementos y 80 átomos por estructura. La geometría propuesta es educativa. El generador cubre 107 estructuras de conectividad conocida. Once muestran formas equivalentes. Hay seis redes y 25 prácticas idealizadas. Quedan por desarrollar el resto del laboratorio, la academia, los juegos y el tutor. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).
+Los datos de referencia no equivalen a una revisión experimental individual. Hay 13 mapas, siete pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. El laboratorio de orbitales representa un electrón en hidrógeno. El constructor admite 13 elementos y 80 átomos por estructura. La geometría propuesta es educativa. El generador cubre 107 estructuras de conectividad conocida. Once muestran formas equivalentes. Hay seis redes y 30 prácticas idealizadas. Quedan por desarrollar la academia, los juegos y el tutor, entre otros módulos. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).

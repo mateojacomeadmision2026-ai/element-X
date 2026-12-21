@@ -1,31 +1,131 @@
 import BalancePane from './BalancePane'
-import { useState } from 'react'
+import { useState, useLayoutEffect, useRef } from 'react'
 import { composition } from '../../chemistry/formula'
 import { num } from '../../chemistry/elements'
 import type { Store } from '../../storage/profile'
 import { Select } from '../../components/UI'
 
-export default function CalculatorPane({ store }: { store: Store }) {
-  const [tab, selectTab] = useState('Masa y composición')
+import { Search, ChevronRight, Calculator } from 'lucide-react'
+import { normalize } from '../../chemistry/elements'
+import { calcIds, catalog, categories, specialized } from '../../chemistry/calculators/catalog'
+import Scientific from './Scientific'
+import './calculators.css'
+export default function CalculatorPane({ store, path }: { store: Store; path: string }) {
+  const [, key, reading] = path.split('/')
+  const id = calcIds.find((id) => id === key) ?? 'masa'
+  const [q, query] = useState('')
+  const menu = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const panel = menu.current
+    if (!panel) return
+    const item = panel.querySelector<HTMLElement>('[aria-current]')
+    if (item && panel.clientHeight) {
+      const delta = item.getBoundingClientRect().top - panel.getBoundingClientRect().top
+      if (delta < 0 || delta + item.offsetHeight > panel.clientHeight)
+        panel.scrollTop += delta - panel.clientHeight / 2
+    }
+    const dialog = panel.closest('dialog')
+    if (dialog) dialog.scrollTop = 0
+  }, [path])
   const formulas = store.profile.history.filter((f) => !/[>=→]/.test(f))
+  const groups = categories
+    .map(({ label, ids }) => ({
+      label,
+      ids: ids.filter((k) =>
+        normalize(catalog[k] + ' ' + k + ' ' + label).includes(normalize(q.trim())),
+      ),
+    }))
+    .filter((g) => g.ids.length)
+  const group = categories.find((g) => g.ids.includes(id))!
   return (
-    <>
-      <div className="tabs calcTabs">
-        {['Masa y composición', 'Balanceo'].map((name) => (
-          <button key={name} aria-pressed={tab === name} onClick={() => selectTab(name)}>
-            {name}
-          </button>
-        ))}
+    <div className="sci">
+      <aside className="scDirectory">
+        <label>
+          <Search />
+          <input
+            aria-label="Buscar calculadora"
+            placeholder="Buscar entre 40"
+            type="search"
+            value={q}
+            onChange={(e) => query(e.target.value)}
+          />
+        </label>
+        <div className="scList" role="navigation" ref={menu} aria-label="Herramientas científicas">
+          {groups.map(({ label, ids }) => (
+            <section key={label}>
+              <h3>{label}</h3>
+              {ids.map((k) => (
+                <a key={k} href={'#calculos/' + k} aria-current={id === k ? 'page' : undefined}>
+                  {catalog[k]}
+                  {id === k && <ChevronRight />}
+                </a>
+              ))}
+            </section>
+          ))}
+          {!groups.length && <p>Sin coincidencias.</p>}
+        </div>
+      </aside>
+      <div className="scMain" key={id}>
+        <div className="scTop">
+          <span>
+            <Calculator />
+            {group.label}
+          </span>
+          <small>
+            {calcIds.indexOf(id) + 1} / {calcIds.length}
+          </small>
+        </div>
+        <div className="scHeading">
+          <h2>{catalog[id]}</h2>
+          <Select
+            label="Calculadora"
+            value={id}
+            onChange={(e) => (location.hash = 'calculos/' + e.target.value)}
+          >
+            {categories.map(({ label, ids }) => (
+              <optgroup label={label} key={label}>
+                {ids.map((k) => (
+                  <option value={k} key={k}>
+                    {catalog[k]}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </Select>
+        </div>
+        {id === 'balanceo' ? (
+          <BalancePane store={store} />
+        ) : specialized(id) ? (
+          <Scientific store={store} id={id} row={Number(reading) - 1} key={path} />
+        ) : (
+          <>
+            <div className="scShortcuts">
+              <button
+                className="control"
+                onClick={() => (location.hash = 'calculos/' + (id === 'masa' ? 'composicion' : 'masa'))}
+              >
+                {id === 'masa' ? 'Composición porcentual' : 'Masa molar'}
+              </button>
+              <button className="control" onClick={() => (location.hash = 'calculos/balanceo')}>
+                Balanceo
+              </button>
+            </div>
+            <MassPane store={store} formulas={formulas} percentages={id === 'composicion'} />
+          </>
+        )}
       </div>
-      {tab === 'Balanceo' ? (
-        <BalancePane store={store} />
-      ) : (
-        <MassPane store={store} formulas={formulas} />
-      )}
-    </>
+    </div>
   )
 }
-function MassPane({ store, formulas }: { store: Store; formulas: string[] }) {
+function MassPane({
+  store,
+  formulas,
+  percentages,
+}: {
+  store: Store
+  formulas: string[]
+  percentages: boolean
+}) {
   const [formula, edit] = useState('H2O')
   const [result, save] = useState<ReturnType<typeof composition> | null>(null)
   const [error, warn] = useState('')
@@ -94,6 +194,20 @@ function MassPane({ store, formulas }: { store: Store; formulas: string[] }) {
       {error && <p role="alert">{error}</p>}
       {result && (
         <section className="result" aria-live="polite">
+          {percentages && (
+            <div className="scComposition">
+              <small>Fracción en masa</small>
+              {result.rows.map((r) => (
+                <div key={r.symbol}>
+                  <b>{r.symbol}</b>
+                  <span>
+                    <i style={{ width: r.percent + '%' }} />
+                  </span>
+                  <strong>{format(r.percent)} %</strong>
+                </div>
+              ))}
+            </div>
+          )}
           <small>Masa por mol de la fórmula escrita</small>
           <h2>
             {format(result.total * factor)} {unit}

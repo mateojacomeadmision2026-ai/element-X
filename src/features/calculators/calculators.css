@@ -1,0 +1,355 @@
+dialog.wide:has(.sci) {
+  width: min(1060px, 96vw);
+}
+.sci {
+  display: grid;
+  grid-template-columns: minmax(222px, 27%) minmax(0, 1fr);
+  gap: clamp(18px, 2.6vw, 34px);
+}
+.sci :is(.input, select, .control, .primary, .link, .select) {
+  min-height: 44px;
+}
+.sci select {
+  font-size: 15px;
+  max-width: 100%;
+}
+.sci .input {
+  min-width: 0;
+  font-size: 17px;
+  margin: 0;
+  padding: 10px 12px;
+}
+.scMain {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scMain form > label > .input {
+  margin-top: 7px;
+}
+.scDirectory {
+  position: sticky;
+  top: 78px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  height: min(68dvh, 650px);
+  border-right: 1px solid var(--border);
+  padding-right: 14px;
+}
+.scDirectory > label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--muted);
+}
+.scDirectory input {
+  background: none;
+  border: 0;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+.scDirectory input:focus {
+  outline: none;
+}
+.scDirectory > label:focus-within {
+  outline: 2px solid var(--focus);
+}
+.scDirectory .scList {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  flex: 1;
+  margin-top: 10px;
+  padding: 0 6px 4px 2px;
+}
+.scDirectory h3 {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 18px 8px 6px;
+  letter-spacing: 0.025em;
+}
+.scDirectory section:first-child h3 {
+  margin-top: 6px;
+}
+.scDirectory a,
+.scTop,
+.scTop span,
+.scMode,
+.scFormula,
+.scExtras,
+.scShortcuts,
+.scFields > div > div,
+.scBar,
+.scHistory button,
+.scHistory h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.scDirectory a {
+  padding: 8px 10px;
+  min-height: 44px;
+  border-radius: 9px;
+  color: var(--text);
+  font-weight: 480;
+  text-decoration: none;
+  justify-content: space-between;
+}
+.scDirectory a:hover {
+  background: var(--panel);
+}
+.scDirectory a[aria-current],
+.scFormula {
+  color: var(--link);
+  background: var(--tint);
+}
+.scDirectory a[aria-current] {
+  font-weight: 620;
+}
+.scTop {
+  color: var(--muted);
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+.scTop svg {
+  color: var(--link);
+}
+.scHeading {
+  margin: 8px 0 20px;
+}
+.scHeading h2 {
+  font-size: 1.85rem;
+}
+.scHeading > .select {
+  display: none;
+}
+.scShortcuts,
+.scBar,
+.scExtras {
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.scMode {
+  margin: 12px 0;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.scFormula {
+  padding: 14px 16px;
+  border-radius: 11px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  line-height: 1.5;
+  margin-bottom: 19px;
+}
+.scFormula b {
+  font-size: 1.14rem;
+  font-weight: 590;
+}
+.scFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.scFields > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.scFields > div.scText,
+.scFields > div:only-child {
+  grid-column: 1/-1;
+}
+.scFields > div > div {
+  gap: 5px;
+}
+.scFields .select {
+  flex-shrink: 0;
+  max-width: 55%;
+  background: var(--panel);
+}
+.scFields small {
+  white-space: nowrap;
+  padding: 0 8px;
+}
+.scBar {
+  align-items: end;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 22px;
+}
+.scBar > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.scBar .primary {
+  margin-left: auto;
+}
+.scBar .link {
+  padding: 0 8px;
+}
+.scResult h3,
+.scLimit {
+  font-size: 1rem;
+}
+.scResult li {
+  margin: 7px 0;
+  color: var(--text);
+}
+.scResult ol {
+  margin-bottom: 0;
+  padding-left: 22px;
+}
+.scResult li::marker {
+  color: var(--link);
+}
+.scLimit {
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.scHistory button {
+  width: 100%;
+  min-height: 48px;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding: 7px;
+  text-align: left;
+  color: var(--muted);
+}
+.scHistory button b {
+  font-weight: 520;
+  color: var(--link);
+  text-align: right;
+}
+.scHistory button:hover {
+  background: var(--panel);
+}
+.scComposition {
+  margin-bottom: 20px;
+}
+.scComposition > div {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+.scComposition span {
+  border-radius: 8px;
+  height: 10px;
+  background: var(--border);
+  overflow: hidden;
+}
+.scComposition i {
+  display: block;
+  background: var(--blue);
+  height: 100%;
+}
+@media (max-width: 930px) {
+  .sci {
+    display: block;
+  }
+  .scDirectory,
+  .scHeading h2 {
+    display: none;
+  }
+  .scHeading > .select {
+    display: flex;
+    background: var(--panel);
+  }
+  .scHeading select {
+    font-size: 17px;
+    font-weight: 600;
+    height: 48px;
+  }
+}
+@media (max-width: 645px) {
+  dialog.wide:has(.sci) {
+    width: 100%;
+  }
+  .scFields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .scFormula {
+    justify-content: flex-start;
+    gap: 6px 16px;
+  }
+  .scBar .primary {
+    margin-left: 0;
+  }
+  .scMode .select {
+    max-width: 100%;
+  }
+  .scHistory button {
+    flex-wrap: wrap;
+  }
+  .scHistory button b {
+    text-align: left;
+  }
+  .scBar {
+    gap: 9px;
+  }
+  .scExtras .select {
+    max-width: 100%;
+  }
+  .scFields .select {
+    max-width: 58%;
+  }
+}
+
+.scMain {
+  font-size: 16px;
+}
+.scMain .select:focus-within {
+  outline: 2px solid var(--focus);
+}
+.scMain .control,
+.scMain .primary {
+  font-size: 14px;
+}
+.scMain .select select {
+  font-size: 16px;
+}
+.scMain .scHeading select {
+  font-size: 18px;
+}
+.scLimit {
+  font-size: inherit;
+}
+.scFields label {
+  font-size: 15px;
+}
+.scDirectory .scList h3 {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.scMain form label {
+  font-weight: 500;
+}
+@media (min-width: 931px) {
+  .scMain .scFields .select select {
+    padding-left: 9px;
+    padding-right: 31px;
+  }
+}
+@media (max-width: 455px) {
+  .scBar > div {
+    flex-grow: 1;
+  }
+  .scBar .primary {
+    flex: 1 0 55%;
+  }
+  .scBar .link {
+    flex: 0 1 30%;
+  }
+}

@@ -32,7 +32,18 @@ export type PhysicalKind = keyof typeof physicalTitles
 export function isPhysical(kind: Experiment): kind is PhysicalKind {
   return Object.hasOwn(physicalTitles, kind)
 }
-export type ChartKind = PhysicalKind | ReactionKind
+export const aqueousTitles = {
+  saturacion: 'Saturación de soluciones',
+  concentracion: 'Cambios de concentración',
+  ph: 'Escala de pH',
+  neutralizacion: 'Neutralización ácido-base',
+  indicadores: 'Indicadores de pH',
+}
+export type AqueousKind = keyof typeof aqueousTitles
+export function isAqueous(kind: Experiment): kind is AqueousKind {
+  return Object.hasOwn(aqueousTitles, kind)
+}
+export type ChartKind = PhysicalKind | ReactionKind | AqueousKind
 export const titles = {
   titulacion: 'Titulación ácido-base',
   sales: 'Disolución y saturación',
@@ -46,14 +57,30 @@ export const titles = {
   calorimetria: 'Calorimetría',
   ...reactionTitles,
   ...physicalTitles,
+  ...aqueousTitles,
 }
 export type Experiment = keyof typeof titles
+export const practiceGroups: Record<string, Experiment[]> = {
+  Disoluciones: ['sales', 'saturacion', 'dilucion', 'concentracion'],
+  'Ácidos y bases': ['ph', 'neutralizacion', 'titulacion', 'indicadores'],
+  'Reacciones y masa': ['precipitacion', 'masa'],
+  Gases: ['boyle', 'charles', 'gaylussac', 'avogadro', 'gases'],
+  Transporte: ['difusion', 'osmosis'],
+  'Energía y estados': ['estados', 'calentamiento', 'calorimetria', 'exotermicas', 'endotermicas'],
+  'Cinética y equilibrio': ['velocidad', 'activacion', 'catalizadores', 'equilibrio', 'lechatelier'],
+  Electroquímica: ['redox', 'pilas', 'conductividad'],
+}
 export type Salt = 'NaCl' | 'KCl'
 const pairs = {
   label: 'Par redox',
   values: { ZnCu: 'Zinc y cobre', CuAg: 'Cobre y plata', FeCu: 'Hierro y cobre', ZnAg: 'Zinc y plata' },
 } as const
 export const variants = {
+  saturacion: { label: 'Sal', values: { KCl: 'KCl', NaCl: 'NaCl' } },
+  indicadores: {
+    label: 'Indicador',
+    values: { naranja: 'Naranja de metilo', verde: 'Modelo · pK 7', rosa: 'Modelo · pK 9' },
+  },
   redox: pairs,
   pilas: pairs,
   difusion: {
@@ -143,6 +170,31 @@ const reactionHeat: [Range, Range, Range] = [
   control('Masa del baño', 'g', 100, 500, 10),
 ]
 export const controls: Record<Experiment, [Range, Range, Range]> = {
+  saturacion: [
+    control('Temperatura', '°C', 0, 80, 0.1),
+    control('Masa de sal', 'g', 5, 80, 0.1),
+    control('Agua', 'mL', 50, 150, 5),
+  ],
+  concentracion: [
+    control('Volumen final', 'mL', 25, 250, 1),
+    control('Soluto', 'mmol', 1, 25, 1),
+    control('Volumen inicial', 'mL', 50, 124, 2),
+  ],
+  ph: [
+    control('pH inicial', 'pH', 0, 14, 0.1),
+    control('Factor de dilución', '×', 1, 100, 1),
+    control('Muestra', 'mL', 5, 50, 5),
+  ],
+  neutralizacion: [
+    control('NaOH', 'mmol', 0, 10, 0.01),
+    control('HCl', 'mmol', 1, 9, 0.1),
+    control('Volumen final', 'mL', 100, 500, 10),
+  ],
+  indicadores: [
+    control('Muestra', 'pH', 0, 14, 0.1),
+    control('Referencia', 'pH', 0, 14, 0.1),
+    control('Indicador total', 'µmol/L', 1, 50, 1),
+  ],
   redox: [
     control('Avance', '%', 0, 100, 1),
     control('Metal inicial', 'mmol', 1, 20, 1),

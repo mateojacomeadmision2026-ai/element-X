@@ -1,6 +1,7 @@
 import { physicalPlots } from './physicalPractices'
 import { diffusion, osmosis, gasReference } from './physical'
-import { controls, isPhysical, type ChartKind, type Conditions } from './conditions'
+import { aqueousPlots, aqueousKnots } from './aqueous'
+import { controls, isAqueous, isPhysical, type ChartKind, type Conditions } from './conditions'
 import {
   reactionHeat,
   kinetics,
@@ -22,6 +23,7 @@ export type Plot = {
   at: (x: number) => Values
 }
 export function reactionPlots(kind: ChartKind, p: Conditions): Plot[] {
+  if (isAqueous(kind)) return aqueousPlots(kind, p)
   if (isPhysical(kind)) return physicalPlots(kind, p)
   switch (kind) {
     case 'exotermicas':
@@ -180,6 +182,7 @@ export function reactionPoints(kind: ChartKind, p: Conditions, mode = 0, include
       }
       knots.add(min + (max - min) * (kind === 'catalizadores' || kind === 'equilibrio' ? u * u : u))
     }
+  if (isAqueous(kind)) aqueousKnots(kind, p).forEach((x) => knots.add(x))
   if (isPhysical(kind)) {
     if (kind === 'difusion') {
       const m = diffusion(p)

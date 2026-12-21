@@ -6,7 +6,7 @@ Usar Node 24. Ejecutar `npm ci`, `npm test` y `npm run build`. El último comand
 
 La distribución de uso personal se realiza en Sites mediante una copia estática de `dist/`. El sitio pertenece al propietario y requiere autenticación. Conservar el mismo sitio, la dirección y los permisos en las actualizaciones. El sitio y la rama de desarrollo se actualizan por separado. Un cambio en GitHub por sí solo no cambia el contenido del sitio privado.
 
-En iPad abrir el enlace privado en Safari con la cuenta y el espacio de trabajo autorizados. Configuración incluye el número de versión desde la 0.8. Si una versión anterior quedó abierta, cerrar todas las pestañas de ese sitio y volver a abrirlo con conexión. Para comprobar el modo avión, verificar primero el estado de descarga en Configuración desde la misma ventana o app instalada que se utilizará.
+En iPad abrir el enlace privado en Safari con la cuenta y el espacio de trabajo autorizados. Para esta entrega, Configuración → Acceso sin conexión debe indicar la versión 0.9.0. Si una versión anterior quedó abierta, cerrar todas las pestañas de ese sitio y volver a abrirlo con conexión. Para comprobar el modo avión, verificar primero el estado de descarga en Configuración desde la misma ventana o app instalada que se utilizará.
 
 La vista previa del entorno depende de los permisos y la disponibilidad del portal. Un error de acceso del portal se produce antes de la aplicación y no se corrige borrando datos del navegador. Al cambiar de dirección, el cuaderno del origen anterior solo es transferible mediante una copia JSON. Las moléculas se exportan aparte.
 

@@ -1,9 +1,13 @@
+import { labTools } from '../../chemistry/calculators/catalog'
+import { AqueousActions } from './Aqueous'
 import { PhysicalActions, PhysicalHints } from './PhysicalLearning'
 import { couple } from '../../chemistry/lab/physical'
 import { ReactionActions, ReactionHints } from './ReactionLearning'
 import ReactionGraph from './ReactionGraph'
 import { observations, reactionHeat } from '../../chemistry/lab/reactions'
 import {
+  practiceGroups,
+  isAqueous,
   isPhysical,
   isReaction,
   notebookLimit,
@@ -88,7 +92,7 @@ function notes({ kind, p }: Row) {
       .map((c, i) =>
         kind === 'activacion' && i > 0
           ? c.label + ' ' + observations[values[i] - 1].t + ' K'
-          : c.label + ' ' + display(values[i]) + ' ' + c.unit,
+          : c.label + ' ' + (c.unit === 'pH' ? display(values[i]) : display(values[i]) + ' ' + c.unit),
       )
       .join(' · '),
     measure(kind, p)
@@ -189,6 +193,11 @@ function Notebook({
               <button className="link" onClick={() => load(rows[i])}>
                 Recuperar lectura {i + 1}
               </button>
+              {labTools[rows[i].kind] && (
+                <a href={'#calculos/' + labTools[rows[i].kind] + '/' + (i + 1)}>
+                  Calcular lectura {i + 1}
+                </a>
+              )}
             </div>
           ))}
         </div>
@@ -196,7 +205,7 @@ function Notebook({
     </section>
   )
 }
-const ids = Object.keys(titles) as Experiment[]
+const ids = Object.values(practiceGroups).flat()
 export default function Experiments({
   initial,
   initialOption,
@@ -281,7 +290,11 @@ export default function Experiments({
   }
   const choice = optionsFor(kind)
   const next =
-    kind === 'titulacion' || kind === 'precipitacion'
+    kind === 'titulacion' ||
+    kind === 'precipitacion' ||
+    kind === 'ph' ||
+    kind === 'indicadores' ||
+    kind === 'neutralizacion'
       ? 1
       : kind === 'avogadro'
         ? 0.05
@@ -297,6 +310,11 @@ export default function Experiments({
   const unit = setup.controls[0].unit
   const atLimit = kind === 'gases' ? p.x === setup.controls[0].min : p.x === setup.controls[0].max
   const labels: Record<Experiment, string> = {
+    saturacion: 'A 20 °C',
+    concentracion: 'Igualar volúmenes',
+    ph: 'Punto neutro',
+    neutralizacion: 'Sin exceso',
+    indicadores: 'Mitad de cada forma',
     redox: p.x === 100 ? 'Al inicio' : 'Completar',
     pilas: p.x === 0 ? 'Al 50 %' : 'Al inicio',
     difusion: 'Duplicar σ',
@@ -324,6 +342,7 @@ export default function Experiments({
     conductividad: 'A 25 °C',
   }
   const shortcuts: Partial<Record<Experiment, number>> = {
+    saturacion: 20,
     redox: p.x === 100 ? 0 : 100,
     pilas: p.x === 0 ? 50 : 0,
     osmosis: 50,
@@ -352,10 +371,14 @@ export default function Experiments({
     <>
       <div className="row xControls" ref={start}>
         <Select label="Práctica" value={kind} onChange={(e) => reset(e.target.value as Experiment)}>
-          {ids.map((id) => (
-            <option key={id} value={id}>
-              {titles[id]}
-            </option>
+          {Object.entries(practiceGroups).map(([label, group]) => (
+            <optgroup key={label} label={label}>
+              {group.map((id) => (
+                <option key={id} value={id}>
+                  {titles[id]}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </Select>
         {choice && (
@@ -403,7 +426,9 @@ export default function Experiments({
             const output =
               kind === 'activacion' && k !== 'x'
                 ? '#' + p[k] + ' · ' + observations[p[k] - 1].t + ' K'
-                : display(p[k]) + ' ' + unit
+                : unit === 'pH'
+                  ? 'pH ' + display(p[k])
+                  : display(p[k]) + ' ' + unit
             return (
               <div className="xDial" key={k}>
                 <div>
@@ -503,6 +528,7 @@ export default function Experiments({
           ))}
         </div>
       )}
+      {isAqueous(kind) && <AqueousActions kind={kind} p={p} apply={update} />}
       {isPhysical(kind) && (
         <PhysicalActions
           kind={kind}
@@ -536,7 +562,7 @@ export default function Experiments({
         ))}
       </div>
       <div className="xLearn">
-        {isPhysical(kind) || isReaction(kind) ? (
+        {isAqueous(kind) || isPhysical(kind) || isReaction(kind) ? (
           <ReactionGraph key={kind} kind={kind} p={p} mark={r.mark} change={(v) => change('x', v)} />
         ) : (
           <Curve key={kind} kind={kind} p={p} reading={r} change={(v) => change('x', v)} />

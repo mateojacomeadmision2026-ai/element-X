@@ -1,3 +1,4 @@
+import { readCalculations, type SavedCalc } from '../chemistry/calculators/catalog'
 import { readNotebook, type Entry } from '../chemistry/lab/conditions'
 import { get, set } from 'idb-keyval'
 import { useEffect, useState } from 'react'
@@ -9,6 +10,7 @@ export type Profile = {
   favorites: number[]
   recent: number[]
   history: string[]
+  calculations: SavedCalc[]
   last: number
 }
 export const defaults: Profile = {
@@ -18,6 +20,7 @@ export const defaults: Profile = {
   favorites: [],
   recent: [],
   history: [],
+  calculations: [],
   last: 8,
 }
 const atom = (z: unknown) => typeof z === 'number' && Number.isInteger(z) && z > 0 && z <= 118
@@ -48,6 +51,7 @@ export function validate(raw: unknown): Profile {
     recent: v.recent,
     theme: v.theme,
     history: v.history,
+    calculations: readCalculations(v.calculations),
   }
 }
 const key = 'element-x/profile'

@@ -45,6 +45,19 @@ Tras las pruebas generales, iniciar la vista de producción con `npm run preview
 5. Importar en un perfil de prueba una copia de la 0.4 con lecturas de KCl y titulación. Anotar las prácticas nuevas. Guardar el CSV y la copia v3 en Archivos. Tras la primera carga completa, cerrar, activar modo avión y recuperar las lecturas. Comprobar las variantes y la gráfica también después de restaurar la copia v3.
 6. Mantener los arrastres y cambios de orientación durante un minuto por práctica. Volver de segundo plano y repetir tras 15 minutos. Registrar respuesta al tacto, cuadros largos, consumo de memoria, batería, calentamiento y cierres. Repetir con el cuaderno lleno y registrar la versión probada.
 
+## Entrega 0.9
+
+1. Ejecutar `npm test` y `npm run build`. El orden de las entradas debe coincidir con las secciones 12 y 13. Comprobar los grupos y entradas con [CATALOG](CATALOG.md). La prueba de las prácticas recorre las opciones admitidas y los límites. El motor de cálculo prueba los ejemplos de todos los modos, entradas vacías, unidades inconsistentes e historial.
+2. Ejecutar `npm run e2e` en Chromium, WebKit y Firefox. La suite incluye la descarga CSV, la rotación y el modo sin red. Para comprobar gestos aparte, abrir la compilación con `npm run preview` y ejecutar `node scripts/profile-practices.mjs http://127.0.0.1:4173/ --aqueous` dos veces al terminar los recorridos.
+3. Actualizar desde 0.8 con lecturas anotadas. Comprobar que cada lectura conserve la práctica, la variante y las mediciones, exportar el perfil y volver a importar. Comprobar por separado las moléculas guardadas. El perfil de 0.9 incluye un historial científico que no existía en 0.8. No hacer pruebas de retroceso sobre una copia única.
+
+### Pendiente en el iPad A16
+
+1. En Safari y en la app instalada, abrir el mismo sitio privado y comprobar `0.9.0` en Configuración. Conservar una copia antes de probar el modo sin red. Verificar las dos orientaciones y el teclado físico y en pantalla.
+2. Enfriar desde 60 °C en Saturación y arrastrar el nivel del segundo vaso en Cambios de concentración. Anotar y abrir la molaridad. En la pila, diluir el cátodo y convertir la lectura a mV con Nernst. Comprobar el regreso al cuaderno.
+3. En Indicadores comparar las muestras a ambos lados del pK. En Neutralización usar los botones Antes y Después. Confirmar con VoiceOver los valores numéricos sin depender del color. Probar las gráficas con dedo y Pencil.
+4. En Cálculos alternar directorio y selector al girar. Introducir decimales, números negativos y notación científica. Cambiar entre las escalas de temperatura y los intervalos. Cerrar todas las pestañas, abrir en modo avión y repetir desde el historial. Registrar memoria, fluidez y temperatura al cabo de 15 minutos.
+
 ## Entrega 0.8
 
 Ejecutar las suites generales y luego, con la compilación servida en el puerto indicado, `node scripts/profile-practices.mjs http://127.0.0.1:4173/ --physical`. Se esperan nueve gestos por orientación. El script comprueba valores, anotaciones, reinicio y reposo. Las mediciones se toman sin ejecutar otras pruebas de forma simultánea.

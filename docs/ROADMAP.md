@@ -28,3 +28,5 @@ El hito 0.7 cubre los objetivos 21–27 de la fase 7 con dos prácticas de termo
 El hito 0.8 añade ocho montajes para los objetivos 11–14, 16–17 y 28–29. La fase 7 reúne 25 prácticas diferenciadas. Queda dedicar prácticas propias a saturación, cambios de concentración, escala de pH, neutralización e indicadores (02, 04, 05, 06, 08). Se mantendrán los montajes integrados y las lecturas anteriores.
 
 La instalación, pruebas y distribución se adelantan cuando sirven para validar una entrega parcial. Los estados y pendientes concretos viven en [PROGRESS](PROGRESS.md).
+
+El hito 0.9 incorpora los cinco objetivos pendientes y alcanza las 30 prácticas de la fase 7. La fase 6 reúne las 40 calculadoras de la sección 13. Quedan nomenclatura, ampliación de escenarios y comprobaciones con hardware Apple. El [catálogo](CATALOG.md) identifica los límites de cada operación.

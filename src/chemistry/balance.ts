@@ -78,5 +78,5 @@ export function balance(input: string) {
   })
   const terms = species.map((s, j) => (x[j] === 1n ? '' : String(x[j])) + s)
   const equation = terms.slice(0, left.length).join(' + ') + ' → ' + terms.slice(left.length).join(' + ')
-  return { equation, coefficients: x.map(String), check }
+  return { equation, left, right, coefficients: x.map(String), check }
 }

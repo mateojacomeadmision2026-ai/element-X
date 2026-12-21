@@ -26,7 +26,7 @@ it('migra perfiles v1 sin perder favoritos, consultas o cálculos', () => {
     favorites: [26],
     history: ['H2O'],
   }
-  expect(validate(original)).toEqual({ ...original, version: 3, notebook: [] })
+  expect(validate(original)).toEqual({ ...original, version: 3, notebook: [], calculations: [] })
 })
 it('acepta solo condiciones válidas y rederiva las lecturas del cuaderno', () => {
   const p = { x: 25, y: 25, z: 0.1, variant: '' },

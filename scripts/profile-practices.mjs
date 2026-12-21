@@ -7,42 +7,51 @@ const browser = await chromium.launch()
 const thermal = process.argv.includes('--thermal')
 const reactions = process.argv.includes('--reactions')
 const physical = process.argv.includes('--physical')
-const gestures = physical
+const aqueous = process.argv.includes('--aqueous')
+const gestures = aqueous
   ? [
-      ['redox', 'x', [240, 307], [440, 307], 100],
-      ['pilas', 'x', [45, 307], [440, 307], 99],
-      ['difusion', 'z', [230, 241], [336, 241], 1500],
-      ['difusion', 'x', [84, 307], [440, 307], 600],
-      ['osmosis', 'z', [269, 52], [269, 104], 850],
-      ['boyle', 'x', [196, 158], [196, 36], 10],
-      ['charles', 'x', [196, 138], [196, 36], 600],
-      ['gaylussac', 'x', [175, 307], [440, 307], 600],
-      ['avogadro', 'x', [196, 158], [196, 36], 0.5],
+      ['saturacion', 'x', [99, 177], [99, 65], 80],
+      ['concentracion', 'x', [332, 190], [332, 66], 250],
+      ['ph', 'x', [129, 307], [440, 307], 14],
+      ['neutralizacion', 'x', [162, 307], [440, 307], 10],
+      ['indicadores', 'x', [140, 307], [440, 307], 14],
     ]
-  : reactions
+  : physical
     ? [
-        ['exotermicas', 'x', [337, 307], [40, 307], 0],
-        ['endotermicas', 'z', [120, 157], [120, 89], 500],
-        ['velocidad', 'x', [84, 307], [438, 307], 300],
-        ['activacion', 'x', [170, 130], [43, 130], 781],
-        ['catalizadores', 'z', [197, 81], [197, 113], 12],
-        ['equilibrio', 'x', [88, 307], [438, 307], 900],
-        ['lechatelier', 'y', [187, 183], [187, 43], 10],
+        ['redox', 'x', [240, 307], [440, 307], 100],
+        ['pilas', 'x', [45, 307], [440, 307], 99],
+        ['difusion', 'z', [230, 241], [336, 241], 1500],
+        ['difusion', 'x', [84, 307], [440, 307], 600],
+        ['osmosis', 'z', [269, 52], [269, 104], 850],
+        ['boyle', 'x', [196, 158], [196, 36], 10],
+        ['charles', 'x', [196, 138], [196, 36], 600],
+        ['gaylussac', 'x', [175, 307], [440, 307], 600],
+        ['avogadro', 'x', [196, 158], [196, 36], 0.5],
       ]
-    : thermal
+    : reactions
       ? [
-          ['estados', 'x', [29, 171], [29, 286], 0],
-          ['calentamiento', 'x', [29, 237], [29, 55], 3090.8],
-          ['calentamiento', 'z', [321, 299], [428, 299], 500],
-          ['calorimetria', 'x', [29, 108], [29, 288], 0],
-          ['calorimetria', 'z', [245, 184], [245, 116], 300],
+          ['exotermicas', 'x', [337, 307], [40, 307], 0],
+          ['endotermicas', 'z', [120, 157], [120, 89], 500],
+          ['velocidad', 'x', [84, 307], [438, 307], 300],
+          ['activacion', 'x', [170, 130], [43, 130], 781],
+          ['catalizadores', 'z', [197, 81], [197, 113], 12],
+          ['equilibrio', 'x', [88, 307], [438, 307], 900],
+          ['lechatelier', 'y', [187, 183], [187, 43], 10],
         ]
-      : [
-          ['precipitacion', 'x', [144, 222], [144, 62], 0],
-          ['masa', 'x', [56, 91], [56, 223], 0],
-          ['conductividad', 'x', [65, 214], [65, 69], 50],
-          ['conductividad', 'y', [303, 221], [339, 221], 2],
-        ]
+      : thermal
+        ? [
+            ['estados', 'x', [29, 171], [29, 286], 0],
+            ['calentamiento', 'x', [29, 237], [29, 55], 3090.8],
+            ['calentamiento', 'z', [321, 299], [428, 299], 500],
+            ['calorimetria', 'x', [29, 108], [29, 288], 0],
+            ['calorimetria', 'z', [245, 184], [245, 116], 300],
+          ]
+        : [
+            ['precipitacion', 'x', [144, 222], [144, 62], 0],
+            ['masa', 'x', [56, 91], [56, 223], 0],
+            ['conductividad', 'x', [65, 214], [65, 69], 50],
+            ['conductividad', 'y', [303, 221], [339, 221], 2],
+          ]
 
 try {
   console.log('Chromium', browser.version())
@@ -53,13 +62,15 @@ try {
   const touch = (type, x, y) =>
     cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y, id: 0 }] })
   const bench = page.locator(
-    physical
-      ? '.phScene .xApparatus'
-      : reactions
-        ? '.rxScene .xApparatus'
-        : thermal
-          ? '.xThermalScene .xApparatus'
-          : '.xSolutionBench .xApparatus',
+    aqueous
+      ? '.aqScene .xApparatus'
+      : physical
+        ? '.phScene .xApparatus'
+        : reactions
+          ? '.rxScene .xApparatus'
+          : thermal
+            ? '.xThermalScene .xApparatus'
+            : '.xSolutionBench .xApparatus',
   )
   const results = []
   for (const [width, height] of [

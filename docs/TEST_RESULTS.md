@@ -1,6 +1,6 @@
-# Resultados de verificación · 0.8
+# Resultados de verificación · 0.9
 
-**500 pruebas unitarias y 126 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
+**730 pruebas unitarias y 144 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
 
 ## Entorno
 
@@ -9,8 +9,8 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 | Control | Evidencia |
 | --- | --- |
 | Compilación | TypeScript estricto y Vite completados. Artefacto estático con manifest, iconos y caché de versión. |
-| Motor y almacenamiento | Vitest, trece archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
-| Navegadores | 42 casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
+| Motor y almacenamiento | Vitest, quince archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
+| Navegadores | 48 casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
 | Sin red | En cada motor, recarga en /element-x/ sin red, apertura de la ficha de Cu, cálculo de H₂O y en un segundo recorrido apertura de Orbitales con comparación, cambio de n y funcionamiento del worker sin haber cargado esos módulos antes de desconectar. |
 | Actualización | Prueba de la versión 0.1. En servidor estático local bajo /element-X/ se cambió el identificador del service worker en una copia de prueba. Se comprobó instalación en espera, activación tras cerrar la página, eliminación de la caché anterior y conservación del favorito O en Chromium. |
 | Gráficos | Chromium con SwiftShader. Se probó rotación comparando capturas, sustitución de isótopo, carga, perfiles, núcleo y diez cambios de elemento con un lienzo activo. La prueba en otros motores valida la alternativa 2D cuando WebGL no está disponible, como ocurrió en Firefox. |
@@ -22,6 +22,16 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 Se comprobó selección táctil, apertura de la ficha y ausencia de desbordamiento horizontal exterior en 320 × 568, 375 × 667, 390 × 844, 430 × 932, 768 × 1024, 820 × 1180, 1180 × 820, 1024 × 1366, 1366 × 768, 1440 × 900 y 1920 × 1080.
 
 El flujo de Orbitales se comprobó también a 1180 × 820, 820 × 1180, 390 × 844 y 320 × 568. La prueba de rendimiento independiente ejecutó dos rondas de 16 elementos y dos rondas de 16 orbitales. Se verificó que al quedar en reposo no se generaran cuadros adicionales. La mejora posterior del giro usa un subconjunto de los vértices mientras se arrastra. La prueba de rendimiento comprueba la restauración de la geometría al terminar el gesto. Tras este último ajuste se repitieron los nueve recorridos que afectan a fichas, orbitales y WebGL, todos superados.
+
+## Comprobaciones de 0.9
+
+- Se partió de `a1191f8` con 500 pruebas unitarias. En la compilación final se completaron `npm ci` para preparar dependencias, comprobación estricta de tipos, Vitest, Vite y `npm run e2e -- --reporter=line`. Las 144 ejecuciones del navegador terminaron en 5,6 minutos. Se comprobó el formato de los archivos de código modificados con Prettier.
+- Las 230 comprobaciones unitarias adicionales cubren la integridad de las 30 prácticas, objetivos y preguntas únicos, opciones de muestra, redondeo de controles, intervalos y curvas, cruces de saturación y neutralización, producto iónico del agua y especiación de indicadores. Se contrasta la lectura con la calculadora vinculada en diez montajes. El [catálogo](CATALOG.md) enumera la cobertura.
+- En Cálculos se contrastaron ejemplos con resultados de referencia, operaciones inversas, fórmulas, límites, empates en proporción exacta, entradas inválidas, cambios de unidades e importación. La suite incluye los tres cálculos anteriores. La primera comparación mostró dos errores de redondeo en las referencias de entropía y K. Se revisaron con aritmética decimal y se corrigieron los valores esperados manteniendo la tolerancia. En el primer recorrido CSV se ajustó el selector al nombre accesible del botón.
+- Los seis recorridos nuevos de Playwright por motor prueban las cinco incorporaciones de laboratorio, CSV, preguntas, repetición, transmisión de una anotación a Cálculos, historial, enlace directo, búsqueda y teclado, unidades incompatibles con el dominio, fórmulas, reactivo limitante y exceso. Se comprobaron las anchuras 320, 390, 820 y 1180 con el desglose abierto y sin red.
+- En una revisión táctil complementaria de Chromium y WebKit a 820 × 1180 se recorrieron las 40 herramientas y 88 combinaciones de operación o magnitud por navegador. Se comprobó que cada ejemplo produjera un resultado, sin errores de página. En modo claro se tocó el centro de cada gráfica nueva en 820 × 1180 y 1180 × 820, con 20 lecturas dentro del 1,5 % de la escala. Se corrigió la posición del directorio de calculadoras y se añadió una aserción de su ubicación dentro del diálogo.
+- En Chromium se sirvió el artefacto de 0.8 y después el de 0.9 bajo el mismo origen local y alcance `/element-X/`. Se cerró la pestaña, se desactivó la red y se comprobó la sustitución de la caché. Se conservaron KCl y la lectura de ciclobutano. Se añadió una pila, se abrió Nernst con su lectura, se guardó y recuperó el cálculo tras recargar y se abrió Indicadores sin red.
+- Se verificaron los 162 archivos de producción contra el sitio estático y el archivo de publicación con su manifiesto. Sites confirmó la publicación privada. El acceso desde el iPad y la instalación en Safari siguen pendientes de comprobación física. Véase [rendimiento](PERFORMANCE.md) para tiempos y tamaños.
 
 ## Comprobaciones de 0.8
 

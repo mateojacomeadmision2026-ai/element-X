@@ -1,6 +1,6 @@
-# ELEMENT X · Informe de entrega 0.8
+# ELEMENT X · Informe de entrega 0.9
 
-**Estado global [~]**. Octava entrega funcional. El laboratorio pasa de 17 a 25 prácticas. Se añade un sitio privado estable para el propietario. La aplicación completa sigue en desarrollo. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
+**Estado global [~]**. Novena entrega funcional. El laboratorio pasa de 25 a 30 prácticas y Cálculos pasa de tres a 40 herramientas. El sitio privado conserva su dirección. La aplicación completa sigue en desarrollo. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
 
 ## Matriz de trazabilidad
 
@@ -14,8 +14,8 @@
 | 3 · 5–6, 17–18 | [~] src/features/periodic-table, element-detail y compare. Tabla clásica y de 32 columnas, compacta, lista y práctica. Leyenda, filtros, mapas, detalles y comparación de 2–6 elementos con barras, CSV e impresión. | Micrografías, historia, reactividad y tendencias. |
 | 4 · 8–9, 22 | [~] src/features/atomic-viewer y quantum-orbitals. Bohr, corte nuclear, transparencia, etiquetas para A ≤ 20, isótopos, iones, cuatro perfiles en el atlas, recuperación WebGL, modelos 2D y orbitales de H. | Medir en iPad A16, ampliar controles y captura de imagen. |
 | 5 · 10–11 | [~] src/chemistry/molecules y src/features/molecules. Grafo, VSEPR, biblioteca verificada, edición, copias, exportación y recorridos de Lewis. Cálculo de coordinación y densidad en src/chemistry/lab. | Ampliar deslocalización y estructuras cristalinas. |
-| 6 · 13 | [~] src/features/calculators. Masa molar, composición y balanceo con pasos, ejemplos e historial. | Otras 37 operaciones y nomenclatura. |
-| 7 · 12 | [~] 25 prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Ampliar hasta cubrir los 30 experimentos con sus objetivos individuales. |
+| 6 · 13 | [x] 40 operaciones en src/features/calculators y src/chemistry/calculators. [~] Queda ampliar el alcance de los modelos. | Nomenclatura y revisión científica independiente. |
+| 7 · 12 | [x] 30 prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Validación física de los gestos y ampliación de escenarios. |
 | 8 · 14 | [ ] Sin contenido de academia. | Definir y revisar la primera lección. |
 | 9 · 15–17 | [~] src/chemistry/properties.ts estima fases a presión fija. | Bioquímica, medicina, universo, historia y simulador de partículas. |
 | 10 · 19–21 | [~] Perfil v3 con preferencias, historial y cuaderno de prácticas. Migración de v1 y v2. | Tutor, desafíos, progreso académico y repaso espaciado. |
@@ -29,12 +29,25 @@
 - 13 magnitudes numéricas con mapa y pruebas de escala. Se incluyen 84 pesos, 85 electronegatividades, 90 radios empíricos, 96 covalentes, 108 primeras ionizaciones, 70 afinidades, 96 densidades, 93 fusiones, 86 ebulliciones, 66 conductividades térmicas, 28 conductividades eléctricas, 56 valores de dureza y 88 abundancias de la corteza. No se afirma verificación experimental independiente.
 - Suplemento con 326 masas isotópicas, 72 registros con vías de desintegración seleccionadas, 426 energías de ionización y 85 calores específicos. 118 notas sobre nombres o símbolos y otras 118 entradas de usos o investigación. Ejercicio de configuración generado para cada elemento. Símbolo de Lewis en los bloques s y p.
 - 16 orientaciones reales, 22 combinaciones radiales y 78 elecciones espaciales para el hidrógeno. Nube, isosuperficie, fases, cortes, nodos, energía, comparación y gráfica radial. La referencia es el átomo de hidrógeno aunque se acceda desde una ficha multielectrónica.
-- Dos vistas 3D esquemáticas, un modelo de estado a presión fija y tres operaciones de cálculo en dos pestañas.
+- Dos vistas 3D esquemáticas, un modelo de estado a presión fija y 40 calculadoras en siete grupos. El conversor reúne 20 magnitudes.
 - 90 descripciones de aspecto, 83 clasificaciones magnéticas y 63 entradas cristalográficas. 29 celdas cúbicas giratorias. 115 fotos de 82 elementos con enlaces de atribución.
 - 89 estructuras con identidad contrastada con PubChem. 81 conformaciones de PubChem3D y 8 modelos geométricos didácticos. Diez ejemplos VSEPR, cuatro representaciones 3D y tres diagramas 2D. El editor admite 13 símbolos y hasta 80 sitios.
 - 107 recorridos de nueve pasos para 102 combinaciones de composición y carga. 37 plantillas con cálculo de órdenes y 70 grafos con conectividad y órdenes dados. Once ejemplos de resonancia, cinco comparaciones entre convenciones de capa y seis redes cúbicas en cuatro familias.
-- 25 prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Se agrupan varios objetivos del laboratorio en una misma práctica. No se contabilizan como experimentos adicionales. La academia, su banco, las tarjetas y los juegos siguen pendientes.
-- 500 casos unitarios y 42 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
+- 30 prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Diez prácticas enlazan una calculadora compatible con sus datos. La academia, su banco, las tarjetas y los juegos siguen pendientes.
+- 730 casos unitarios y 48 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
+
+## Entrega 0.9
+
+- [x] Las 30 prácticas de la sección 12 tienen objetivos y preguntas distintos. Se agregan los números 02, 04, 05, 06 y 08. El [catálogo](CATALOG.md) relaciona cada objetivo con su ruta y ejemplo. Véanse [cristalización](images/saturacion.png) y [comparador de indicadores](images/indicadores.png).
+- [x] Las 40 operaciones de la sección 13 son accesibles desde la búsqueda y Cálculos. Hay selector en vertical, directorio con filtro en horizontal, unidades compatibles, procedimientos y restricciones del modelo. Véanse [reactivo en exceso](images/exceso.png) y [potencial de pila](images/nernst.png).
+- [x] El perfil v3 admite un segundo historial para las entradas de los cálculos científicos y sus unidades. El cuaderno conecta diez montajes con cinco calculadoras. Se conservan los datos previos de este origen.
+- [~] El hito cubre las listas mínimas y mantiene los [límites científicos y de dispositivo](KNOWN_ISSUES.md). Las actividades de academia, la nomenclatura y otros módulos de la hoja de ruta siguen pendientes. No hay pruebas sobre un iPad físico.
+
+### Archivos y mantenimiento
+
+El [motor de cálculo](../src/chemistry/calculators/engine.ts) valida y normaliza las entradas. Las operaciones se distribuyen en material, solutions y physics. El [catálogo](../src/chemistry/calculators/catalog.ts) organiza la búsqueda. Los [modelos acuosos](../src/chemistry/lab/aqueous.ts) y el [banco de instrumentos](../src/features/lab/Aqueous.tsx) se integran con las curvas y el cuaderno existentes. Las pruebas principales están en [scientific.test.ts](../src/tests/scientific.test.ts), [aqueous.test.ts](../src/tests/aqueous.test.ts) y [app.spec.ts](../e2e/app.spec.ts).
+
+El código fuente continúa en la rama main de [element-X](https://github.com/mateojacomeadmision2026-ai/element-X). La distribución personal usa el sitio privado de Sites. El enlace se entrega al propietario por separado. No se habilita GitHub Pages. Véanse [ejecución e instalación en iPad](../README.md), [distribución](DEPLOYMENT.md), [verificación](TEST_RESULTS.md), [fuentes](SCIENTIFIC_SOURCES.md) y [rendimiento](PERFORMANCE.md).
 
 ## Entrega 0.8
 

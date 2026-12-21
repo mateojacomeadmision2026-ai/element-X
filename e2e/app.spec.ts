@@ -1327,3 +1327,177 @@ test('Laboratorio 0.8 · ocho prácticas sin red, rotación y cuaderno', async (
   await expect(page.getByLabel('Práctica', { exact: true })).toHaveValue('avogadro')
   await context.setOffline(false)
 })
+
+test('Laboratorio 0.9 · sales y dos estados de concentración', async ({ page }) => {
+  await page.goto('./#laboratorio/saturacion')
+  const numbers = page.locator('.xNumbers b')
+  await expect(numbers.nth(1)).toHaveText('5,8 g')
+  await button(page, 'Calentar a 60 °C').click()
+  await expect(numbers.nth(1)).toHaveText('0 g')
+  await button(page, 'Enfriar a 0 °C').click()
+  await expect(numbers.nth(1)).toHaveText('12 g')
+  await button(page, 'Justo al límite').click()
+  await expect(page.locator('.xReading')).toContainText('Saturación exacta')
+  await button(page, 'Límite').click()
+  await expect(page.locator('.rxLegend')).toContainText('Sal total')
+  await page.getByLabel('Práctica', { exact: true }).selectOption('concentracion')
+  await button(page, 'Doble del volumen').click()
+  await expect(numbers.nth(1)).toHaveText('0,05 mol/L')
+  await button(page, 'Anotar').click()
+  await page.getByRole('link', { name: 'Calcular lectura 1' }).click()
+  await expect(page.locator('.scResult h2')).toHaveText('0,050000 mol/L')
+  await expect(page.getByLabel('Unidad de Cantidad de soluto')).toHaveValue('mmol')
+})
+test('Ácido y base · equivalencia, dilución y color', async ({ page }) => {
+  await page.goto('./#laboratorio/neutralizacion')
+  const numbers = page.locator('.xNumbers b')
+  await button(page, 'Antes').click()
+  await expect(numbers.nth(1)).toHaveText('0,01 mmol')
+  await button(page, 'Sin exceso').click()
+  await expect(numbers.first()).toHaveText('7')
+  await button(page, 'Después').click()
+  await expect(numbers.nth(2)).toHaveText('0,01 mmol')
+  await page.getByLabel('Práctica', { exact: true }).selectOption('ph')
+  await button(page, 'Básica').click()
+  await button(page, 'Diluir 100 veces').click()
+  await expect(numbers.first()).toHaveText('10')
+  await button(page, 'Punto neutro').click()
+  await expect(numbers.first()).toHaveText('7')
+  await page.getByLabel('Práctica', { exact: true }).selectOption('indicadores')
+  await expect(numbers.nth(2)).toHaveText('50 %')
+  await button(page, 'pK + 1').click()
+  await expect(numbers.nth(2)).toHaveText('90,91 %')
+  await button(page, 'Usar como referencia').click()
+  await expect(numbers.nth(3)).toHaveText(await numbers.nth(4).innerText())
+  await page.getByLabel('Indicador', { exact: true }).selectOption('verde')
+  await button(page, 'Mitad de cada forma').click()
+  await expect(page.locator('#param-x')).toHaveValue('7')
+  const pending = page.waitForEvent('download')
+  await button(page, 'Descargar curva CSV').click()
+  expect(await readFile(await (await pending).path(), 'utf8')).toContain('"7";"50";"50"')
+  await button(page, '50 %').click()
+  await expect(page.locator('.xQuiz')).toContainText('Correcto.')
+  await button(page, 'Repetir').click()
+  await expect(page.locator('#param-x')).toHaveValue('3.4')
+})
+test('Cuaderno · de voltímetro a Nernst e historial recuperado', async ({ page }) => {
+  await page.goto('./#laboratorio/pilas')
+  await button(page, 'Diluir cátodo').click()
+  await button(page, 'Anotar').click()
+  await page.getByRole('link', { name: 'Calcular lectura 1' }).click()
+  await expect(page.locator('.scResult h2')).toHaveText('1,0396 V')
+  await page.getByLabel('Unidad del resultado').selectOption('mV')
+  await page.getByLabel('Cifras significativas').selectOption('4')
+  await button(page, 'Calcular').click()
+  await expect(page.locator('.scResult h2')).toHaveText('1040 mV')
+  await button(page, 'Limpiar').click()
+  await expect(page.locator('.scResult')).toHaveCount(0)
+  await page.goto('./#calculos/nernst')
+  await page.reload()
+  await page.locator('.scHistory button').first().click()
+  await expect(page.locator('.scResult h2')).toHaveText('1040 mV')
+  await page.getByLabel('Electrones transferidos').fill('0,5')
+  await button(page, 'Calcular').click()
+  await expect(page.getByRole('alert')).toContainText('entero')
+  await page.getByLabel('Cargar lectura').selectOption('0')
+  await expect(page.locator('.scResult h2')).toHaveText('1,040 V')
+})
+test('Calculadoras · catálogo, teclado, conversiones y dominios', async ({ page }) => {
+  await button(page, 'Cálculos').click()
+  const list = page.getByRole('navigation', { name: 'Herramientas científicas' })
+  await expect(list.getByRole('link')).toHaveCount(40)
+  const area = await list.boundingBox(),
+    dialog = await page.locator('dialog').boundingBox()
+  expect(area!.x).toBeGreaterThan(dialog!.x)
+  await page.getByLabel('Buscar calculadora').fill('presiones')
+  await list.getByRole('link', { name: 'Presiones parciales' }).click()
+  await button(page, 'Ejemplo resuelto').click()
+  await expect(page.locator('.scResult h2')).toHaveText('21,278 kPa')
+  await page.setViewportSize({ width: 820, height: 1180 })
+  const select = page.getByLabel('Calculadora', { exact: true })
+  await select.selectOption('unidades')
+  await page.getByLabel('Magnitud', { exact: true }).selectOption({ label: 'Temperatura' })
+  await page.getByLabel('Unidad de Valor').selectOption('°F')
+  await page.getByLabel('Valor', { exact: true }).fill('32')
+  await button(page, 'Calcular').click()
+  await expect(page.locator('.scResult h2')).toHaveText('0,0000 °C')
+  await page.getByLabel('Valor', { exact: true }).fill('-500')
+  await button(page, 'Calcular').click()
+  await expect(page.getByRole('alert')).toContainText('cero absoluto')
+  await select.selectOption('dilucion')
+  await page.getByLabel('Operación').selectOption({ label: 'Concentración final' })
+  await page.getByLabel('Concentración inicial', { exact: true }).fill('1,5')
+  await page.getByLabel('Volumen final', { exact: true }).press('Enter')
+  await expect(page.locator('.scResult h2')).toHaveText('0,15000 mol/L')
+})
+test('Cálculos · proporciones enteras, estequiometría, exceso y empate', async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 })
+  await page.goto('./#calculos/empirica')
+  const select = page.getByLabel('Calculadora', { exact: true }),
+    result = page.locator('.scResult h2')
+  await button(page, 'Ejemplo resuelto').click()
+  await expect(result).toHaveText('CH2O')
+  await select.selectOption('molecular')
+  await button(page, 'Calcular').click()
+  await expect(result).toHaveText('C6H12O6')
+  await select.selectOption('limitante')
+  await button(page, 'Calcular').click()
+  await expect(result).toHaveText('H2')
+  await select.selectOption('exceso')
+  await button(page, 'Calcular').click()
+  await expect(result).toHaveText('N2 · 0,50000 mol')
+  await page.getByLabel('Cantidades en orden', { exact: false }).fill('1 3')
+  await button(page, 'Calcular').click()
+  await expect(result).toHaveText('Sin exceso')
+  await select.selectOption('estequiometria')
+  await page.getByLabel('Operación').selectOption('1')
+  await button(page, 'Ejemplo resuelto').click()
+  await expect(result).toHaveText('NH3 · 34,062 g')
+})
+test('Laboratorio 0.9 y calculadoras · sin red y en ambos formatos de iPad', async ({
+  page,
+  context,
+}) => {
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  await context.setOffline(true)
+  await page.reload()
+  for (const id of [
+    'laboratorio/saturacion',
+    'laboratorio/concentracion',
+    'laboratorio/ph',
+    'laboratorio/neutralizacion',
+    'laboratorio/indicadores',
+    'calculos/calor',
+    'calculos/nernst',
+    'calculos/combinada',
+    'calculos/normalidad',
+    'calculos/empirica',
+  ]) {
+    await page.goto('./#' + id)
+    const [area, k] = id.split('/')
+    await expect(
+      page.locator(area === 'laboratorio' ? '[aria-label="Práctica"]' : '[aria-label="Calculadora"]'),
+    ).toHaveValue(k)
+    if (area === 'laboratorio') {
+      await expect(page.locator('.aqScene')).toBeVisible()
+      await page.locator('.xInfo summary').click()
+    } else {
+      await button(page, 'Ejemplo resuelto').click()
+      await expect(page.locator('.scResult h2')).toBeVisible()
+    }
+    for (const [width, height] of [
+      [320, 568],
+      [390, 844],
+      [820, 1180],
+      [1180, 820],
+    ]) {
+      await page.setViewportSize({ width, height })
+      expect(
+        await page.locator('dialog').evaluate((d) => d.scrollWidth - d.clientWidth),
+        id + ' ' + width,
+      ).toBeLessThanOrEqual(1)
+    }
+  }
+  await context.setOffline(false)
+})

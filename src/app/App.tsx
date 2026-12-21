@@ -1,3 +1,5 @@
+import { catalog } from '../chemistry/calculators/catalog'
+import { aqueousTitles } from '../chemistry/lab/conditions'
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import {
   Grid3X3,
@@ -68,6 +70,12 @@ export default function App() {
   const tools = sections
     .slice(1)
     .concat([
+      ...Object.entries(aqueousTitles).map(([id, title]) => ({
+        id: 'laboratorio/' + id,
+        title,
+        name: id,
+        Icon: FlaskConical,
+      })),
       { id: 'lewis', name: 'Lewis', title: 'Lewis y resonancia', Icon: Workflow },
       { id: 'redes', name: 'Redes', title: 'Redes iónicas', Icon: Boxes },
       {
@@ -196,6 +204,12 @@ export default function App() {
         title: 'Conductividad de soluciones',
         Icon: FlaskConical,
       },
+      ...Object.entries(catalog).map(([id, name]) => ({
+        id: 'calculos/' + id,
+        title: 'Calcular · ' + name,
+        name: id,
+        Icon: Calculator,
+      })),
     ])
     .filter((s) =>
       normalize(
@@ -400,7 +414,11 @@ export default function App() {
           key={section === 'laboratorio' ? path : section}
           title={modalTitle}
           close={close}
-          wide={lab || ['comparar', 'atlas', 'orbitales', 'moleculas'].includes(section)}
+          wide={
+            lab ||
+            section === 'calculos' ||
+            ['comparar', 'atlas', 'orbitales', 'moleculas'].includes(section)
+          }
         >
           <Suspense fallback={<p>Cargando…</p>}>
             {section === 'ficha' && (
@@ -412,7 +430,7 @@ export default function App() {
             )}
             {section === 'moleculas' && <Molecules initial={Number(num)} key={path} />}
             {lab && <Laboratory store={store} path={path} key={path} />}
-            {section === 'calculos' && <CalculatorPane store={store} />}
+            {section === 'calculos' && <CalculatorPane store={store} path={path} />}
             {section === 'comparar' && <Compare selection={selection} select={select} open={open} />}
             {section === 'guia' && <Guide />}
             {section === 'ajustes' && (

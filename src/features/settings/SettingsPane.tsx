@@ -31,7 +31,8 @@ export default function SettingsPane({
       <p>
         {profile.favorites.length} {profile.favorites.length === 1 ? 'favorito' : 'favoritos'} ·{' '}
         {profile.recent.length} elementos consultados · {profile.history.length} fórmulas guardadas ·{' '}
-        {profile.notebook.length} {profile.notebook.length === 1 ? 'lectura' : 'lecturas'} de laboratorio
+        {profile.calculations.length} cálculos científicos · {profile.notebook.length}{' '}
+        {profile.notebook.length === 1 ? 'lectura' : 'lecturas'} de laboratorio
       </p>
       <p>
         Estos controles gestionan el perfil. Las moléculas se guardan aparte. Puedes exportarlas en
@@ -56,7 +57,7 @@ export default function SettingsPane({
               ev.target.value = ''
               if (!file) return
               try {
-                if (file.size > 100000) throw Error()
+                if (file.size > 200000) throw Error()
                 const copy = validate(JSON.parse(await file.text()))
                 if (confirm('¿Reemplazar el perfil y el cuaderno por los de esta copia?')) {
                   patch(copy)

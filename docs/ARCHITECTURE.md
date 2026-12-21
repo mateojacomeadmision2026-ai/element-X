@@ -1,4 +1,4 @@
-# Arquitectura · 0.8
+# Arquitectura · 0.9
 
 La entrada de Vite carga React y la hoja de estilos. La tabla se renderiza con HTML y CSS Grid. El esquema del elemento es SVG. La interfaz de navegación usa fragmentos de URL, por ejemplo `#ficha/26` y `#atlas/8`. La recarga solicita el mismo documento al servidor, incluso si el despliegue está en un subdirectorio.
 
@@ -44,7 +44,14 @@ Stage conecta los diagramas SVG y una escena WebGL 2 bajo demanda. Los cambios d
 
 Al sumar un módulo, mantener el cálculo puro y probado fuera de React, definir procedencia y límites antes de mostrar resultados y registrar la ruta solo al disponer de una función utilizable. Mantener las descargas grandes fuera del precache cuando se añadan bibliotecas de imágenes y modelos.
 
-## Laboratorio virtual · 0.8
+## Calculadoras · 0.9
+
+- El catálogo liviano en `chemistry/calculators/catalog.ts` define las 40 rutas de la sección 13. `CalculatorPane` se carga al entrar en Cálculos y conserva el acceso a masa, porcentajes y balanceo. `Scientific` presenta el resto con un formulario generado según la operación y su dimensión.
+- `engine.ts` normaliza números y unidades, aplica restricciones de cada campo, ejecuta una función explícita y presenta la sustitución numérica en la fórmula. La expresión visual no se ejecuta. `units.ts` separa desplazamientos de temperatura y factores de escala. Las funciones de dominio de `material.ts`, `solutions.ts` y `physics.ts` se prueban sin React.
+- El historial científico guarda los campos, unidades, modo de operación y cifras al calcular. El perfil anterior se completa con una lista vacía. Solo se conserva el estado de entrada. Se vuelve a calcular al recuperar cada ejemplo. El historial original de fórmulas y ecuaciones sigue separado. Las copias de perfil se limitan a 200 000 bytes.
+- `bridge.ts` recibe una lectura y construye una entrada tipada. `#calculos/nernst/3` indica la tercera lectura del cuaderno local si corresponde a una pila. La URL no transmite los datos a terceros. Las diez asociaciones se prueban para todas las variantes y extremos del control principal.
+
+## Laboratorio virtual · 0.9
 
 `src/features/lab/Laboratory.tsx` carga por separado Prácticas, Lewis y Redes. Las rutas `#laboratorio`, `#lewis/943`, `#redes/CaF2` y `#laboratorio/sales/KCl` permiten pasar de un modelo de referencia a su explicación o a la práctica correspondiente. Los componentes y datos se incluyen en el núcleo offline. Las consultas a fuentes externas son opcionales.
 
@@ -55,6 +62,11 @@ Al sumar un módulo, mantener el cálculo puro y probado fuera de React, definir
 - `chemistry/lab/models.ts` resuelve el equilibrio de precipitación, el balance de componentes y la interpolación de conductividad. Las masas molares proceden del analizador de fórmulas de la aplicación. Las imágenes y el cuaderno usan las mismas funciones. `Explanation.tsx` desglosa las lecturas.
 - `Curve.tsx` convierte coordenadas de pantalla en unidades del eje mediante la matriz inversa del SVG. `SolutionBench.tsx` convierte el desplazamiento en cambios de volumen, avance, temperatura o separación. Tanto el gesto como los botones respetan paso y dominio. La curva de conductividad se reutiliza al cambiar el área y la separación. Los instrumentos no mantienen un bucle de animación.
 - Las rutas admiten opciones iniciales, por ejemplo `#laboratorio/precipitacion/NaBr`, `#laboratorio/masa/abierto` y `#laboratorio/conductividad/KCl-1` (0,1 mol/kg). Una opción de ruta desconocida abre la predeterminada. En una copia JSON se rechaza una opción incompatible.
+
+### Disoluciones · 0.9
+
+- `aqueous.ts` reúne las cinco prácticas nuevas y comparte la función de solubilidad y el balance de carga del agua con las de sales y titulación anteriores. `Aqueous.tsx` usa instrumentos SVG. Las posiciones de toque se transforman a coordenadas locales y se ajustan al intervalo y al paso de cada control.
+- Las curvas añaden los cruces de saturación, el punto de neutralización y una malla más fina cerca de él. El indicador incluye su pK y el pH de referencia. El SVG cambia solo al cambiar la muestra o los controles. El selector de prácticas utiliza los ocho grupos de `practiceGroups` y el cuaderno sigue guardando los mismos identificadores.
 
 ### Electroquímica, transporte y gases · 0.8
 

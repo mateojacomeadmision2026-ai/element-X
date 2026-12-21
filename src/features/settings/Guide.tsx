@@ -50,7 +50,32 @@ export default function Guide() {
         </a>
         .
       </p>
+      <h3>Calculadoras científicas</h3>
+      <p>
+        En <a href="#calculos">Cálculos</a> hay 40 herramientas. Busca por nombre o elige una en la lista
+        por temas. En vertical usa el selector superior. En{' '}
+        <a href="#calculos/limitante">Reactivo limitante</a>, escribe la ecuación sin coeficientes y las
+        cantidades separadas por espacios en el mismo orden. Comprueba la ecuación y los pasos del
+        cálculo.
+      </p>
+      <p>
+        En <a href="#calculos/unidades">Unidades</a> elige primero la magnitud. En temperaturas distingue
+        valores absolutos de diferencias. Para <a href="#calculos/ph">pH</a> usa la concentración del ion
+        en equilibrio. El historial conserva los datos con las unidades utilizadas al pulsar Calcular.
+      </p>
       <h3>Laboratorio virtual</h3>
+      <p>
+        Las 30 prácticas se agrupan por tema. Prueba <a href="#laboratorio/saturacion">Saturación</a> y
+        enfría KCl. En <a href="#laboratorio/concentracion">Cambios de concentración</a> mueve el nivel
+        del segundo vaso. Anota el estado y pulsa Calcular lectura en el cuaderno para comprobar la
+        molaridad.
+      </p>
+      <p>
+        En <a href="#laboratorio/ph">Escala de pH</a> compara diluciones sucesivas con una muestra
+        neutra. En <a href="#laboratorio/neutralizacion">Neutralización</a> prueba los dos lados de la
+        equivalencia y en <a href="#laboratorio/indicadores">Indicadores</a> guarda un color de
+        referencia y cambia el pH.
+      </p>
       <p>
         En <a href="#laboratorio">Prácticas</a>, elige un experimento y arrastra el instrumento o usa los
         controles. Pulsa Anotar para comparar resultados en el cuaderno. Recupera una lectura para

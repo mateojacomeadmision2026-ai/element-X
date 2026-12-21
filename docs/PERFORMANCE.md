@@ -1,6 +1,41 @@
-# Rendimiento · entrega 0.8
+# Rendimiento · entrega 0.9
 
-## Electroquímica, transporte y leyes de los gases
+## Disoluciones
+
+Se realizaron dos rondas de `node scripts/profile-practices.mjs http://127.0.0.1:3000/ --aqueous` sobre la versión de producción tras la suite de navegadores. Chromium 161.0.8219.4 en Linux sin interfaz gráfica, DPR 2, entrada táctil emulada. Cada gesto incluye 48 movimientos. Se cuentan los cambios de lectura. Las parejas indican primera y segunda ronda.
+
+| Gesto | Ventana CSS | Cambios | Mediana en ms | p95 en ms |
+| --- | --- | ---: | ---: | ---: |
+| Temperatura de saturación | 1180 × 820 | 47 / 47 | 2,8 / 2,4 | 7,8 / 4,2 |
+| Nivel del segundo vaso | 1180 × 820 | 47 / 47 | 2,4 / 2,3 | 3,4 / 3,1 |
+| pH de la muestra inicial | 1180 × 820 | 48 / 48 | 2,6 / 2,8 | 3,6 / 3,9 |
+| Cantidad de NaOH | 1180 × 820 | 48 / 48 | 2,7 / 2,6 | 3,3 / 3,7 |
+| pH de la muestra con indicador | 1180 × 820 | 47 / 47 | 3,2 / 2,7 | 4,2 / 3,9 |
+| Temperatura de saturación | 820 × 1180 | 47 / 47 | 3 / 2,7 | 5,2 / 3,5 |
+| Nivel del segundo vaso | 820 × 1180 | 47 / 47 | 2,5 / 2,4 | 3,6 / 13,9 |
+| pH de la muestra inicial | 820 × 1180 | 48 / 48 | 2,9 / 2,6 | 4,7 / 3,5 |
+| Cantidad de NaOH | 820 × 1180 | 48 / 48 | 2,5 / 2,4 | 3,8 / 3,8 |
+| pH de la muestra con indicador | 820 × 1180 | 47 / 47 | 2,5 / 2,3 | 5,5 / 3 |
+
+Las medianas van de 2,3 a 3,2 ms. El mayor p95 fue de 13,9 ms. En las 20 pruebas se alcanzó el valor esperado, se guardó la lectura y Repetir restauró el valor inicial. En el segundo posterior a cada gesto se detectaron cero mutaciones en el SVG. La curva se reutiliza durante el arrastre del eje principal.
+
+La medida termina cuando cambian los números en el DOM. Excluye pintado y composición, por lo que no equivale a FPS o latencia física del lápiz. Sigue pendiente la medición de cuadros, memoria, temperatura y batería en un iPad A16 real.
+
+## Tamaño de producción 0.9
+
+162 archivos y 11 594 120 bytes sin comprimir. El núcleo de 46 recursos precargados más el service worker ocupa 1 732 362 bytes (1,65 MiB), 66 105 bytes más que en la 0.8. Queda por debajo del objetivo de 2 MiB. Las 115 fotografías opcionales ocupan 9 861 758 bytes. Cálculos se descarga para el uso sin red, pero su interfaz y el motor se ejecutan al abrir la herramienta. Los recursos principales son los siguientes.
+
+| Recurso | kB | kB gzip |
+| --- | ---: | ---: |
+| Entrada JS | 374,70 | 109,00 |
+| Interfaz y motor de Cálculos | 43,69 | 16,62 |
+| CSS de Cálculos | 4,70 | 1,53 |
+| Modelos compartidos | 23,44 | 9,94 |
+| Navegación del laboratorio | 1,43 | 0,78 |
+| CSS del laboratorio | 13,81 | 3,66 |
+| Prácticas e instrumentos | 150,15 | 51,11 |
+
+## Electroquímica, transporte y leyes de los gases · entrega 0.8
 
 Se ejecutó dos veces `node scripts/profile-practices.mjs http://127.0.0.1:3000/ --physical` contra la compilación de producción tras finalizar las pruebas de navegador. Se usó Chromium 161.0.8219.4 en Linux, sin interfaz gráfica, con DPR 2 y tacto emulado. Cada ronda abre un navegador nuevo y cada gesto incluye 48 movimientos. Se cuentan solo los movimientos que cambian el valor medido. Las parejas de cifras corresponden a la primera y segunda ronda.
 

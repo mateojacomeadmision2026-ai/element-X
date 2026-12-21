@@ -1,8 +1,9 @@
+import { solubility, waterIons, aqueousSetups, aqueousReading } from './aqueous'
 import { reactionReading, reactionSetups } from './reactionPractices'
 import { reactionPoints } from './reactionPlots'
 import { physicalReading, physicalSetups } from './physicalPractices'
 import { R } from './physical'
-import { isPhysical, isReaction } from './conditions'
+import { isAqueous, isPhysical, isReaction } from './conditions'
 import { phaseChange, heating, calorimetry, bathTemperature, limits, stages } from './thermal'
 import { num } from '../elements'
 import { precipitation, massBalance, conductivity } from './models'
@@ -39,6 +40,7 @@ const latentSource = {
 export const experiments: Record<Experiment, Setup> = {
   ...reactionSetups,
   ...physicalSetups,
+  ...aqueousSetups,
   estados: {
     defaults: [50, 100, 200],
     controls: controls.estados,
@@ -214,28 +216,11 @@ export function defaults(kind: Experiment, option?: string): Conditions {
   const [x, y, z] = experiments[kind].defaults
   return { x, y, z, variant }
 }
-// g de sal por 100 mL de agua entre 0 y 80 °C. Tabla y unidades en SCIENTIFIC_SOURCES.
-const table: Record<Salt, (number | null)[]> = {
-  NaCl: [35.65, 35.72, 35.89, 36.09, 36.37, 36.69, 37.04, 37.46, 37.93],
-  KCl: [28, 31.2, 34.2, 37.2, 40.1, 42.6, 45.8, null, 51.3],
-}
-export function solubility(salt: Salt, temp: number) {
-  if (!Number.isFinite(temp) || temp < 0 || temp > 80)
-    throw Error('Usa una temperatura entre 0 y 80 °C.')
-  const rows = table[salt]
-  let i = Math.min(7, Math.floor(temp / 10)),
-    j = i + 1
-  while (rows[i] === null) i--
-  while (rows[j] === null) j++
-  return rows[i]! + ((rows[j]! - rows[i]!) * (temp / 10 - i)) / (j - i)
-}
+export { solubility } from './aqueous'
 export function acidBase(base: number, acid: number, concentration: number) {
   const capacity = acid * concentration
   const excess = (capacity - 0.1 * base) / (acid + base)
-  const kw = 1e-14
-  // Raíz positiva de h² − exceso·h − Kw = 0, estable incluso en exceso de base.
-  const t = (Math.sqrt(excess ** 2 + 4 * kw) + Math.abs(excess)) / 2
-  const h = excess >= 0 ? t : kw / t
+  const { h, kw } = waterIons(excess)
   return { ph: -Math.log10(h), h, oh: kw / h, equivalent: capacity / 0.1, excess }
 }
 export const gasConstant = R
@@ -259,6 +244,7 @@ export function measure(kind: Experiment, p: Conditions): Reading {
     })
   )
     throw Error('Valor fuera del intervalo de la simulación.')
+  if (isAqueous(kind)) return aqueousReading(kind, p)
   if (isPhysical(kind)) return physicalReading(kind, p)
   if (isReaction(kind)) return reactionReading(kind, p)
   switch (kind) {
@@ -498,7 +484,7 @@ export function series(kind: Experiment, state: Conditions) {
   const axis = experiments[kind].controls[0]
   const { min, max } = axis
   const { mark } = measure(kind, state)
-  if (isPhysical(kind) || isReaction(kind))
+  if (isAqueous(kind) || isPhysical(kind) || isReaction(kind))
     return reactionPoints(kind, state).map(({ x, y }) => ({ x, y }))
   // Los trazos térmicos son lineales por tramos. Incluye cada frontera exacta.
   if (kind === 'calentamiento' || kind === 'estados' || kind === 'calorimetria') {
