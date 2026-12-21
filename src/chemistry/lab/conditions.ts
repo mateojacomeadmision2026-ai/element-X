@@ -1,5 +1,19 @@
 import { maxEnergy } from './thermal'
 
+export const reactionTitles = {
+  exotermicas: 'Reacciones exotérmicas',
+  endotermicas: 'Reacciones endotérmicas',
+  velocidad: 'Velocidad de reacción',
+  activacion: 'Energía de activación',
+  catalizadores: 'Catalizadores',
+  equilibrio: 'Equilibrio químico',
+  lechatelier: 'Principio de Le Châtelier',
+}
+export type ReactionKind = keyof typeof reactionTitles
+export function isReaction(kind: Experiment): kind is ReactionKind {
+  return Object.hasOwn(reactionTitles, kind)
+}
+
 export const titles = {
   titulacion: 'Titulación ácido-base',
   sales: 'Disolución y saturación',
@@ -11,10 +25,33 @@ export const titles = {
   estados: 'Cambios de estado',
   calentamiento: 'Curva de calentamiento',
   calorimetria: 'Calorimetría',
+  ...reactionTitles,
 }
 export type Experiment = keyof typeof titles
 export type Salt = 'NaCl' | 'KCl'
 export const variants = {
+  exotermicas: {
+    label: 'Reacción',
+    values: { cal: 'Hidratación de CaO', amoniaco: 'Síntesis de NH₃', dioxido: 'Dimerización de NO₂' },
+  },
+  endotermicas: {
+    label: 'Reacción',
+    values: {
+      cal: 'Descomposición de Ca(OH)₂',
+      amoniaco: 'Disociación de NH₃',
+      dioxido: 'Disociación de N₂O₄',
+    },
+  },
+  velocidad: {
+    label: 'Ley de velocidad',
+    values: {
+      primero: 'Primer orden',
+      cero: 'Orden cero',
+      segundo: 'Segundo orden',
+      ciclobutano: 'Ciclobutano · 500 °C',
+    },
+  },
+  catalizadores: { label: 'Ruta activa', values: { con: 'Con catalizador', sin: 'Sin catalizador' } },
   estados: {
     label: 'Proceso',
     values: {
@@ -66,7 +103,39 @@ const control = (label: string, unit: string, min: number, max: number, step: nu
   max,
   step,
 })
+const reactionHeat: [Range, Range, Range] = [
+  control('Conversión', '%', 0, 100, 1),
+  control('Avance máximo', 'mmol', 1, 50, 1),
+  control('Masa del baño', 'g', 100, 500, 10),
+]
 export const controls: Record<Experiment, [Range, Range, Range]> = {
+  exotermicas: reactionHeat,
+  endotermicas: reactionHeat,
+  velocidad: [
+    control('Tiempo', 's', 0, 300, 0.1),
+    control('Concentración inicial', 'mol/L', 0.1, 1.5, 0.01),
+    control('Intervalo de medida', 's', 5, 90, 5),
+  ],
+  activacion: [
+    control('Temperatura', 'K', 555, 781, 1),
+    control('Dato inicial', '', 1, 2, 1),
+    control('Dato final', '', 3, 5, 1),
+  ],
+  catalizadores: [
+    control('Tiempo', 's', 0, 300, 0.1),
+    control('Temperatura', 'K', 280, 330, 1),
+    control('Reducción de barrera', 'kJ/mol', 0, 12, 0.5),
+  ],
+  equilibrio: [
+    control('Tiempo', 's', 0, 900, 0.1),
+    control('Fracción inicial de B', '%', 0, 100, 1),
+    control('Temperatura', 'K', 280, 330, 1),
+  ],
+  lechatelier: [
+    control('Temperatura', 'K', 298, 370, 1),
+    control('Volumen', 'L', 1, 10, 0.1),
+    control('NO₂ añadido', 'mmol', 0, 20, 0.5),
+  ],
   estados: [
     control('Avance', '%', 0, 100, 0.1),
     control('Masa de agua', 'g', 10, 200, 5),

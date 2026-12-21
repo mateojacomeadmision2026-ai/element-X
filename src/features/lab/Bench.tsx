@@ -1,4 +1,6 @@
 import { useRef } from 'react'
+import { isReaction } from '../../chemistry/lab/conditions'
+import { ReactionBench } from './ReactionBench'
 import { ThermalBench } from './ThermalBench'
 import { SolutionBench } from './SolutionBench'
 import {
@@ -236,6 +238,7 @@ export default function Bench({
   const min = experiments[kind].controls[0].min,
     max = experiments[kind].controls[0].max
   const grab = useRef<{ y: number; x: number; id: number } | null>(null)
+  if (isReaction(kind)) return <ReactionBench kind={kind} p={p} change={change} />
   if (kind === 'calorimetria' || kind === 'estados' || kind === 'calentamiento')
     return <ThermalBench kind={kind} p={p} change={change} />
   if (kind === 'masa' || kind === 'conductividad' || kind === 'precipitacion')

@@ -529,7 +529,7 @@ dialog.wide:has(.xLab) {
 .xChart {
   min-width: 0;
 }
-.xChart svg {
+.xChart > svg {
   display: block;
   width: 100%;
   height: auto;
@@ -741,7 +741,7 @@ dialog.wide:has(.xLab) {
 .xSolutionBench > small {
   padding: 6px 12px 12px;
 }
-.xChart svg {
+.xChart > svg {
   touch-action: pan-y;
   cursor: crosshair;
   user-select: none;
@@ -900,5 +900,115 @@ dialog.wide:has(.xLab) {
   }
   .xParams .xPresets button {
     font-size: 0.86rem;
+  }
+}
+
+.rxActions,
+.rxLegend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.rxActions {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+.rxActions strong {
+  margin-right: auto;
+  font-size: 1.03rem;
+}
+.rxActions button {
+  min-height: 44px;
+}
+.rxActions button[aria-pressed='true'] {
+  color: var(--link);
+  border-color: var(--link);
+  background: var(--tint);
+}
+.rxLegend {
+  gap: 8px 18px;
+  font-size: 0.91rem;
+}
+.rxLegend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rxChart {
+  --comparison: #eca545;
+  --order: #68e0bb;
+}
+[data-theme='light'] .rxChart {
+  --comparison: #a34909;
+  --order: #037254;
+}
+.rxLegend span::before {
+  content: '';
+  width: 24px;
+  border-top: 3px solid var(--link);
+}
+.rxLegend span + span::before {
+  border-top: 3px dashed var(--comparison);
+}
+.rxLegend span:nth-child(3)::before {
+  border-top: 3px dotted var(--order);
+}
+.rxDot {
+  fill: var(--comparison);
+}
+.rxChart .xAxis .control svg {
+  width: 18px;
+  height: 18px;
+}
+.rxChart .xAxis {
+  flex-wrap: wrap;
+}
+.rxTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+.rxTable :is(th, td) {
+  padding: 9px 5px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+.rxTable :is(th, td):first-child {
+  text-align: left;
+}
+.rxScene .rxApparatus {
+  cursor: grab;
+  top: 66px;
+  height: calc(100% - 112px);
+}
+.rxScene .rxApparatus:active {
+  cursor: grabbing;
+}
+@media (max-width: 510px) {
+  .rxScene .xSceneTop {
+    padding: 12px 10px;
+  }
+  .rxScene .xSceneTop strong {
+    font-size: 1rem;
+  }
+  .rxScene .xSceneTop small {
+    font-size: 0.75rem;
+  }
+  .rxScene .rxApparatus {
+    height: calc(100% - 123px);
+  }
+  .rxActions strong {
+    flex-basis: 100%;
+    text-align: center;
+    font-size: 0.97rem;
+  }
+  .rxTable table {
+    font-size: 0.82rem;
   }
 }

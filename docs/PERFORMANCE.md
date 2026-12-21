@@ -1,6 +1,44 @@
-# Rendimiento · entrega 0.6
+# Rendimiento · entrega 0.7
 
-## Montajes térmicos
+## Reacciones, cinética y equilibrio
+
+Se ejecutó dos veces `node scripts/profile-practices.mjs http://127.0.0.1:3000/ --reactions` contra la compilación de producción, una vez terminadas las pruebas de navegador. Linux, Chromium 161.0.8219.4 en modo headless, DPR 2 y entrada táctil emulada. Cada ejecución abre un navegador nuevo. Las parejas de cifras corresponden a la primera y segunda ejecución. Hay 48 movimientos por gesto. Se cuentan los que producen un cambio numérico.
+
+| Gesto | Ventana CSS | Cambios | Mediana en ms | p95 en ms |
+| --- | --- | ---: | ---: | ---: |
+| Conversión de 75 a 0 % | 1180 × 820 | 47 / 47 | 2,8 / 4,2 | 49,3 / 5,5 |
+| Baño de 200 a 500 g | 1180 × 820 | 30 / 30 | 2,6 / 1,9 | 9,8 / 3,3 |
+| Velocidad de 30 a 300 s | 1180 × 820 | 48 / 48 | 3 / 3,7 | 4,1 / 4,6 |
+| Arrhenius de 645 a 781 K | 1180 × 820 | 47 / 47 | 2,6 / 3,6 | 3,5 / 5,1 |
+| Reducción de barrera de 6 a 12 kJ/mol | 1180 × 820 | 12 / 12 | 1,8 / 1,5 | 2,2 / 2,7 |
+| Equilibrio de 100 a 900 s | 1180 × 820 | 45 / 45 | 3,5 / 3,3 | 4,4 / 8,6 |
+| Pistón de 2,5 a 10 L | 1180 × 820 | 46 / 46 | 4,1 / 2,8 | 9,3 / 4,1 |
+| Conversión de 75 a 0 % | 820 × 1180 | 47 / 47 | 3,1 / 2,4 | 10,7 / 3,1 |
+| Baño de 200 a 500 g | 820 × 1180 | 30 / 30 | 2 / 1,2 | 7,6 / 2,7 |
+| Velocidad de 30 a 300 s | 820 × 1180 | 48 / 48 | 2,9 / 2,9 | 5,6 / 4,2 |
+| Arrhenius de 645 a 781 K | 820 × 1180 | 47 / 47 | 2,6 / 2,7 | 4,4 / 3,8 |
+| Reducción de barrera de 6 a 12 kJ/mol | 820 × 1180 | 12 / 12 | 1,4 / 1,5 | 1,7 / 2,8 |
+| Equilibrio de 100 a 900 s | 820 × 1180 | 45 / 45 | 2,6 / 3,3 | 3,8 / 5,2 |
+| Pistón de 2,5 a 10 L | 820 × 1180 | 46 / 46 | 3,1 / 4,1 | 4,2 / 8,2 |
+
+Las medianas van de 1,2 a 4,2 ms. La primera conversión en horizontal tuvo un p95 de 49,3 ms. Al repetir bajó a 5,5 ms. Los demás p95 se situaron entre 1,7 y 10,7 ms. No se ha aislado la causa de esa variación inicial. Se conservan ambos resultados para contrastarlos en el dispositivo.
+
+Cada gesto terminó en el valor esperado. El observador del SVG registró cero mutaciones en el segundo de reposo tras soltar el control. Se verificaron Anotar y Repetir después de cada gesto. Se reutilizan los trazados al mover la lectura, y las partículas solo se recalculan al cambiar su recuento visible. El reloj calcula el tiempo transcurrido con un temporizador de 80 ms, activo durante la reproducción.
+
+La métrica abarca desde el evento del puntero hasta la modificación de las lecturas en el DOM. Excluye la entrega del evento y el pintado de la pantalla. No permite inferir FPS, INP, batería ni temperatura en un iPad A16. Sigue pendiente el [protocolo físico](TESTING.md).
+
+## Tamaño de producción 0.7
+
+159 archivos y 11 490 393 bytes sin comprimir. El núcleo incluye 43 recursos precargados y el service worker. Ocupa 1 628 635 bytes, un aumento de 49 122 bytes respecto a la 0.6. Las 115 imágenes opcionales ocupan 9 861 758 bytes. El JavaScript de prácticas se carga bajo demanda.
+
+| Recurso | kB | kB gzip |
+| --- | ---: | ---: |
+| Entrada JS | 365,60 | 105,87 |
+| Navegación del laboratorio | 1,40 | 0,76 |
+| CSS del laboratorio | 13,73 | 3,65 |
+| Prácticas e instrumentos | 119,62 | 41,43 |
+
+## Montajes térmicos · entrega 0.6
 
 En Linux se ejecutó `node scripts/profile-practices.mjs http://127.0.0.1:3000/ --thermal` contra la compilación de producción sin otras pruebas simultáneas. Chromium 161.0.8219.4 en modo headless, DPR 2, entrada táctil emulada. Cada gesto envió 48 movimientos. Se cronometraron solo los que cambiaron las cifras. En particular, los movimientos que llegan al extremo de una escala pueden dejar el valor intacto.
 

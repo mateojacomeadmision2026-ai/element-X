@@ -1,4 +1,4 @@
-# Registro científico · datos base y suplementos hasta 0.6
+# Registro científico · datos base y suplementos hasta 0.7
 
 La tabla local de `src/data/elements.json` se regenera con `python3 scripts/elements.py DIRECTORIO`. El importador usa la biblioteca estándar de Python 3.11 o posterior. No se necesitan Python ni conexión para utilizar la app compilada.
 
@@ -189,6 +189,62 @@ Se fija una fracción másica de ácido de 0,05. El resto de la disolución inic
 | 50 | 1,61 | 2123,43 | 19180,9 | 157670 |
 
 Interpolación lineal independiente por columna, sin extrapolar ni interpolar entre molalidades. Para KCl de 1 mol/kg a 18 °C se interpola el soluto entre 15 y 20 °C y se usa el agua tabulada a 18 °C. Para placas paralelas ideales con d en cm y A en cm², K = d/A en cm⁻¹, G = κ/K en µS y R = 10⁶/G en Ω. Se ignoran polarización y efectos de borde. La gráfica y el conductímetro convierten κ a mS/cm para muestras con KCl. El panel de resultados y los ejes del CSV conservan µS/cm. No hay compensación automática a 25 °C.
+
+## Termoquímica, cinética y equilibrio · 0.7
+
+Implementación en [reactions.ts](../src/chemistry/lab/reactions.ts). Las magnitudes y pasos del panel están en [conditions.ts](../src/chemistry/lab/conditions.ts) y las comprobaciones numéricas en [reactions.test.ts](../src/tests/reactions.test.ts). Las cifras calculadas conservan dígitos para comparar modelos. La precisión experimental depende de cada fuente.
+
+### Entalpía de reacción y baño ideal
+
+Se sigue [OpenStax, Chemistry 2e, §5.3](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy). A 298,15 K, ΔᵣH° se obtiene sumando las entalpías de formación de los productos, ponderadas por sus coeficientes, y restando la suma análoga de los reactivos. Valores de [tabla G1](https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances) salvo el par de óxidos de nitrógeno.
+
+| Ecuación en sentido exotérmico | Suma de reactivos en kJ/mol | Suma de productos en kJ/mol | ΔᵣH° en kJ/mol de reacción |
+| --- | ---: | ---: | ---: |
+| CaO(s) + H₂O(l) → Ca(OH)₂(s) | −634,9 − 285,83 | −985,2 | −64,47 |
+| N₂(g) + 3 H₂(g) → 2 NH₃(g) | 0 | 2 × (−45,9) | −91,8 |
+| 2 NO₂(g) → N₂O₄(g) | 2 × 33,10 | 9,08 | −57,12 |
+
+La reacción inversa cambia el signo. Para un avance ξ en mmol, el calor de reacción en J es ξ × ΔᵣH° con ΔᵣH° en kJ/mol. Se supone presión constante y solo trabajo de expansión. El baño ideal parte de 25 °C y recibe −Qᵣ. Se utiliza c = 4,186 J/(g·°C), igual que en las prácticas térmicas. Se omiten el cambio de entalpía con T, la inercia del recipiente y las pérdidas. El avance se controla directamente. La comparación energética no permite deducir cinética ni espontaneidad.
+
+### Velocidad y vida media
+
+Referencias de OpenStax en [§12.1](https://openstax.org/books/chemistry-2e/pages/12-1-chemical-reaction-rates), [§12.3](https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws) y [§12.4](https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws). Se mantiene el volumen fijo. La velocidad positiva de desaparición es −d[A]/dt. La media se calcula con −Δ[A]/Δt en un intervalo de 5 a 90 s centrado en la lectura y desplazado si se sale del dominio de 0 a 300 s.
+
+| Orden | Concentración de A en t con a = [A]₀ | Vida media | k ilustrativa para A → B |
+| --- | --- | --- | --- |
+| 0 | máx(0, a − kt) | a/(2k) | 0,01 mol/(L·s) |
+| 1 | a exp(−kt) | ln(2)/k | 0,02 s⁻¹ |
+| 2 | a/(1 + kat) | 1/(ka) | 0,04 L/(mol·s) |
+
+En orden cero se usa la velocidad posterior al agotamiento desde t = a/k. Con a = 0,5 mol/L las tres curvas empiezan a 10 mmol/(L·s). Se conserva [A] + [B] = a. Las constantes de esta comparación son parámetros didácticos.
+
+En el ejemplo 12.6 de §12.4, C₄H₈ → 2 C₂H₄ a 500 °C sigue primer orden con k = 9,2 × 10⁻³ s⁻¹. Al cabo de 175 s queda aproximadamente el 20 % del ciclobutano. Se conserva [C₄H₈] + [C₂H₄]/2 = a. Las partículas de la cámara representan las proporciones de cada especie en la mezcla, distintas de la conversión del reactivo.
+
+### Energía de activación
+
+Datos de [OpenStax §12.5](https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory) para 2 HI(g) → H₂(g) + I₂(g).
+
+| T en K | 555 | 575 | 645 | 700 | 781 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| k en L/(mol·s) | 3,52 × 10⁻⁷ | 1,22 × 10⁻⁶ | 8,59 × 10⁻⁵ | 1,16 × 10⁻³ | 3,95 × 10⁻² |
+
+Se elige un dato de los dos primeros y otro de los tres últimos. Se obtiene m = ln(k₂/k₁)/(1/T₂ − 1/T₁), Eₐ = −Rm y k(T) = k₁ exp[m(1/T − 1/T₁)]. R = 8,314462618 J/(mol·K). El gráfico usa 1000/T, con pendiente numérica m/1000. Con los extremos resulta Eₐ ≈ 185,43 kJ/mol. La predicción para 645 K es 9,587 × 10⁻⁵ L/(mol·s), diferente del valor tabulado. El ajuste de dos puntos mantiene Eₐ y el prefactor constantes. Se indica extrapolación fuera del intervalo del par.
+
+### Dos rutas para A ⇌ B
+
+Se aplican los principios de [catálisis](https://openstax.org/books/chemistry-2e/pages/12-7-catalysis) y [equilibrio](https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants) de OpenStax. El ejemplo abstracto usa cinética de primer orden en ambos sentidos, concentración total de 1 mol/L, ΔᵣH° = −10 kJ/mol y barreras de 26 y 36 kJ/mol. A 300 K se fijan k₊ = 0,01 s⁻¹ y K = 4. El conjunto de parámetros es ilustrativo.
+
+- k₊(T) = 0,01 exp[(26000/R)(1/300 − 1/T)]. K(T) = 4 exp[(−10000/R)(1/300 − 1/T)]. k₋ = k₊/K.
+- La vía catalítica multiplica ambas constantes cinéticas por exp(1000 δ/(RT)), con δ de 0 a 12 kJ/mol. El cociente K se conserva.
+- Para la fracción de B, bₑ = K/(1 + K) y b(t) = bₑ + (b₀ − bₑ) exp[−(k₊ + k₋)t]. Si b₀ difiere de bₑ, el tiempo al 95 % del cambio es ln(20)/(k₊ + k₋). A 300 K y b₀ = 0,8 cada flujo vale 2 mmol/(L·s) y el neto es cero.
+
+### Le Châtelier y balance de NO₂
+
+Se usa el NIST Chemistry WebBook, revisión de Chase (1998), para las propiedades de [NO₂](https://webbook.nist.gov/cgi/cbook.cgi?ID=C10102440&Units=SI&Mask=1) y [N₂O₄](https://webbook.nist.gov/cgi/cbook.cgi?ID=C10544726&Units=SI&Mask=1) gaseosos. En ese orden, ΔfH° vale 33,10 y 9,08 kJ/mol. S° a 1 bar vale 240,04 y 304,38 J/(mol·K). La tabla G1 de OpenStax daría −55,3 kJ/mol para la dimerización y [§13.3](https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle) indica +57,20 kJ para la disociación. Los cálculos usan NIST tanto para invertir la reacción como para estimar Kₚ.
+
+Para 2 NO₂ ⇌ N₂O₄ se aproximan ΔᵣH° = −57120 J/mol y ΔᵣS° = −175,70 J/(mol·K) como constantes entre 298 y 370 K. Kₚ = exp(ΔᵣS°/R − ΔᵣH°/(RT)). Con presiones divididas por 1 bar, Qₚ = (p₂/p°)/(p₁/p°)², donde 1 designa monómero y 2 dímero.
+
+Se parte de 20 mmol de unidades NO₂ en equilibrio a 320 K y 5 L. Se calcula Qₚ con las cantidades justo después de la perturbación. Si N es el total de unidades en mmol, V el volumen en L y s = RT/(100000 V), la condición final para los mmol libres m es m + 2 Kₚ s m² = N. La raíz estable es 2N/(1 + √(1 + 8 Kₚ s N)). Quedan (N − m)/2 mmol de dímero. El color ilustra m/V. Se asumen gases ideales, sin condensación ni especies adicionales. Se comparan estados sin asignar una duración al reajuste.
 
 ## Laboratorio térmico · 0.6
 

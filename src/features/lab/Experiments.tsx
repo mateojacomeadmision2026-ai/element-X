@@ -1,4 +1,13 @@
-import { notebookLimit, optionsFor, accepts, type Entry as Row } from '../../chemistry/lab/conditions'
+import { ReactionActions, ReactionHints } from './ReactionLearning'
+import ReactionGraph from './ReactionGraph'
+import { observations, reactionHeat } from '../../chemistry/lab/reactions'
+import {
+  isReaction,
+  notebookLimit,
+  optionsFor,
+  accepts,
+  type Entry as Row,
+} from '../../chemistry/lab/conditions'
 import { heating, limits, stages, phaseChange } from '../../chemistry/lab/thermal'
 import { useEffect, useState, useMemo, useRef, type ReactNode } from 'react'
 import { Play, Pause, Download, Minus, Plus, RotateCcw, NotebookPen, Trash2 } from 'lucide-react'
@@ -73,7 +82,11 @@ function notes({ kind, p }: Row) {
   return [
     titles[kind] + (p.variant ? ' · ' + optionsFor(kind)?.values[p.variant] : ''),
     experiments[kind].controls
-      .map((c, i) => c.label + ' ' + display(values[i]) + ' ' + c.unit)
+      .map((c, i) =>
+        kind === 'activacion' && i > 0
+          ? c.label + ' ' + observations[values[i] - 1].t + ' K'
+          : c.label + ' ' + display(values[i]) + ' ' + c.unit,
+      )
       .join(' · '),
     measure(kind, p)
       .metrics.map(([k, v]) => k + ' ' + v)
@@ -115,7 +128,9 @@ function Notebook({
         control.unit,
         display(p.x),
         axis,
-        display(measure(kind, p).value, 7),
+        kind === 'activacion'
+          ? measure(kind, p).value.toExponential(7).replace('.', ',')
+          : display(measure(kind, p).value, 7),
       ]
     })
     const file = [header, ...table]
@@ -197,9 +212,15 @@ export default function Experiments({
   const start = useRef<HTMLDivElement>(null)
   const [running, run] = useState(false)
   const [rate, setRate] = useState(10)
-  const timed = kind === 'estados' || kind === 'calentamiento'
-  const duration =
-    kind === 'estados' ? phaseChange(p).duration : kind === 'calentamiento' ? heating(p).duration : 0
+  const kineticClock = kind === 'velocidad' || kind === 'catalizadores' || kind === 'equilibrio'
+  const timed = kineticClock || kind === 'estados' || kind === 'calentamiento'
+  const duration = kineticClock
+    ? experiments[kind].controls[0].max
+    : kind === 'estados'
+      ? phaseChange(p).duration
+      : kind === 'calentamiento'
+        ? heating(p).duration
+        : 0
   const maximum = experiments[kind].controls[0].max
   const origin = useRef(0)
   // Cuenta tiempo real transcurrido, sin acumular redondeo ni avanzar en segundo plano.
@@ -266,6 +287,13 @@ export default function Experiments({
   const unit = setup.controls[0].unit
   const atLimit = kind === 'gases' ? p.x === setup.controls[0].min : p.x === setup.controls[0].max
   const labels: Record<Experiment, string> = {
+    exotermicas: p.x === 100 ? 'Al inicio' : 'Completar',
+    endotermicas: p.x === 100 ? 'Al inicio' : 'Completar',
+    velocidad: 'Vida media',
+    activacion: 'Dato central',
+    catalizadores: '95 % del cambio',
+    equilibrio: 'Al inicio',
+    lechatelier: 'A 320 K',
     estados: p.x === maximum ? 'Al inicio' : 'Completar',
     calentamiento: p.x === maximum ? 'Al inicio' : 'Siguiente tramo',
     calorimetria: 'Igualar a 20 °C',
@@ -278,6 +306,11 @@ export default function Experiments({
     conductividad: 'A 25 °C',
   }
   const shortcuts: Partial<Record<Experiment, number>> = {
+    exotermicas: p.x === 100 ? 0 : 100,
+    endotermicas: p.x === 100 ? 0 : 100,
+    activacion: 645,
+    equilibrio: 0,
+    lechatelier: 320,
     calentamiento: limits.find((q) => q > p.x) ?? 0,
     estados: p.x === maximum ? 0 : maximum,
     masa: p.x === 100 ? 0 : 100,
@@ -342,13 +375,15 @@ export default function Experiments({
           <h3>Controles</h3>
           {(['x', 'y', 'z'] as const).map((k, i) => {
             const { label, min, max, step, unit } = setup.controls[i]
+            const output =
+              kind === 'activacion' && k !== 'x'
+                ? '#' + p[k] + ' · ' + observations[p[k] - 1].t + ' K'
+                : display(p[k]) + ' ' + unit
             return (
               <div className="xDial" key={k}>
                 <div>
                   <label htmlFor={'param-' + k}>{label}</label>
-                  <b>
-                    {display(p[k])} {unit}
-                  </b>
+                  <b>{output}</b>
                 </div>
                 <div>
                   <IconButton
@@ -365,7 +400,7 @@ export default function Experiments({
                     max={max}
                     step={step}
                     value={p[k]}
-                    aria-valuetext={display(p[k]) + ' ' + unit}
+                    aria-valuetext={output}
                     onChange={(e) => change(k, +e.target.value)}
                   />
                   <IconButton
@@ -443,6 +478,18 @@ export default function Experiments({
           ))}
         </div>
       )}
+      {isReaction(kind) && (
+        <ReactionActions
+          kind={kind}
+          p={p}
+          apply={(id, next) => {
+            run(false)
+            set(id)
+            update(next)
+            pick(-1)
+          }}
+        />
+      )}
       <div className="xNumbers">
         {r.metrics.map(([key, v]) => (
           <div key={key}>
@@ -452,11 +499,24 @@ export default function Experiments({
         ))}
       </div>
       <div className="xLearn">
-        <Curve key={kind} kind={kind} p={p} reading={r} change={(v) => change('x', v)} />
+        {isReaction(kind) ? (
+          <ReactionGraph key={kind} kind={kind} p={p} mark={r.mark} change={(v) => change('x', v)} />
+        ) : (
+          <Curve key={kind} kind={kind} p={p} reading={r} change={(v) => change('x', v)} />
+        )}
         <div>
           <h3>Objetivo</h3>
           <p>{setup.target}</p>
-          <div className="lEquation">{setup.equation}</div>
+          <div className="lEquation">
+            {kind === 'exotermicas' || kind === 'endotermicas'
+              ? reactionHeat(kind, p).equation
+              : kind === 'velocidad'
+                ? (p.variant === 'ciclobutano' ? 'C₄H₈(g) → 2 C₂H₄(g)' : 'A → B') +
+                  '   ·   ' +
+                  setup.equation
+                : setup.equation}
+          </div>
+          {isReaction(kind) && <ReactionHints kind={kind} p={p} />}
           {kind === 'estados' && (
             <small>
               Q es positivo cuando el agua recibe calor y negativo cuando lo entrega. El reloj indica

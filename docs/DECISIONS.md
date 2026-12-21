@@ -29,6 +29,14 @@
 - La red se genera con fracciones exactas de arista y proyecta las coordenadas tridimensionales en Canvas 2D. Se evita abrir un contexto WebGL para un máximo de 388 sitios y se reutilizan dos imágenes de esfera. Se conserva el control por teclado además de los gestos.
 - El primer banco incluye cuatro prácticas que conectan escala molecular y lecturas. Los parámetros y los datos tabulados están disponibles sin conexión. El cuaderno requiere una acción explícita para anotar. Se amplía el perfil a versión 2 con migración de la versión 1 para que ir de una práctica a una red conserve las lecturas.
 
+## Entrega 0.7
+
+- La inversión de la reacción cambia el signo de ΔᵣH° mientras conserva el avance impuesto. Se usa un baño ideal a 25 °C. Las prácticas de calor omiten el reloj porque los datos de formación no fijan velocidades.
+- Para NO₂ y N₂O₄ se usa una sola pareja de registros del NIST en todos los cálculos. La tabla G1 y el ejemplo de equilibrio de OpenStax usan cifras distintas para esta reacción. La selección y los valores se detallan en [fuentes](SCIENTIFIC_SOURCES.md).
+- Las tres leyes didácticas de desaparición parten de igual velocidad a 0,5 mol/L para facilitar su comparación. El caso del ciclobutano tiene su propia constante publicada, temperatura y estequiometría. La velocidad media usa una ventana de ancho fijo que se desplaza cerca de los extremos.
+- La catálisis y el equilibrio dinámico comparten un modelo reversible que respeta el balance detallado. La perturbación de los gases se resuelve por balance de materia y equilibrio en vez de asignarle una duración ficticia.
+- El CSV del cuaderno conserva la lectura principal. Un segundo archivo exporta las series activas de cada práctica nueva. El perfil sigue en v3, sin dependencias nuevas.
+
 ## Entrega 0.6
 
 - Se distinguen el avance de una transición isoterma y el calentamiento completo a 1 atm. La escala de energía por gramo permite guardar exactamente las fronteras entre fases con un paso de 0,1 J/g. El eje de tiempo es una transformación lineal de esa escala para una potencia y una masa fijas.

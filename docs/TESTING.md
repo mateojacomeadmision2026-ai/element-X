@@ -45,6 +45,17 @@ Tras las pruebas generales, iniciar la vista de producción con `npm run preview
 5. Importar en un perfil de prueba una copia de la 0.4 con lecturas de KCl y titulación. Anotar las prácticas nuevas. Guardar el CSV y la copia v3 en Archivos. Tras la primera carga completa, cerrar, activar modo avión y recuperar las lecturas. Comprobar las variantes y la gráfica también después de restaurar la copia v3.
 6. Mantener los arrastres y cambios de orientación durante un minuto por práctica. Volver de segundo plano y repetir tras 15 minutos. Registrar respuesta al tacto, cuadros largos, consumo de memoria, batería, calentamiento y cierres. Repetir con el cuaderno lleno y registrar la versión probada.
 
+## Entrega 0.7
+
+Con la compilación de producción, ejecutar `node scripts/profile-practices.mjs http://127.0.0.1:4173/ --reactions` contra `npm run preview`. Los siete instrumentos deben llegar a los extremos previstos, conservar su valor al anotar y volver al inicial al repetir. Medir con las otras pruebas detenidas. Repetir en Safari y desde la pantalla de inicio del iPad A16, en ambas orientaciones.
+
+1. En Exotérmicas, verificar −64,47 kJ/mol y −967,05 J a 15 mmol. Invertir la ecuación y comparar las temperaturas de 26,155 y 23,845 °C. Duplicar la masa del baño. El cambio de temperatura se reduce a la mitad. Repetir con las dos variantes gaseosas, registrar lecturas y revisar ambos CSV.
+2. En Velocidad, con 0,5 mol/L y 30 s, Tres órdenes debe dar 0,2, 0,2744 y 0,3125 mol/L. Arrastrar la gráfica y verificar el reloj. Comparar las velocidades al acortar el intervalo. Llevar la ley de orden cero al agotamiento. Con ciclobutano a 175 s queda cerca del 20 %.
+3. En Energía de activación, tocar 555 K y cambiar el dato inicial a 575 K. Verificar el aviso de extrapolación y las cinco observaciones exportadas. Comparar el ajuste con el punto de 645 K.
+4. En Catálisis a 300 K, desplazar la barrera y medir el 95 % del cambio en ambas rutas. La fracción de equilibrio se mantiene en 0,8. Pasar a Equilibrio y elegir Equilibrio a 300 K. Verificar dos flujos de 2 mmol/(L·s). Con Solo A o Solo B el sentido inicial se invierte.
+5. En Le Châtelier, probar la referencia, el pistón y las tres perturbaciones. Las cantidades de NO₂ más el doble de N₂O₄ deben sumar 20 mmol o 30 mmol al usar Añadir NO₂. Comprobar que Qₚ y Kₚ se comparan con la misma temperatura.
+6. Probar VoiceOver, teclado y tacto. Abrir las siete prácticas en modo avión tras la primera descarga. Comprobar el resultado de anotar mientras el reloj avanza, la pausa en segundo plano, las copias JSON y la conservación de las lecturas al actualizar. Registrar por separado tiempo de respuesta, batería, temperatura y memoria durante 15 minutos.
+
 ## Entrega 0.6
 
 Tras `npm test`, `npm run build` y `npm run e2e`, iniciar `npm run preview`. Con el puerto predeterminado disponible, ejecutar `node scripts/profile-practices.mjs http://127.0.0.1:4173/ --thermal` sin otras pruebas simultáneas. La opción térmica selecciona los controles de avance, energía, potencia, temperatura inicial y masa del baño. El informe incluye la mediana y el percentil 95 hasta la actualización del DOM, el valor final y las mutaciones del instrumento en reposo.

@@ -89,6 +89,48 @@ export default function App() {
         Icon: FlaskConical,
       },
       {
+        id: 'laboratorio/exotermicas',
+        name: 'exotérmica libera calor entalpía Hess',
+        title: 'Reacciones exotérmicas',
+        Icon: FlaskConical,
+      },
+      {
+        id: 'laboratorio/endotermicas',
+        name: 'endotérmica absorbe calor entalpía Hess',
+        title: 'Reacciones endotérmicas',
+        Icon: FlaskConical,
+      },
+      {
+        id: 'laboratorio/velocidad',
+        name: 'cinética vida media orden de reacción ciclobutano',
+        title: 'Velocidad de reacción',
+        Icon: FlaskConical,
+      },
+      {
+        id: 'laboratorio/activacion',
+        name: 'Arrhenius barrera activación',
+        title: 'Energía de activación',
+        Icon: FlaskConical,
+      },
+      {
+        id: 'laboratorio/catalizadores',
+        name: 'catalizador catálisis barrera',
+        title: 'Catalizadores',
+        Icon: FlaskConical,
+      },
+      {
+        id: 'laboratorio/equilibrio',
+        name: 'reversible equilibrio dinámico',
+        title: 'Equilibrio químico',
+        Icon: FlaskConical,
+      },
+      {
+        id: 'laboratorio/lechatelier',
+        name: 'le chatelier presión compresión dímero NO2 N2O4',
+        title: 'Principio de Le Châtelier',
+        Icon: FlaskConical,
+      },
+      {
         id: 'laboratorio/precipitacion',
         name: 'haluros precipitado probeta tubo de ensayo AgCl AgBr',
         title: 'Precipitación',

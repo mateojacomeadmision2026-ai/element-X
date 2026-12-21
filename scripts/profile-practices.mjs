@@ -5,20 +5,31 @@ import { strict as assert } from 'node:assert'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
 const browser = await chromium.launch()
 const thermal = process.argv.includes('--thermal')
-const gestures = thermal
+const reactions = process.argv.includes('--reactions')
+const gestures = reactions
   ? [
-      ['estados', 'x', [29, 171], [29, 286], 0],
-      ['calentamiento', 'x', [29, 237], [29, 55], 3090.8],
-      ['calentamiento', 'z', [321, 299], [428, 299], 500],
-      ['calorimetria', 'x', [29, 108], [29, 288], 0],
-      ['calorimetria', 'z', [245, 184], [245, 116], 300],
+      ['exotermicas', 'x', [337, 307], [40, 307], 0],
+      ['endotermicas', 'z', [120, 157], [120, 89], 500],
+      ['velocidad', 'x', [84, 307], [438, 307], 300],
+      ['activacion', 'x', [170, 130], [43, 130], 781],
+      ['catalizadores', 'z', [197, 81], [197, 113], 12],
+      ['equilibrio', 'x', [88, 307], [438, 307], 900],
+      ['lechatelier', 'y', [187, 183], [187, 43], 10],
     ]
-  : [
-      ['precipitacion', 'x', [144, 222], [144, 62], 0],
-      ['masa', 'x', [56, 91], [56, 223], 0],
-      ['conductividad', 'x', [65, 214], [65, 69], 50],
-      ['conductividad', 'y', [303, 221], [339, 221], 2],
-    ]
+  : thermal
+    ? [
+        ['estados', 'x', [29, 171], [29, 286], 0],
+        ['calentamiento', 'x', [29, 237], [29, 55], 3090.8],
+        ['calentamiento', 'z', [321, 299], [428, 299], 500],
+        ['calorimetria', 'x', [29, 108], [29, 288], 0],
+        ['calorimetria', 'z', [245, 184], [245, 116], 300],
+      ]
+    : [
+        ['precipitacion', 'x', [144, 222], [144, 62], 0],
+        ['masa', 'x', [56, 91], [56, 223], 0],
+        ['conductividad', 'x', [65, 214], [65, 69], 50],
+        ['conductividad', 'y', [303, 221], [339, 221], 2],
+      ]
 
 try {
   console.log('Chromium', browser.version())
@@ -28,7 +39,13 @@ try {
   const cdp = await page.context().newCDPSession(page)
   const touch = (type, x, y) =>
     cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y, id: 0 }] })
-  const bench = page.locator(thermal ? '.xThermalScene .xApparatus' : '.xSolutionBench .xApparatus')
+  const bench = page.locator(
+    reactions
+      ? '.rxScene .xApparatus'
+      : thermal
+        ? '.xThermalScene .xApparatus'
+        : '.xSolutionBench .xApparatus',
+  )
   const results = []
   for (const [width, height] of [
     [1180, 820],
@@ -38,6 +55,10 @@ try {
     for (const [id, key, from, to, expected] of gestures) {
       await page.goto(url + '#laboratorio/' + id)
       await bench.waitFor()
+      await page.waitForFunction(
+        (id) => document.querySelector('[aria-label="Práctica"]')?.value === id,
+        id,
+      )
       await page.evaluate(() => document.fonts.ready)
       await bench.scrollIntoViewIfNeeded()
       const [a, b] = await bench.evaluate(

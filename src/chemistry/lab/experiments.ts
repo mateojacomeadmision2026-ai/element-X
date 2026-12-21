@@ -1,3 +1,6 @@
+import { reactionReading, reactionSetups } from './reactionPractices'
+import { reactionPoints } from './reactionPlots'
+import { isReaction } from './conditions'
 import { phaseChange, heating, calorimetry, bathTemperature, limits, stages } from './thermal'
 import { num } from '../elements'
 import { precipitation, massBalance, conductivity } from './models'
@@ -11,7 +14,7 @@ import {
   type Range,
 } from './conditions'
 export { titles, type Conditions, type Experiment, type Salt } from './conditions'
-type Setup = {
+export type Setup = {
   defaults: [number, number, number]
   controls: [Range, Range, Range]
   axis: string
@@ -32,6 +35,7 @@ const latentSource = {
   sourceTitle: 'OpenStax · Calor latente',
 }
 export const experiments: Record<Experiment, Setup> = {
+  ...reactionSetups,
   estados: {
     defaults: [50, 100, 200],
     controls: controls.estados,
@@ -252,6 +256,7 @@ export function measure(kind: Experiment, p: Conditions): Reading {
     })
   )
     throw Error('Valor fuera del intervalo de la simulación.')
+  if (isReaction(kind)) return reactionReading(kind, p)
   switch (kind) {
     case 'estados': {
       const m = phaseChange(p)
@@ -489,6 +494,7 @@ export function series(kind: Experiment, state: Conditions) {
   const axis = experiments[kind].controls[0]
   const { min, max } = axis
   const { mark } = measure(kind, state)
+  if (isReaction(kind)) return reactionPoints(kind, state).map(({ x, y }) => ({ x, y }))
   // Los trazos térmicos son lineales por tramos. Incluye cada frontera exacta.
   if (kind === 'calentamiento' || kind === 'estados' || kind === 'calorimetria') {
     const knots = kind === 'calentamiento' ? limits : [min, mark ?? min, max]

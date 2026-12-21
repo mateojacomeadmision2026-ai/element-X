@@ -1,6 +1,6 @@
-# ELEMENT X · Informe de entrega 0.6
+# ELEMENT X · Informe de entrega 0.7
 
-**Estado global [~]**. Sexta entrega funcional. Amplía el laboratorio de la 0.5 con cambios de estado, curva de calentamiento y calorimetría. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
+**Estado global [~]**. Séptima entrega funcional. El laboratorio pasa de diez a diecisiete prácticas. La aplicación completa sigue en desarrollo. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
 
 ## Matriz de trazabilidad
 
@@ -15,7 +15,7 @@
 | 4 · 8–9, 22 | [~] src/features/atomic-viewer y quantum-orbitals. Bohr, corte nuclear, transparencia, etiquetas para A ≤ 20, isótopos, iones, cuatro perfiles en el atlas, recuperación WebGL, modelos 2D y orbitales de H. | Medir en iPad A16, ampliar controles y captura de imagen. |
 | 5 · 10–11 | [~] src/chemistry/molecules y src/features/molecules. Grafo, VSEPR, biblioteca verificada, edición, copias, exportación y recorridos de Lewis. Cálculo de coordinación y densidad en src/chemistry/lab. | Ampliar deslocalización y estructuras cristalinas. |
 | 6 · 13 | [~] src/features/calculators. Masa molar, composición y balanceo con pasos, ejemplos e historial. | Otras 37 operaciones y nomenclatura. |
-| 7 · 12 | [~] Diez prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Ampliar hasta cubrir los 30 experimentos con sus objetivos individuales. |
+| 7 · 12 | [~] 17 prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Ampliar hasta cubrir los 30 experimentos con sus objetivos individuales. |
 | 8 · 14 | [ ] Sin contenido de academia. | Definir y revisar la primera lección. |
 | 9 · 15–17 | [~] src/chemistry/properties.ts estima fases a presión fija. | Bioquímica, medicina, universo, historia y simulador de partículas. |
 | 10 · 19–21 | [~] Perfil v3 con preferencias, historial y cuaderno de prácticas. Migración de v1 y v2. | Tutor, desafíos, progreso académico y repaso espaciado. |
@@ -33,8 +33,26 @@
 - 90 descripciones de aspecto, 83 clasificaciones magnéticas y 63 entradas cristalográficas. 29 celdas cúbicas giratorias. 115 fotos de 82 elementos con enlaces de atribución.
 - 89 estructuras con identidad contrastada con PubChem. 81 conformaciones de PubChem3D y 8 modelos geométricos didácticos. Diez ejemplos VSEPR, cuatro representaciones 3D y tres diagramas 2D. El editor admite 13 símbolos y hasta 80 sitios.
 - 107 recorridos de nueve pasos para 102 combinaciones de composición y carga. 37 plantillas con cálculo de órdenes y 70 grafos con conectividad y órdenes dados. Once ejemplos de resonancia, cinco comparaciones entre convenciones de capa y seis redes cúbicas en cuatro familias.
-- Diez prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Se agrupan varios objetivos del laboratorio en una misma práctica. No se contabilizan como experimentos adicionales. La academia, su banco, las tarjetas y los juegos siguen pendientes.
-- 405 casos unitarios y 30 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
+- 17 prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Se agrupan varios objetivos del laboratorio en una misma práctica. No se contabilizan como experimentos adicionales. La academia, su banco, las tarjetas y los juegos siguen pendientes.
+- 456 casos unitarios y 36 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
+
+## Entrega 0.7
+
+- [x] 21 y 22 · [Reacciones exotérmicas y endotérmicas](images/exotermicas.png). Tres pares de ecuaciones inversas, ley de Hess, avance de reacción, calor del sistema y del baño, temperatura y diagrama de entalpía relativa.
+- [x] 23 · [Velocidad de reacción](images/velocidad.png). Reloj, intervalo de medida, secante, velocidad instantánea y media, vida media, [comparación de tres órdenes](images/ordenes.png) y ejemplo de ciclobutano.
+- [x] 24 · Energía de activación. Seis ajustes posibles de dos puntos sobre cinco datos de HI. Gráficas de ln k frente a 1000/T y k frente a T, con advertencia de extrapolación.
+- [x] 25 y 26 · [Catálisis](images/catalizadores.png) y equilibrio dinámico. Barrera móvil, dos rutas, tiempo al 95 % del cambio, proporciones iniciales y flujos de ida y vuelta.
+- [x] 27 · [Principio de Le Châtelier](images/lechatelier.png). Pistón, temperatura y cantidad de gas regulables. Cociente tras la perturbación, constante de equilibrio y balance de NO₂ libre y en dímeros.
+- [x] Siete preguntas con explicación, siete desgloses de cálculo y exportación de las series de cada gráfica nueva. Búsqueda, lectura del cuaderno, recarga sin conexión y conservación de las anotaciones de la 0.6.
+- [~] Modelos ideales con [referencias de OpenStax y NIST](SCIENTIFIC_SOURCES.md). La sección 12 pide 30 experimentos y aún hay objetivos compartidos. [!] Se mantiene pendiente probar con hardware Apple y Safari nativo.
+
+### Archivos y mantenimiento
+
+El cálculo se distribuye entre `reactions.ts`, `reactionPlots.ts` y `reactionPractices.ts`, con integración en `conditions.ts` y `experiments.ts` de `src/chemistry/lab`. La interfaz añade `ReactionBench.tsx`, `ReactionLearning.tsx` y `ReactionGraph.tsx` y modifica `Bench.tsx`, `Experiments.tsx`, `Explanation.tsx` y `lab.css` de `src/features/lab`. Se amplían el buscador de App, Guide, README y los registros de continuidad. Se actualizan `package.json` y su archivo de bloqueo sin cambiar las dependencias. Ver [arquitectura](ARCHITECTURE.md) y [decisiones](DECISIONS.md).
+
+Las pruebas están en `src/tests/reactions.test.ts`, `e2e/app.spec.ts` y `scripts/profile-practices.mjs`. El núcleo ocupa 1,63 MB y las imágenes opcionales 9,86 MB. Consultar los [resultados y correcciones](TEST_RESULTS.md), las [mediciones](PERFORMANCE.md) y el [protocolo de pruebas](TESTING.md).
+
+Para ejecutar localmente con Node 24, usar `npm ci` y `npm run dev`. Para la PWA, `npm run build` genera el sitio en `dist/`. En Safari con un sitio HTTPS, elegir Compartir → Añadir a pantalla de inicio y completar la primera carga en línea. GitHub Actions prepara el artefacto estático. La publicación en Pages sigue siendo manual. El siguiente bloque propuesto empieza por redox y pilas.
 
 ## Entrega 0.6
 

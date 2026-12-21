@@ -1001,3 +1001,176 @@ test('Laboratorio térmico sin red, rotación y restauración de lecturas', asyn
   await expect(page.getByLabel('Muestra', { exact: true })).toHaveValue('hierro')
   await context.setOffline(false)
 })
+
+test('Termoquímica · inversión, gráfica de calor y cuaderno', async ({ page }) => {
+  await page.goto('./#laboratorio/exotermicas')
+  const metrics = page.locator('.xNumbers b')
+  await expect(metrics).toHaveText(['-64,47 kJ/mol', '15 mmol', '-967,05 J', '967,05 J', '26,155 °C'])
+  await button(page, 'Anotar').click()
+  await button(page, 'Invertir reacción').click()
+  await expect(metrics).toHaveText(['64,47 kJ/mol', '15 mmol', '967,05 J', '-967,05 J', '23,845 °C'])
+  await expect(page.getByLabel('Práctica', { exact: true })).toHaveValue('endotermicas')
+  const [file] = await Promise.all([
+    page.waitForEvent('download'),
+    button(page, 'Descargar curva CSV').click(),
+  ])
+  expect(await readFile(await file.path(), 'utf8')).toContain('"75";"967,05";"-967,05"')
+  await button(page, 'Temperatura').click()
+  await expect(page.locator('.rxChart > svg')).toContainText('Temperatura (°C)')
+  await page.getByLabel('Reacción', { exact: true }).selectOption('amoniaco')
+  await button(page, 'Completar').click()
+  await expect(metrics.nth(2)).toHaveText('1836 J')
+  await button(page, 'Reacción + y baño −').click()
+  await expect(page.locator('.xQuiz [role=status]')).toContainText('Correcto')
+  await button(page, 'Recuperar lectura 1').click()
+  await expect(metrics.nth(2)).toHaveText('-967,05 J')
+})
+
+test('Cinética · órdenes, intervalo, reloj y descomposición del ciclobutano', async ({ page }) => {
+  await page.goto('./#laboratorio/velocidad')
+  const law = page.getByLabel('Ley de velocidad', { exact: true })
+  const clock = page.locator('#param-x')
+  await button(page, 'Vida media').click()
+  await expect(clock).toHaveValue('34.7')
+  await button(page, 'Iniciar').click()
+  await expect.poll(async () => Number(await clock.inputValue())).toBeGreaterThan(34.7)
+  await button(page, 'A 60 s').click()
+  await expect(button(page, 'Iniciar')).toBeVisible()
+  await law.selectOption('cero')
+  await expect(page.locator('.xReading')).toContainText('agotó')
+  await law.selectOption('segundo')
+  await button(page, 'Vida media').click()
+  await expect(clock).toHaveValue('50')
+  await button(page, 'Tres órdenes').click()
+  await expect(page.locator('.rxChart polyline')).toHaveCount(3)
+  await expect(page.locator('.rxLegend')).toContainText('Segundo orden · 0,25')
+  const [file] = await Promise.all([
+    page.waitForEvent('download'),
+    button(page, 'Descargar curva CSV').click(),
+  ])
+  const csv = await readFile(await file.path(), 'utf8')
+  expect(csv).toContain('"50";"0";"0,1839397206";"0,25"')
+  await law.selectOption('ciclobutano')
+  await expect(button(page, 'Tres órdenes')).toHaveCount(0)
+  await button(page, 'A 175 s').click()
+  await button(page, 'Intervalo de 5 s').click()
+  await expect(page.locator('.xNumbers b').first()).toHaveText('0,09994 mol/L')
+  await expect(page.locator('.xReading')).toContainText('172,5 a 177,5 s')
+  await button(page, 'Velocidad').click()
+  await expect(page.locator('.rxLegend')).toContainText('Instantánea')
+  await expect(page.locator('.rxChart rect')).toHaveCount(1)
+  await button(page, 'Anotar').click()
+  await page.reload()
+  await button(page, 'Recuperar lectura 1').click()
+  await expect(law).toHaveValue('ciclobutano')
+  await expect(clock).toHaveValue('175')
+  await expect(page.locator('#param-z')).toHaveValue('5')
+})
+
+test('Arrhenius · búsqueda, ajuste, extrapolación y exportación de datos', async ({ page }) => {
+  const field = page.getByRole('textbox')
+  await field.fill('arrhenius')
+  await field.press('Enter')
+  await expect(page.locator('.xNumbers')).toContainText('185,43 kJ/mol')
+  await button(page, '555 K').click()
+  await expect(page.locator('.xNumbers')).toContainText('3,520e-7')
+  await button(page, 'Aumentar Dato inicial').click()
+  await expect(page.locator('.xReading')).toContainText('Extrapolación')
+  await page.locator('.xInfo summary').click()
+  await expect(page.locator('.xInfo [aria-current="step"]')).toHaveCount(2)
+  const [file] = await Promise.all([
+    page.waitForEvent('download'),
+    button(page, 'Descargar curva CSV').click(),
+  ])
+  const csv = await readFile(await file.path(), 'utf8')
+  expect(csv).toContain('"575";"781";"555"')
+  expect(csv).toContain('Dato de HI')
+  expect(
+    csv
+      .split('\r\n')
+      .slice(1)
+      .filter((row) => !row.endsWith('""')),
+  ).toHaveLength(5)
+})
+
+test('Catálisis · tiempo al 95 %, reversibilidad y equilibrio dinámico', async ({ page }) => {
+  await page.goto('./#laboratorio/catalizadores')
+  const values = page.locator('.xNumbers b')
+  await button(page, '95 % del cambio').click()
+  await expect(page.locator('#param-x')).toHaveValue('21.6')
+  await page.getByLabel('Ruta activa', { exact: true }).selectOption('sin')
+  await button(page, '95 % del cambio').click()
+  await expect(page.locator('#param-x')).toHaveValue('239.7')
+  await expect(values.nth(3)).toHaveText('0,8 mol/L')
+  await page.locator('#param-y').press('Home')
+  await expect(button(page, '95 % del cambio')).toBeDisabled()
+  await button(page, 'Ver equilibrio').click()
+  await expect(page.locator('#param-z')).toHaveValue('280')
+  await button(page, 'Solo B').click()
+  await expect(page.locator('.xReading')).toContainText('B → A')
+  await button(page, 'Equilibrio a 300 K').click()
+  await expect(values).toHaveText(['0,2 mol/L', '0,8 mol/L', '2 mmol/(L·s)', '2 mmol/(L·s)', '4'])
+  await button(page, 'Velocidad').click()
+  await expect(page.locator('.rxLegend')).toContainText('Inversa')
+  await button(page, 'Solo A').click()
+  await expect(page.locator('.xReading')).toContainText('A → B')
+})
+
+test('Le Châtelier · desplazamientos del equilibrio y balance de unidades NO₂', async ({ page }) => {
+  await page.goto('./#laboratorio/lechatelier')
+  const reading = page.locator('.xReading')
+  await button(page, 'Referencia').click()
+  await expect(reading).toContainText('Qₚ = Kₚ')
+  await button(page, 'Comprimir').click()
+  await expect(reading).toContainText('Qₚ < Kₚ')
+  await button(page, 'Calentar').click()
+  await expect(reading).toContainText('Qₚ > Kₚ')
+  await button(page, 'Añadir NO₂').click()
+  await expect(reading).toContainText('Se forma N₂O₄')
+  await button(page, 'Cantidad').click()
+  await expect(page.locator('.rxChart polyline')).toHaveCount(2)
+  await page.locator('.xInfo summary').click()
+  await expect(page.locator('.rxTable tbody tr')).toHaveCount(3)
+  await expect(page.locator('.xInfo')).toContainText('30 mmol')
+})
+
+test('Reacciones · siete prácticas sin conexión, rotación y persistencia', async ({ page, context }) => {
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  await context.setOffline(true)
+  await page.reload()
+  for (const [i, id] of [
+    'exotermicas/dioxido',
+    'endotermicas/amoniaco',
+    'velocidad/segundo',
+    'activacion',
+    'catalizadores/sin',
+    'equilibrio',
+    'lechatelier',
+  ].entries()) {
+    await page.goto('./#laboratorio/' + id)
+    await expect(page.getByLabel('Práctica', { exact: true })).toHaveValue(id.split('/')[0])
+    await expect(page.locator('.rxScene')).toBeVisible()
+    await button(page, i ? 'Anotar · ' + i : 'Anotar').click()
+    await page.locator('.xInfo summary').click()
+    for (const [width, height] of [
+      [320, 568],
+      [390, 844],
+      [820, 1180],
+      [1180, 820],
+    ]) {
+      await page.setViewportSize({ width, height })
+      expect(
+        await page.locator('dialog').evaluate((d) => d.scrollWidth - d.clientWidth),
+        id + ' ' + width,
+      ).toBeLessThanOrEqual(1)
+    }
+  }
+  await page.reload()
+  await button(page, 'Recuperar lectura 1').click()
+  await expect(page.getByLabel('Reacción', { exact: true })).toHaveValue('dioxido')
+  await expect(page.locator('.xNumbers b').first()).toHaveText('-57,12 kJ/mol')
+  await button(page, 'Recuperar lectura 5').click()
+  await expect(page.getByLabel('Ruta activa', { exact: true })).toHaveValue('sin')
+  await context.setOffline(false)
+})

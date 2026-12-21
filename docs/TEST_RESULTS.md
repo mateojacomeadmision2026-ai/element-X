@@ -1,6 +1,6 @@
-# Resultados de verificación · 0.6
+# Resultados de verificación · 0.7
 
-**405 pruebas unitarias y 90 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
+**456 pruebas unitarias y 108 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
 
 ## Entorno
 
@@ -9,8 +9,8 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 | Control | Evidencia |
 | --- | --- |
 | Compilación | TypeScript estricto y Vite completados. Artefacto estático con manifest, iconos y caché de versión. |
-| Motor y almacenamiento | Vitest, once archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
-| Navegadores | Treinta casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
+| Motor y almacenamiento | Vitest, doce archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
+| Navegadores | 36 casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
 | Sin red | En cada motor, recarga en /element-x/ sin red, apertura de la ficha de Cu, cálculo de H₂O y en un segundo recorrido apertura de Orbitales con comparación, cambio de n y funcionamiento del worker sin haber cargado esos módulos antes de desconectar. |
 | Actualización | Prueba de la versión 0.1. En servidor estático local bajo /element-X/ se cambió el identificador del service worker en una copia de prueba. Se comprobó instalación en espera, activación tras cerrar la página, eliminación de la caché anterior y conservación del favorito O en Chromium. |
 | Gráficos | Chromium con SwiftShader. Se probó rotación comparando capturas, sustitución de isótopo, carga, perfiles, núcleo y diez cambios de elemento con un lienzo activo. La prueba en otros motores valida la alternativa 2D cuando WebGL no está disponible, como ocurrió en Firefox. |
@@ -22,6 +22,15 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 Se comprobó selección táctil, apertura de la ficha y ausencia de desbordamiento horizontal exterior en 320 × 568, 375 × 667, 390 × 844, 430 × 932, 768 × 1024, 820 × 1180, 1180 × 820, 1024 × 1366, 1366 × 768, 1440 × 900 y 1920 × 1080.
 
 El flujo de Orbitales se comprobó también a 1180 × 820, 820 × 1180, 390 × 844 y 320 × 568. La prueba de rendimiento independiente ejecutó dos rondas de 16 elementos y dos rondas de 16 orbitales. Se verificó que al quedar en reposo no se generaran cuadros adicionales. La mejora posterior del giro usa un subconjunto de los vértices mientras se arrastra. La prueba de rendimiento comprueba la restauración de la geometría al terminar el gesto. Tras este último ajuste se repitieron los nueve recorridos que afectan a fichas, orbitales y WebGL, todos superados.
+
+## Comprobaciones de 0.7
+
+- Se ejecutaron `npm test`, `npm run build`, `npm run e2e -- --reporter=line` y la verificación de Prettier. La compilación estática final precarga 43 archivos. Las 108 ejecuciones de la ronda final pasaron en 4,3 minutos. Los 44 archivos del núcleo, incluido el service worker, se compararon byte por byte con los servidos por la vista previa local.
+- Hay 51 casos unitarios más que en la 0.6. Se revisan los extremos de las siete prácticas, todas sus variantes, la recuperación del cuaderno, las seis direcciones de reacción, el balance térmico, la estequiometría del ciclobutano, las vidas medias, las derivadas y las medias. Se comprueban los seis pares de Arrhenius, la conservación de K en la catálisis y el balance y cociente de los gases tras cada perturbación.
+- Seis recorridos adicionales por motor. Se probaron controles del reloj, cambio de ley, tres órdenes en la misma curva y CSV, reacción inversa, intercambio entre catálisis y equilibrio, perturbaciones, recuperación de lecturas y uso sin conexión bajo `/element-x/`. Con la explicación molecular desplegada, las siete prácticas caben sin desbordamiento horizontal del diálogo a 320 × 568, 390 × 844, 820 × 1180 y 1180 × 820.
+- En una prueba de actualización en Chromium se compiló la 0.6 a partir de `9be0c3a`. Se guardaron lecturas de conductividad de KCl y ebullición. Tras actualizar el service worker y cerrar la pestaña, la 0.7 abrió la práctica de ciclobutano sin red en `/element-X/`. Se comprobó que permanecía una sola caché, se anotó el tercer montaje y se recuperaron las tres lecturas.
+- Durante la inspección inicial, el icono de descarga heredaba el ancho de la gráfica y desbordaba la barra de botones. Se limitó el selector al SVG de trazado y se repitió la revisión. En Arrhenius se exportan las temperaturas del par en kelvin y se mantiene la notación científica de k en el cuaderno. Se corrigió también la tipificación de las variantes de las pruebas de frontera.
+- La prueba de gestos se describe en [rendimiento](PERFORMANCE.md). Falta medir en Safari del iPad A16 físico y desde la pantalla de inicio.
 
 ## Comprobaciones de 0.6
 
@@ -77,5 +86,7 @@ En una secuencia táctil rápida, Chromium omitió en ocasiones el evento de cli
 - Se validó que una denegación del acceso a IndexedDB deja disponibles la tabla y la ficha y muestra un aviso de uso temporal.
 
 ## Capturas revisadas
+
+[Baño](images/exotermicas.png) · [Velocidad](images/velocidad.png) · [Tres órdenes](images/ordenes.png) · [Catálisis](images/catalizadores.png) · [Le Châtelier](images/lechatelier.png)
 
 [Tabla](images/tabla.png) · [Mapa](images/mapa.png) · [Comparador](images/comparador.png) · [Atlas](images/atlas.png) · [Orbitales](images/orbitales.png) · [Masa molar](images/masa.png) · [Precipitación](images/precipitacion.png) · [Balanza](images/balanza.png) · [Conductividad](images/conductividad.png)

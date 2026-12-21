@@ -1,4 +1,4 @@
-# Arquitectura · 0.6
+# Arquitectura · 0.7
 
 La entrada de Vite carga React y la hoja de estilos. La tabla se renderiza con HTML y CSS Grid. El esquema del elemento es SVG. La interfaz de navegación usa fragmentos de URL, por ejemplo `#ficha/26` y `#atlas/8`. La recarga solicita el mismo documento al servidor, incluso si el despliegue está en un subdirectorio.
 
@@ -44,7 +44,7 @@ Stage conecta los diagramas SVG y una escena WebGL 2 bajo demanda. Los cambios d
 
 Al sumar un módulo, mantener el cálculo puro y probado fuera de React, definir procedencia y límites antes de mostrar resultados y registrar la ruta solo al disponer de una función utilizable. Mantener las descargas grandes fuera del precache cuando se añadan bibliotecas de imágenes y modelos.
 
-## Laboratorio virtual · 0.6
+## Laboratorio virtual · 0.7
 
 `src/features/lab/Laboratory.tsx` carga por separado Prácticas, Lewis y Redes. Las rutas `#laboratorio`, `#lewis/943`, `#redes/CaF2` y `#laboratorio/sales/KCl` permiten pasar de un modelo de referencia a su explicación o a la práctica correspondiente. Los componentes y datos se incluyen en el núcleo offline. Las consultas a fuentes externas son opcionales.
 
@@ -55,6 +55,14 @@ Al sumar un módulo, mantener el cálculo puro y probado fuera de React, definir
 - `chemistry/lab/models.ts` resuelve el equilibrio de precipitación, el balance de componentes y la interpolación de conductividad. Las masas molares proceden del analizador de fórmulas de la aplicación. Las imágenes y el cuaderno usan las mismas funciones. `Explanation.tsx` desglosa las lecturas.
 - `Curve.tsx` convierte coordenadas de pantalla en unidades del eje mediante la matriz inversa del SVG. `SolutionBench.tsx` convierte el desplazamiento en cambios de volumen, avance, temperatura o separación. Tanto el gesto como los botones respetan paso y dominio. La curva de conductividad se reutiliza al cambiar el área y la separación. Los instrumentos no mantienen un bucle de animación.
 - Las rutas admiten opciones iniciales, por ejemplo `#laboratorio/precipitacion/NaBr`, `#laboratorio/masa/abierto` y `#laboratorio/conductividad/KCl-1` (0,1 mol/kg). Una opción de ruta desconocida abre la predeterminada. En una copia JSON se rechaza una opción incompatible.
+
+### Reacciones, cinética y equilibrio · 0.7
+
+- `chemistry/lab/reactions.ts` calcula las entalpías, el calor del baño, la concentración y la velocidad, la recta de Arrhenius, el modelo reversible y la especiación del gas. Los cálculos usan las condiciones sin redondear. `reactionPractices.ts` prepara textos, lecturas, unidades y referencias para los siete objetivos. Todos los modelos son deterministas.
+- `conditions.ts` define las nuevas prácticas y separa los intervalos permitidos de los dos índices de Arrhenius. Los datos de HI se mantienen en orden de temperatura creciente. Su posición forma parte de las lecturas guardadas. El cuaderno v3 conserva los índices. Ambas exportaciones CSV los traducen a kelvin.
+- `reactionPlots.ts` comparte las funciones de muestreo con `ReactionGraph.tsx` y la exportación. Se incluyen los extremos de los ejes, el agotamiento de orden cero, las vidas medias y los datos de HI cuando corresponden. El CSV incorpora el punto actual. El trazado en pantalla se reutiliza cuando solo cambia la abscisa y se superponen los marcadores exactos. Las curvas de catálisis y equilibrio concentran muestras al principio.
+- `ReactionBench.tsx` transforma el gesto al sistema local del SVG con la matriz inversa y retiene el eje hasta soltar o cancelar. Las 50 partículas de la cámara se actualizan por grupos discretos. Los controles del teclado usan el mismo redondeo que el tacto. El reloj de `Experiments.tsx` funciona solo en las prácticas con una escala temporal justificada.
+- `ReactionLearning.tsx` aplica condiciones predefinidas y desarrolla cada cálculo. Invertir una reacción conserva la variante y las tres cantidades. Pasar entre catálisis y equilibrio conserva la temperatura. Los controles de Le Châtelier se comparan siempre con una referencia común. Las rutas aceptan variantes como `#laboratorio/endotermicas/amoniaco` y `#laboratorio/velocidad/ciclobutano`.
 
 ### Instrumentos térmicos · 0.6
 

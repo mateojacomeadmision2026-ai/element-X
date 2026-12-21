@@ -69,6 +69,19 @@ export default function Guide() {
         termómetro de la muestra para cambiar el sentido del flujo de calor.
       </p>
       <p>
+        Compara las reacciones <a href="#laboratorio/exotermicas">exotérmicas</a> y{' '}
+        <a href="#laboratorio/endotermicas">endotérmicas</a> con Invertir reacción. En{' '}
+        <a href="#laboratorio/velocidad">Velocidad</a> usa el reloj y pulsa Tres órdenes para comparar
+        las curvas. En <a href="#laboratorio/activacion">Arrhenius</a> elige dos datos para ajustar la
+        pendiente.
+      </p>
+      <p>
+        Prueba las dos rutas de <a href="#laboratorio/catalizadores">Catálisis</a>, compara los flujos de{' '}
+        <a href="#laboratorio/equilibrio">Equilibrio químico</a> y comprime el gas en{' '}
+        <a href="#laboratorio/lechatelier">Le Châtelier</a>. Estas prácticas permiten descargar los
+        puntos de la gráfica elegida.
+      </p>
+      <p>
         En <a href="#lewis">Lewis y resonancia</a>, prueba NO3- o CO3^2- y avanza hasta el paso 7.
         Compara los dibujos con el híbrido. Para estudiar sales, abre <a href="#redes">Redes iónicas</a>{' '}
         y selecciona el entorno de cada ion.
