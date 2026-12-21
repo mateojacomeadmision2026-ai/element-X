@@ -82,6 +82,18 @@ export default function Guide() {
         puntos de la gráfica elegida.
       </p>
       <p>
+        En <a href="#laboratorio/redox">Redox</a> sigue la transferencia de electrones. Pulsa Ver pila
+        para abrir el mismo par en <a href="#laboratorio/pilas">Pilas</a>. En{' '}
+        <a href="#laboratorio/difusion">Difusión</a> mueve la sonda y en{' '}
+        <a href="#laboratorio/osmosis">Ósmosis</a> compensa la presión.
+      </p>
+      <p>
+        Compara las leyes de <a href="#laboratorio/boyle">Boyle</a>,{' '}
+        <a href="#laboratorio/charles">Charles</a>, <a href="#laboratorio/gaylussac">Gay-Lussac</a> y{' '}
+        <a href="#laboratorio/avogadro">Avogadro</a>. Los botones Mitad y Doble se refieren al mismo
+        estado inicial.
+      </p>
+      <p>
         En <a href="#lewis">Lewis y resonancia</a>, prueba NO3- o CO3^2- y avanza hasta el paso 7.
         Compara los dibujos con el híbrido. Para estudiar sales, abre <a href="#redes">Redes iónicas</a>{' '}
         y selecciona el entorno de cada ion.

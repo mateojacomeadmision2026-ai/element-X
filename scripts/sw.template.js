@@ -23,6 +23,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET' || !request.url.startsWith(base)) return
+  // Las rutas de la app usan fragmentos. Deja al servidor las demás navegaciones, incluido el inicio de sesión.
+  if (request.mode === 'navigate') {
+    const path = new URL(request.url).pathname
+    if (path !== new URL(base).pathname && path !== new URL('index.html', base).pathname) return
+  }
   event.respondWith(
     (async () => {
       const cache = await caches.open(name)

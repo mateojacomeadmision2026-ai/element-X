@@ -1,4 +1,4 @@
-# Arquitectura · 0.7
+# Arquitectura · 0.8
 
 La entrada de Vite carga React y la hoja de estilos. La tabla se renderiza con HTML y CSS Grid. El esquema del elemento es SVG. La interfaz de navegación usa fragmentos de URL, por ejemplo `#ficha/26` y `#atlas/8`. La recarga solicita el mismo documento al servidor, incluso si el despliegue está en un subdirectorio.
 
@@ -44,7 +44,7 @@ Stage conecta los diagramas SVG y una escena WebGL 2 bajo demanda. Los cambios d
 
 Al sumar un módulo, mantener el cálculo puro y probado fuera de React, definir procedencia y límites antes de mostrar resultados y registrar la ruta solo al disponer de una función utilizable. Mantener las descargas grandes fuera del precache cuando se añadan bibliotecas de imágenes y modelos.
 
-## Laboratorio virtual · 0.7
+## Laboratorio virtual · 0.8
 
 `src/features/lab/Laboratory.tsx` carga por separado Prácticas, Lewis y Redes. Las rutas `#laboratorio`, `#lewis/943`, `#redes/CaF2` y `#laboratorio/sales/KCl` permiten pasar de un modelo de referencia a su explicación o a la práctica correspondiente. Los componentes y datos se incluyen en el núcleo offline. Las consultas a fuentes externas son opcionales.
 
@@ -55,6 +55,14 @@ Al sumar un módulo, mantener el cálculo puro y probado fuera de React, definir
 - `chemistry/lab/models.ts` resuelve el equilibrio de precipitación, el balance de componentes y la interpolación de conductividad. Las masas molares proceden del analizador de fórmulas de la aplicación. Las imágenes y el cuaderno usan las mismas funciones. `Explanation.tsx` desglosa las lecturas.
 - `Curve.tsx` convierte coordenadas de pantalla en unidades del eje mediante la matriz inversa del SVG. `SolutionBench.tsx` convierte el desplazamiento en cambios de volumen, avance, temperatura o separación. Tanto el gesto como los botones respetan paso y dominio. La curva de conductividad se reutiliza al cambiar el área y la separación. Los instrumentos no mantienen un bucle de animación.
 - Las rutas admiten opciones iniciales, por ejemplo `#laboratorio/precipitacion/NaBr`, `#laboratorio/masa/abierto` y `#laboratorio/conductividad/KCl-1` (0,1 mol/kg). Una opción de ruta desconocida abre la predeterminada. En una copia JSON se rechaza una opción incompatible.
+
+### Electroquímica, transporte y gases · 0.8
+
+- `chemistry/lab/physical.ts` separa los balances de oxidación y reducción de la termodinámica de las pilas. Ambos comparten el par metálico, los coeficientes y las masas de la tabla del proyecto. El mismo módulo calcula la banda de difusión, la presión osmótica y los estados del gas. El valor de R es común al montaje de gas ideal anterior y a las cuatro leyes.
+- `physicalPractices.ts` declara objetivos, preguntas, condiciones iniciales, lecturas y curvas. `reactionPlots.ts` y `ReactionGraph.tsx` admiten las quince prácticas de las entregas 0.7 y 0.8. Se concentra el muestreo al principio en difusión y al final en pilas. Los cruces de presión y máximos locales de concentración se añaden al muestreo si están dentro de la escala.
+- `PhysicalBench.tsx` comparte materiales, visores digitales y controles SVG con los montajes anteriores. La posición de cada gesto se convierte a unidades de pantalla locales. Solo difusión incorpora un reloj en este grupo. `PhysicalLearning.tsx` incluye las comparaciones y pasos de cálculo. La sonda observa el perfil en una posición, mientras que la gráfica inferior muestra cómo evoluciona esa lectura en el tiempo.
+- El perfil v3 identifica de forma independiente las ocho prácticas mediante `conditions.ts`. Los accesos directos admiten opciones como `#laboratorio/pilas/ZnAg` o `#laboratorio/difusion/oxigeno`. La versión de Configuración procede de `package.json`.
+- La PWA reserva la navegación almacenada al índice y la raíz de su ámbito. Las demás navegaciones, incluidas las del proveedor de acceso, llegan al servidor. La caché y los datos locales se aíslan por origen.
 
 ### Reacciones, cinética y equilibrio · 0.7
 

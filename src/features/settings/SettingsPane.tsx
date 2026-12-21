@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { version } from '../../../package.json'
 import { download, validate, defaults, type Store } from '../../storage/profile'
 export default function SettingsPane({
   store,
@@ -85,6 +86,7 @@ export default function SettingsPane({
       </div>
       <p role="status">{notice}</p>
       <h3>Acceso sin conexión</h3>
+      <p>ELEMENT X · Versión {version}</p>
       <p>
         {cached
           ? 'La aplicación y la base química se guardaron en este navegador.'

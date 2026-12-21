@@ -4,7 +4,7 @@ import {
   controls,
   optionsFor,
   titles,
-  type ReactionKind,
+  type ChartKind,
   type Conditions,
 } from '../../chemistry/lab/conditions'
 import { reactionPlots, reactionPoints } from '../../chemistry/lab/reactionPlots'
@@ -12,7 +12,7 @@ import { fmt } from '../../chemistry/lab/reactionPractices'
 import { kinetics, observations } from '../../chemistry/lab/reactions'
 import { download } from '../../storage/profile'
 
-type Props = { kind: ReactionKind; p: Conditions; mark?: number; change: (value: number) => void }
+type Props = { kind: ChartKind; p: Conditions; mark?: number; change: (value: number) => void }
 const csvNumber = (value: number) => Number(value.toPrecision(10)).toString().replace('.', ',')
 const axisNumber = (value: number) =>
   Math.abs(value) < 1e-10 ? '0' : fmt(value, Math.abs(value) < 1 ? 4 : 2)
@@ -30,7 +30,9 @@ export default function ReactionGraph({ kind, p, mark, change }: Props) {
     if (kind === 'activacion') values.push(...observations.map((o) => o.k))
     const top = Math.max(...values),
       bottom = Math.min(...values)
-    const temp = mode === 1 && (kind === 'exotermicas' || kind === 'endotermicas')
+    const temp =
+      (kind === 'pilas' && mode === 0) ||
+      (mode === 1 && (kind === 'exotermicas' || kind === 'endotermicas'))
     const lo = temp ? bottom - (top - bottom) * 0.08 : Math.min(0, bottom * 1.05)
     const hi = temp ? top + (top - bottom) * 0.08 : Math.max(1e-6, top * 1.05)
     const px = (v: number) => 74 + ((v - min) / (max - min)) * 394
@@ -143,10 +145,14 @@ export default function ReactionGraph({ kind, p, mark, change }: Props) {
             <g key={i}>
               <path d={'M74 ' + py(v) + 'h394'} stroke="currentColor" opacity=".22" />
               <text x="67" textAnchor="end" y={py(v) + 4}>
-                {hi - lo < 0.1 && lo > 0 ? fmt(v, 3) : axisNumber(v)}
+                {kind === 'pilas' && !mode
+                  ? fmt(v, 4)
+                  : hi - lo < 0.1 && lo > 0
+                    ? fmt(v, 3)
+                    : axisNumber(v)}
               </text>
               <text x={px(t)} y="169" textAnchor="middle">
-                {fmt(t, 2)}
+                {fmt(t, kind === 'avogadro' ? 4 : 2)}
               </text>
             </g>
           )
@@ -241,9 +247,15 @@ export default function ReactionGraph({ kind, p, mark, change }: Props) {
           ? 'Concentraciones de A en mol/L al mismo tiempo. La vertical discontinua indica la vida media del orden seleccionado.'
           : interval
             ? 'La franja marca el intervalo de medida y la vertical discontinua, la vida media.'
-            : kind === 'catalizadores' && mark !== undefined && mark <= max
-              ? 'La vertical discontinua señala el 95 % del cambio en la ruta activa.'
-              : ''}
+            : kind === 'difusion' && mark !== undefined && mark <= max
+              ? 'La vertical discontinua indica cuándo se duplica σ.'
+              : kind === 'osmosis' && mark !== undefined && mark <= max
+                ? 'La vertical discontinua marca la concentración de equilibrio.'
+                : ['boyle', 'charles', 'gaylussac', 'avogadro'].includes(kind)
+                  ? 'La vertical discontinua señala el estado de referencia.'
+                  : kind === 'catalizadores' && mark !== undefined && mark <= max
+                    ? 'La vertical discontinua señala el 95 % del cambio en la ruta activa.'
+                    : ''}
       </small>
     </div>
   )

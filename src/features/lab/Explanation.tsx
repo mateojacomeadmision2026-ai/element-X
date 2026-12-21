@@ -1,10 +1,12 @@
-import { isReaction } from '../../chemistry/lab/conditions'
+import { PhysicalExplanation } from './PhysicalLearning'
+import { isPhysical, isReaction } from '../../chemistry/lab/conditions'
 import { ReactionExplanation } from './ReactionLearning'
 import { phaseChange, heating, calorimetry, water, limits, stages } from '../../chemistry/lab/thermal'
 import { precipitation, conductivity, massBalance, silverVolume } from '../../chemistry/lab/models'
 import { display, smallAmount, type Conditions, type Experiment } from '../../chemistry/lab/experiments'
 
 export function Explanation({ kind, p }: { kind: Experiment; p: Conditions }) {
+  if (isPhysical(kind)) return <PhysicalExplanation kind={kind} p={p} />
   if (isReaction(kind)) return <ReactionExplanation kind={kind} p={p} />
   if (kind === 'estados') {
     const t = phaseChange(p)

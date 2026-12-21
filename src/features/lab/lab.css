@@ -1012,3 +1012,8 @@ dialog.wide:has(.xLab) {
     font-size: 0.82rem;
   }
 }
+.rxTable tr[aria-current='step'] {
+  color: var(--link);
+  background: var(--tint);
+  font-weight: 600;
+}

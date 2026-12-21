@@ -16,7 +16,7 @@ type Props = { kind: ReactionKind; p: Conditions; change: (axis: 'x' | 'y' | 'z'
 const aqua = '#6cf6dc',
   gold = '#ffbe72',
   blue = '#81c8ff'
-const Materials = memo(function Materials() {
+export const Materials = memo(function Materials() {
   return (
     <defs>
       {Object.entries({
@@ -46,7 +46,7 @@ const Materials = memo(function Materials() {
     </defs>
   )
 })
-function Meter({
+export function Meter({
   x,
   y,
   label,
@@ -85,7 +85,7 @@ function Meter({
     </g>
   )
 }
-function Handle({ x, y, horizontal = false }: { x: number; y: number; horizontal?: boolean }) {
+export function Handle({ x, y, horizontal = false }: { x: number; y: number; horizontal?: boolean }) {
   return (
     <g transform={'translate(' + x + ' ' + y + ') rotate(' + (horizontal ? 90 : 0) + ')'}>
       <rect

@@ -1174,3 +1174,156 @@ test('Reacciones · siete prácticas sin conexión, rotación y persistencia', a
   await expect(page.getByLabel('Ruta activa', { exact: true })).toHaveValue('sin')
   await context.setOffline(false)
 })
+
+test('Redox · balance, proporción exacta y transferencia a la pila', async ({ page }) => {
+  await page.goto('./#laboratorio/redox')
+  const data = page.locator('.xNumbers b')
+  await expect(data).toHaveText(['10 mmol', '5 mmol', '7 mmol', '317,73 mg', '964,85 C'])
+  await page.getByLabel('Par redox', { exact: true }).selectOption('CuAg')
+  await button(page, 'Proporción exacta').click()
+  await button(page, 'Completar').click()
+  await expect(data.nth(0)).toHaveText('16 mmol')
+  await expect(data.nth(1)).toHaveText('0 mmol')
+  await expect(data.nth(2)).toHaveText('0 mmol')
+  await button(page, 'Masas').click()
+  await expect(page.locator('.rxChart polyline')).toHaveCount(2)
+  await page.locator('.xInfo summary').click()
+  await expect(page.locator('.xInfo')).toContainText('2 Ag⁺(ac) + 2 e⁻ → 2 Ag(s)')
+  await button(page, 'Dos').click()
+  await expect(page.locator('.xQuiz [role=status]')).toContainText('Correcto')
+  await button(page, 'Ver pila').click()
+  await expect(page.getByLabel('Par redox', { exact: true })).toHaveValue('CuAg')
+  await expect(data.first()).toHaveText('0,4626 V')
+})
+
+test('Nernst · dilución de cada semicelda, voltaje y CSV', async ({ page }) => {
+  const search = page.getByRole('textbox')
+  await search.fill('Nernst')
+  await search.press('Enter')
+  const data = page.locator('.xNumbers b')
+  await expect(data.first()).toHaveText('1,0988 V')
+  await button(page, 'Diluir cátodo').click()
+  await expect(data.first()).toHaveText('1,0396 V')
+  await expect(page.locator('.xReading')).toContainText('Q > 1')
+  await button(page, 'Diluir ánodo').click()
+  await expect(data.first()).toHaveText('1,158 V')
+  await button(page, 'Estado estándar').click()
+  await button(page, 'Al 50 %').click()
+  await expect(data.nth(2)).toHaveText('3')
+  await button(page, 'Iones').click()
+  const [file] = await Promise.all([
+    page.waitForEvent('download'),
+    button(page, 'Descargar curva CSV').click(),
+  ])
+  expect(await readFile(await file.path(), 'utf8')).toContain('"50";"1500";"500"')
+  await button(page, 'Ver redox').click()
+  await expect(page.getByLabel('Práctica', { exact: true })).toHaveValue('redox')
+})
+
+test('Difusión · reloj, máximo y posición de sonda', async ({ page }) => {
+  await page.goto('./#laboratorio/difusion')
+  const data = page.locator('.xNumbers b')
+  await expect(data.nth(4)).toHaveText('670 µm²/s')
+  await button(page, 'Sonda al centro').click()
+  await expect(data.first()).toHaveText('0,57639 mmol/L')
+  await button(page, 'Duplicar σ').click()
+  await expect(page.locator('#param-x')).toHaveValue('89.6')
+  await button(page, 'Anchura').click()
+  await button(page, 'Iniciar').click()
+  await expect
+    .poll(async () => Number(await page.locator('#param-x').inputValue()))
+    .toBeGreaterThan(89.6)
+  await button(page, 'Anotar').click()
+  await expect(button(page, 'Iniciar')).toBeVisible()
+  await page.getByLabel('Soluto en agua', { exact: true }).selectOption('hemoglobina')
+  await page.locator('#param-y').press('End')
+  await expect(button(page, 'Duplicar σ')).toBeDisabled()
+  await button(page, 'Recuperar lectura 1').click()
+  await expect(data.nth(4)).toHaveText('670 µm²/s')
+})
+
+test('Ósmosis · sentido del agua, compensación y disociación ideal', async ({ page }) => {
+  await page.goto('./#laboratorio/osmosis')
+  const data = page.locator('.xNumbers b')
+  await expect(data.first()).toHaveText('124,72 kPa')
+  await button(page, 'Compensar').click()
+  await expect(page.locator('.xReading')).toContainText('Sin flujo neto')
+  await button(page, 'Superar π').click()
+  await expect(page.locator('.xReading')).toContainText('Ósmosis inversa')
+  await page.getByLabel('Soluto', { exact: true }).selectOption('calcio')
+  await expect(data.first()).toHaveText('374,15 kPa')
+  await expect(page.locator('.xReading')).toContainText('Ósmosis directa')
+  await button(page, 'Diferencia').click()
+  await expect(page.locator('.rxChart polyline')).toHaveCount(1)
+  await button(page, 'Agua pura').click()
+  await expect(data.first()).toHaveText('0 kPa')
+})
+
+test('Leyes de los gases · comparación de tres estados y conservación del cociente o producto', async ({
+  page,
+}) => {
+  for (const [kind, index, atHalf, atDouble] of [
+    ['boyle', 0, '249,43 kPa', '62,36 kPa'],
+    ['charles', 1, '2,494 L', '9,977 L'],
+    ['gaylussac', 0, '62,36 kPa', '249,43 kPa'],
+    ['avogadro', 1, '2,494 L', '9,977 L'],
+  ] as const) {
+    await page.goto('./#laboratorio/' + kind)
+    await expect(page.getByLabel('Práctica', { exact: true })).toHaveValue(kind)
+    const values = page.locator('.xNumbers b')
+    const fixed = await values.last().innerText()
+    await button(page, 'Mitad').click()
+    await expect(values.nth(index)).toHaveText(atHalf)
+    await button(page, 'Doble').click()
+    await expect(values.nth(index)).toHaveText(atDouble)
+    await expect(values.last()).toHaveText(fixed)
+    await button(page, 'Proporciones').click()
+    await expect(page.locator('.rxChart polyline')).toHaveCount(2)
+    await page.locator('.xInfo summary').click()
+    await expect(page.locator('.rxTable tbody tr')).toHaveCount(3)
+    await expect(page.locator('.rxTable [aria-current="step"]')).toHaveCount(1)
+  }
+})
+
+test('Laboratorio 0.8 · ocho prácticas sin red, rotación y cuaderno', async ({ page, context }) => {
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  await context.setOffline(true)
+  await page.reload()
+  for (const [i, id] of [
+    'redox/FeCu',
+    'pilas/ZnAg',
+    'difusion/oxigeno',
+    'osmosis/sal',
+    'boyle',
+    'charles',
+    'gaylussac',
+    'avogadro',
+  ].entries()) {
+    await page.goto('./#laboratorio/' + id)
+    await expect(page.getByLabel('Práctica', { exact: true })).toHaveValue(id.split('/')[0])
+    await expect(page.locator('.phScene')).toBeVisible()
+    await button(page, i ? 'Anotar · ' + i : 'Anotar').click()
+    await page.locator('.xInfo summary').click()
+    for (const [width, height] of [
+      [320, 568],
+      [390, 844],
+      [820, 1180],
+      [1180, 820],
+    ]) {
+      await page.setViewportSize({ width, height })
+      expect(
+        await page.locator('dialog').evaluate((d) => d.scrollWidth - d.clientWidth),
+        id + ' ' + width,
+      ).toBeLessThanOrEqual(1)
+    }
+  }
+  await page.reload()
+  await button(page, 'Recuperar lectura 2').click()
+  await expect(page.getByLabel('Par redox', { exact: true })).toHaveValue('ZnAg')
+  await button(page, 'Recuperar lectura 4').click()
+  await expect(page.getByLabel('Soluto', { exact: true })).toHaveValue('sal')
+  await button(page, 'Recuperar lectura 8').click()
+  await expect(page.getByLabel('Práctica', { exact: true })).toHaveValue('avogadro')
+  await context.setOffline(false)
+})

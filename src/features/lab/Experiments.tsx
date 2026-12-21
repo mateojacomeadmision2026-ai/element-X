@@ -1,7 +1,10 @@
+import { PhysicalActions, PhysicalHints } from './PhysicalLearning'
+import { couple } from '../../chemistry/lab/physical'
 import { ReactionActions, ReactionHints } from './ReactionLearning'
 import ReactionGraph from './ReactionGraph'
 import { observations, reactionHeat } from '../../chemistry/lab/reactions'
 import {
+  isPhysical,
   isReaction,
   notebookLimit,
   optionsFor,
@@ -212,7 +215,8 @@ export default function Experiments({
   const start = useRef<HTMLDivElement>(null)
   const [running, run] = useState(false)
   const [rate, setRate] = useState(10)
-  const kineticClock = kind === 'velocidad' || kind === 'catalizadores' || kind === 'equilibrio'
+  const kineticClock =
+    kind === 'difusion' || kind === 'velocidad' || kind === 'catalizadores' || kind === 'equilibrio'
   const timed = kineticClock || kind === 'estados' || kind === 'calentamiento'
   const duration = kineticClock
     ? experiments[kind].controls[0].max
@@ -279,14 +283,28 @@ export default function Experiments({
   const next =
     kind === 'titulacion' || kind === 'precipitacion'
       ? 1
-      : kind === 'gases'
-        ? -1
-        : kind === 'conductividad'
-          ? 5
-          : 10
+      : kind === 'avogadro'
+        ? 0.05
+        : kind === 'boyle'
+          ? 0.5
+          : kind === 'charles' || kind === 'gaylussac'
+            ? 25
+            : kind === 'gases'
+              ? -1
+              : kind === 'conductividad'
+                ? 5
+                : 10
   const unit = setup.controls[0].unit
   const atLimit = kind === 'gases' ? p.x === setup.controls[0].min : p.x === setup.controls[0].max
   const labels: Record<Experiment, string> = {
+    redox: p.x === 100 ? 'Al inicio' : 'Completar',
+    pilas: p.x === 0 ? 'Al 50 %' : 'Al inicio',
+    difusion: 'Duplicar σ',
+    osmosis: 'A 50 mmol/L',
+    boyle: 'A 4 L',
+    charles: 'A 300 K',
+    gaylussac: 'A 300 K',
+    avogadro: 'A 0,2 mol',
     exotermicas: p.x === 100 ? 'Al inicio' : 'Completar',
     endotermicas: p.x === 100 ? 'Al inicio' : 'Completar',
     velocidad: 'Vida media',
@@ -306,6 +324,13 @@ export default function Experiments({
     conductividad: 'A 25 °C',
   }
   const shortcuts: Partial<Record<Experiment, number>> = {
+    redox: p.x === 100 ? 0 : 100,
+    pilas: p.x === 0 ? 50 : 0,
+    osmosis: 50,
+    boyle: 4,
+    charles: 300,
+    gaylussac: 300,
+    avogadro: 0.2,
     exotermicas: p.x === 100 ? 0 : 100,
     endotermicas: p.x === 100 ? 0 : 100,
     activacion: 645,
@@ -478,6 +503,18 @@ export default function Experiments({
           ))}
         </div>
       )}
+      {isPhysical(kind) && (
+        <PhysicalActions
+          kind={kind}
+          p={p}
+          apply={(id, next) => {
+            run(false)
+            set(id)
+            update(next)
+            pick(-1)
+          }}
+        />
+      )}
       {isReaction(kind) && (
         <ReactionActions
           kind={kind}
@@ -499,7 +536,7 @@ export default function Experiments({
         ))}
       </div>
       <div className="xLearn">
-        {isReaction(kind) ? (
+        {isPhysical(kind) || isReaction(kind) ? (
           <ReactionGraph key={kind} kind={kind} p={p} mark={r.mark} change={(v) => change('x', v)} />
         ) : (
           <Curve key={kind} kind={kind} p={p} reading={r} change={(v) => change('x', v)} />
@@ -508,14 +545,17 @@ export default function Experiments({
           <h3>Objetivo</h3>
           <p>{setup.target}</p>
           <div className="lEquation">
-            {kind === 'exotermicas' || kind === 'endotermicas'
-              ? reactionHeat(kind, p).equation
-              : kind === 'velocidad'
-                ? (p.variant === 'ciclobutano' ? 'C₄H₈(g) → 2 C₂H₄(g)' : 'A → B') +
-                  '   ·   ' +
-                  setup.equation
-                : setup.equation}
+            {kind === 'redox' || kind === 'pilas'
+              ? couple(p.variant).equation
+              : kind === 'exotermicas' || kind === 'endotermicas'
+                ? reactionHeat(kind, p).equation
+                : kind === 'velocidad'
+                  ? (p.variant === 'ciclobutano' ? 'C₄H₈(g) → 2 C₂H₄(g)' : 'A → B') +
+                    '   ·   ' +
+                    setup.equation
+                  : setup.equation}
           </div>
+          {isPhysical(kind) && <PhysicalHints kind={kind} p={p} />}
           {isReaction(kind) && <ReactionHints kind={kind} p={p} />}
           {kind === 'estados' && (
             <small>

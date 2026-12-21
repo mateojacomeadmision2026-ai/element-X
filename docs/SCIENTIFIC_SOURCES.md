@@ -1,4 +1,4 @@
-# Registro científico · datos base y suplementos hasta 0.7
+# Registro científico · datos base y suplementos hasta 0.8
 
 La tabla local de `src/data/elements.json` se regenera con `python3 scripts/elements.py DIRECTORIO`. El importador usa la biblioteca estándar de Python 3.11 o posterior. No se necesitan Python ni conexión para utilizar la app compilada.
 
@@ -189,6 +189,58 @@ Se fija una fracción másica de ácido de 0,05. El resto de la disolución inic
 | 50 | 1,61 | 2123,43 | 19180,9 | 157670 |
 
 Interpolación lineal independiente por columna, sin extrapolar ni interpolar entre molalidades. Para KCl de 1 mol/kg a 18 °C se interpola el soluto entre 15 y 20 °C y se usa el agua tabulada a 18 °C. Para placas paralelas ideales con d en cm y A en cm², K = d/A en cm⁻¹, G = κ/K en µS y R = 10⁶/G en Ω. Se ignoran polarización y efectos de borde. La gráfica y el conductímetro convierten κ a mS/cm para muestras con KCl. El panel de resultados y los ejes del CSV conservan µS/cm. No hay compensación automática a 25 °C.
+
+## Electroquímica, transporte y gases · 0.8
+
+Ver [cálculos](../src/chemistry/lab/physical.ts), [prácticas y gráficas](../src/chemistry/lab/physicalPractices.ts) y [pruebas](../src/tests/physical.test.ts). Cada práctica representa un sistema idealizado. Las cifras que se muestran para comprobar las operaciones pueden tener más decimales que los datos originales.
+
+### Redox y pilas galvánicas
+
+Fuentes de OpenStax Chemistry 2e en [§17.1, oxidación y reducción](https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry), [§17.2, pilas galvánicas](https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells), [§17.3, potenciales](https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials), [§17.4, Nernst](https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium) y [apéndice L](https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials). Se adopta la misma tabla para todos los potenciales de reducción a 25 °C.
+
+| Par metal/ion | E° de reducción, V | Cambio del número de oxidación al reducir |
+| --- | ---: | --- |
+| Zn²⁺/Zn | −0,7618 | +2 a 0 |
+| Fe²⁺/Fe | −0,447 | +2 a 0 |
+| Cu²⁺/Cu | +0,337 | +2 a 0 |
+| Ag⁺/Ag | +0,7996 | +1 a 0 |
+
+Se modelan Zn/Cu, Fe/Cu, Cu/Ag y Zn/Ag. El donante A pierde dos electrones. Si el aceptor C tiene carga z positiva, hacen falta ν = 2/z iones por cada átomo de A. La reacción ajustada es A + ν Cᶻ⁺ → A²⁺ + ν C. El avance máximo en mmol es el menor entre los mmol de A y los mmol iniciales del ion aceptor divididos por ν. La carga transferida es 2 F ξ con ξ en mol y F = 96 485 C/mol. Los cambios de masa se obtienen de las masas molares de la tabla de la aplicación. No se incluye pasivación, reactividad con el disolvente ni complejación.
+
+Para la pila, cada compartimento mantiene 1 L. Se fija una fracción de consumo f de 0 a 0,99, con electrodos suficientes. Si las concentraciones iniciales son a y c, quedan a + fc/ν de A²⁺ y c(1 − f) de Cᶻ⁺, en las mismas unidades. La concentración en mol/L dividida por 1 mol/L aproxima la actividad. Los metales puros tienen actividad unidad. Q = a(A²⁺) / a(Cᶻ⁺)^ν. Se calcula E° como potencial de reducción catódico menos anódico. El de Zn/Cu resulta 1,0988 V.
+
+Se emplea E = E° − RT ln Q / (2F) y ΔᵣG = −2FE a 298,15 K. Para cada estado se muestra el potencial de circuito abierto. Las flechas representan el sentido durante la descarga. Se omiten potencial de unión, corrientes, resistencia interna, cinética y desviaciones de idealidad. La concentración de los iones puede exceder el régimen diluido y los valores son educativos.
+
+### Difusión
+
+[OpenStax College Physics 2e §12.7, tabla 12.2](https://openstax.org/books/college-physics-2e/pages/12-7-molecular-transport-phenomena-diffusion-osmosis-and-related-processes) da coeficientes representativos en agua a 20 °C y 1 atm.
+
+| Sustancia | D en m²/s | D en µm²/s |
+| --- | ---: | ---: |
+| Glucosa | 6,7 × 10⁻¹⁰ | 670 |
+| Oxígeno | 1,0 × 10⁻⁹ | 1000 |
+| Hemoglobina | 6,9 × 10⁻¹¹ | 69 |
+
+Para difusión libre en un eje con D constante, ∂c/∂t = D ∂²c/∂s². Se elige una banda inicial gaussiana, máximo c₀ = 1 mmol/L y desviación σ₀. La solución tiene σ² = σ₀² + 2Dt y c(s,t) = c₀ σ₀ exp[−s²/(2σ²)] / σ. Su integral es c₀ σ₀ √(2π). El desplazamiento cuadrático medio en un eje es 2Dt. Duplicar σ requiere 3σ₀²/(2D). En una sonda alejada, el máximo después del inicio ocurre cuando σ = |s| si |s| > σ₀. Las pruebas verifican el área y la ecuación diferencial por diferencias finitas. Se omiten convección, paredes, reacciones y variación de D. La concentración de partida se eligió para comparar perfiles, sin suponer que corresponda a una muestra preparada.
+
+### Presión osmótica
+
+Según [OpenStax Chemistry 2e §11.4](https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties), π = i c RT. Se compara agua pura con una disolución. Se convierte de mmol/L a mol/L y se usa R = 8,314462618 L·kPa/(mol·K). Para sacarosa, NaCl y CaCl₂ se adoptan los límites ideales i = 1, 2 y 3. A 300 K y 50 mmol/L de sacarosa, π ≈ 124,72 kPa. La diferencia de presión aplicada se expresa respecto al lado del agua pura.
+
+El signo de π − ΔP distingue entrada o salida de agua en la disolución. Dentro de medio paso del manómetro, 0,005 kPa, se indica equilibrio a esa resolución. Las flechas no cuantifican una velocidad. La presión de compensación se redondea a 0,01 kPa. El soluto se conserva a un lado de la membrana ideal. Las interacciones en disoluciones reales pueden reducir el factor de van ’t Hoff.
+
+### Cuatro leyes de los gases
+
+Se aplica [OpenStax Chemistry 2e §9.2](https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law). Para PV = nRT las unidades son kPa absolutos, L, mol y K. R tiene el mismo valor que en ósmosis. Los estados se comparan por parejas con dos variables fijas. Los puntos de referencia se eligen para poder dividir y multiplicar la abscisa por dos sin salir de la escala.
+
+| Ley | Fijas | Referencia | Invariante |
+| --- | --- | --- | --- |
+| Boyle | n, T | 4 L | PV = nRT en J |
+| Charles | n, P | 300 K | V/T = nR/P en L/K |
+| Gay-Lussac | n, V | 300 K | P/T = nR/V en kPa/K |
+| Avogadro | P, T | 0,2 mol | V/n = RT/P en L/mol |
+
+El modelo compara estados ideales. Se ignoran condensación e interacciones moleculares. Los controles de los valores fijos definen otra familia de estados cuando se modifican.
 
 ## Termoquímica, cinética y equilibrio · 0.7
 

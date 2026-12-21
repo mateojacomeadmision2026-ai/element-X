@@ -1,6 +1,6 @@
-# Resultados de verificación · 0.7
+# Resultados de verificación · 0.8
 
-**456 pruebas unitarias y 108 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
+**500 pruebas unitarias y 126 ejecuciones de navegador superadas**, sin omisiones en la ronda final. Reproducción en [TESTING](TESTING.md).
 
 ## Entorno
 
@@ -9,8 +9,8 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 | Control | Evidencia |
 | --- | --- |
 | Compilación | TypeScript estricto y Vite completados. Artefacto estático con manifest, iconos y caché de versión. |
-| Motor y almacenamiento | Vitest, doce archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
-| Navegadores | 36 casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
+| Motor y almacenamiento | Vitest, trece archivos. Identidades y posiciones, configuraciones y excepciones, carga, iones, isótopos, números cuánticos, nulos, escalas, conversiones, fórmulas, masas, balance, validación del perfil. |
+| Navegadores | 42 casos en cada uno de los tres motores. Búsqueda, teclado y toque, fichas, temas, favoritos, filtros, representaciones, comparación y CSV, cálculo e historial, copias, visor, balanceador y almacenamiento bloqueado. |
 | Sin red | En cada motor, recarga en /element-x/ sin red, apertura de la ficha de Cu, cálculo de H₂O y en un segundo recorrido apertura de Orbitales con comparación, cambio de n y funcionamiento del worker sin haber cargado esos módulos antes de desconectar. |
 | Actualización | Prueba de la versión 0.1. En servidor estático local bajo /element-X/ se cambió el identificador del service worker en una copia de prueba. Se comprobó instalación en espera, activación tras cerrar la página, eliminación de la caché anterior y conservación del favorito O en Chromium. |
 | Gráficos | Chromium con SwiftShader. Se probó rotación comparando capturas, sustitución de isótopo, carga, perfiles, núcleo y diez cambios de elemento con un lienzo activo. La prueba en otros motores valida la alternativa 2D cuando WebGL no está disponible, como ocurrió en Firefox. |
@@ -22,6 +22,16 @@ Linux Debian 13 en la nube, Node 24.22.3 y npm 11.19.1. Playwright 1.66.1 con Ch
 Se comprobó selección táctil, apertura de la ficha y ausencia de desbordamiento horizontal exterior en 320 × 568, 375 × 667, 390 × 844, 430 × 932, 768 × 1024, 820 × 1180, 1180 × 820, 1024 × 1366, 1366 × 768, 1440 × 900 y 1920 × 1080.
 
 El flujo de Orbitales se comprobó también a 1180 × 820, 820 × 1180, 390 × 844 y 320 × 568. La prueba de rendimiento independiente ejecutó dos rondas de 16 elementos y dos rondas de 16 orbitales. Se verificó que al quedar en reposo no se generaran cuadros adicionales. La mejora posterior del giro usa un subconjunto de los vértices mientras se arrastra. La prueba de rendimiento comprueba la restauración de la geometría al terminar el gesto. Tras este último ajuste se repitieron los nueve recorridos que afectan a fichas, orbitales y WebGL, todos superados.
+
+## Comprobaciones de 0.8
+
+- `npm run check`, `npm test`, `npm run build` y `npm run e2e -- --reporter=line` completados. La suite de navegador duró 4,9 minutos. Se verificaron el formato de TypeScript, CSS y scripts con Prettier, los enlaces relativos y los 44 archivos del núcleo servidos localmente frente a los de producción.
+- Se añadieron 44 casos unitarios. Hay comprobaciones de los cuatro pares redox, electrones, cargas, masas y reactivo limitante, así como de los potenciales estándar, el signo de ΔᵣG y la respuesta al cambiar una actividad. Se comprueban la integral y la ecuación diferencial del perfil de difusión, los tres solutos de ósmosis, el umbral del manómetro y las cuatro invariantes de gas ideal. Un perfil con 50 lecturas de las 25 prácticas pasó por exportación e importación JSON y reprodujo los resultados.
+- Seis recorridos nuevos en cada uno de los tres motores. Se probaron los cambios entre redox y pilas, búsqueda por Nernst, exportación de las dos concentraciones, reloj y sonda, compensación de la presión, comparación de estados de los gases y funcionamiento en modo avión. Con el desglose molecular abierto se verificó la anchura del diálogo a 320 × 568, 390 × 844, 820 × 1180 y 1180 × 820.
+- Prueba táctil adicional en modo claro con WebKit y Chromium. Se tocó el centro de las ocho gráficas nuevas a 820 × 1180 y 1180 × 820. Las 32 lecturas se situaron en el punto medio del intervalo con una tolerancia del 1,5 % de la escala. Véanse también las dos rondas de 18 arrastres en [Rendimiento](PERFORMANCE.md).
+- En Chromium se sirvió la compilación 0.7 del sitio privado en un origen local bajo `/element-X/`. Se guardaron lecturas de conductividad y ciclobutano. Tras actualizar la caché y cerrar la pestaña, la 0.8 abrió la pila de Zn/Cu sin conexión. Se anotó el valor estándar y se recuperaron las tres lecturas. Esto comprueba una actualización dentro del mismo origen. El almacenamiento local de otro dominio permanece separado.
+- Se ajustó la escala gráfica del pistón para conservar las proporciones de volumen y se separó el control de presión de la etiqueta del osmómetro. La navegación almacenada queda limitada al índice de la aplicación para que las demás rutas del alojamiento puedan recibir solicitudes de acceso.
+- Se comprobó el estado de publicación privada de Sites con una cuenta autorizada. La vista de portal anterior mostraba una denegación de acceso en el iPad. Quedan por confirmar la apertura desde ese dispositivo, la instalación, el uso sin red con el proveedor de acceso y el rendimiento real en Safari.
 
 ## Comprobaciones de 0.7
 
@@ -86,6 +96,8 @@ En una secuencia táctil rápida, Chromium omitió en ocasiones el evento de cli
 - Se validó que una denegación del acceso a IndexedDB deja disponibles la tabla y la ficha y muestra un aviso de uso temporal.
 
 ## Capturas revisadas
+
+[Redox](images/redox.png) · [Pilas](images/pilas.png) · [Difusión](images/difusion.png) · [Ósmosis](images/osmosis.png) · [Charles](images/charles.png)
 
 [Baño](images/exotermicas.png) · [Velocidad](images/velocidad.png) · [Tres órdenes](images/ordenes.png) · [Catálisis](images/catalizadores.png) · [Le Châtelier](images/lechatelier.png)
 

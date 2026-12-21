@@ -29,6 +29,13 @@
 - La red se genera con fracciones exactas de arista y proyecta las coordenadas tridimensionales en Canvas 2D. Se evita abrir un contexto WebGL para un máximo de 388 sitios y se reutilizan dos imágenes de esfera. Se conserva el control por teclado además de los gestos.
 - El primer banco incluye cuatro prácticas que conectan escala molecular y lecturas. Los parámetros y los datos tabulados están disponibles sin conexión. El cuaderno requiere una acción explícita para anotar. Se amplía el perfil a versión 2 con migración de la versión 1 para que ir de una práctica a una red conserve las lecturas.
 
+## Entrega 0.8
+
+- Las cuatro leyes de los gases se separan por variable independiente, restricciones y lectura. Las comparaciones de mitad y doble se refieren al mismo punto, también al cambiar las dos variables fijas. El montaje general de gases de la 0.4 conserva sus entradas.
+- El límite de la práctica redox se calcula con ambos reactivos. La pila emplea el mismo par en semiceldas ideales a 25 °C y limita el avance al 99 % para poder calcular ln Q. Cada salto entre montajes abre las condiciones iniciales del destino.
+- Se elige la solución analítica de la difusión gaussiana para evitar integrar trayectorias de muchas moléculas en cada cuadro. La ósmosis representa presión y dirección de flujo. El modelo carece de coeficiente de permeabilidad para estimar un caudal.
+- Se separan el enlace privado persistente y la vista temporal del entorno. El sitio del propietario conserva su audiencia al actualizar el artefacto estático. El repositorio de desarrollo permanece en GitHub y el despliegue público sigue desactivado.
+
 ## Entrega 0.7
 
 - La inversión de la reacción cambia el signo de ΔᵣH° mientras conserva el avance impuesto. Se usa un baño ideal a 25 °C. Las prácticas de calor omiten el reloj porque los datos de formación no fijan velocidades.

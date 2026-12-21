@@ -1,6 +1,6 @@
-# ELEMENT X · Informe de entrega 0.7
+# ELEMENT X · Informe de entrega 0.8
 
-**Estado global [~]**. Séptima entrega funcional. El laboratorio pasa de diez a diecisiete prácticas. La aplicación completa sigue en desarrollo. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
+**Estado global [~]**. Octava entrega funcional. El laboratorio pasa de 17 a 25 prácticas. Se añade un sitio privado estable para el propietario. La aplicación completa sigue en desarrollo. Referencias de continuidad en [hoja de ruta](ROADMAP.md), [especificación v1](SPECIFICATION.md), [pendientes inmediatos](NEXT_STEPS.md), [decisiones](DECISIONS.md) y [límites](KNOWN_ISSUES.md).
 
 ## Matriz de trazabilidad
 
@@ -15,7 +15,7 @@
 | 4 · 8–9, 22 | [~] src/features/atomic-viewer y quantum-orbitals. Bohr, corte nuclear, transparencia, etiquetas para A ≤ 20, isótopos, iones, cuatro perfiles en el atlas, recuperación WebGL, modelos 2D y orbitales de H. | Medir en iPad A16, ampliar controles y captura de imagen. |
 | 5 · 10–11 | [~] src/chemistry/molecules y src/features/molecules. Grafo, VSEPR, biblioteca verificada, edición, copias, exportación y recorridos de Lewis. Cálculo de coordinación y densidad en src/chemistry/lab. | Ampliar deslocalización y estructuras cristalinas. |
 | 6 · 13 | [~] src/features/calculators. Masa molar, composición y balanceo con pasos, ejemplos e historial. | Otras 37 operaciones y nomenclatura. |
-| 7 · 12 | [~] 17 prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Ampliar hasta cubrir los 30 experimentos con sus objetivos individuales. |
+| 7 · 12 | [~] 25 prácticas en src/features/lab. Instrumentos, objetivos, modelos, gráficas, comprobación, repetición y cuaderno. | Ampliar hasta cubrir los 30 experimentos con sus objetivos individuales. |
 | 8 · 14 | [ ] Sin contenido de academia. | Definir y revisar la primera lección. |
 | 9 · 15–17 | [~] src/chemistry/properties.ts estima fases a presión fija. | Bioquímica, medicina, universo, historia y simulador de partículas. |
 | 10 · 19–21 | [~] Perfil v3 con preferencias, historial y cuaderno de prácticas. Migración de v1 y v2. | Tutor, desafíos, progreso académico y repaso espaciado. |
@@ -33,8 +33,27 @@
 - 90 descripciones de aspecto, 83 clasificaciones magnéticas y 63 entradas cristalográficas. 29 celdas cúbicas giratorias. 115 fotos de 82 elementos con enlaces de atribución.
 - 89 estructuras con identidad contrastada con PubChem. 81 conformaciones de PubChem3D y 8 modelos geométricos didácticos. Diez ejemplos VSEPR, cuatro representaciones 3D y tres diagramas 2D. El editor admite 13 símbolos y hasta 80 sitios.
 - 107 recorridos de nueve pasos para 102 combinaciones de composición y carga. 37 plantillas con cálculo de órdenes y 70 grafos con conectividad y órdenes dados. Once ejemplos de resonancia, cinco comparaciones entre convenciones de capa y seis redes cúbicas en cuatro familias.
-- 17 prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Se agrupan varios objetivos del laboratorio en una misma práctica. No se contabilizan como experimentos adicionales. La academia, su banco, las tarjetas y los juegos siguen pendientes.
-- 456 casos unitarios y 36 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
+- 25 prácticas con una pregunta cada una y hasta 50 lecturas guardadas. Se agrupan varios objetivos del laboratorio en una misma práctica. No se contabilizan como experimentos adicionales. La academia, su banco, las tarjetas y los juegos siguen pendientes.
+- 500 casos unitarios y 42 recorridos de navegador para tres motores. Ver [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [capturas](images/tabla.png).
+
+## Entrega 0.8
+
+- [x] 11–14 · [Boyle, Charles, Gay-Lussac y Avogadro](images/charles.png). Cuatro montajes con controles de referencia, comparación de razones y tabla de estados. Se conserva el montaje general de gas ideal.
+- [x] 16 · [Difusión molecular](images/difusion.png). Sonda, perfil de concentración, reloj, anchura de la banda y desplazamiento cuadrático medio. Tres solutos en agua.
+- [x] 17 · [Presión osmótica](images/osmosis.png). Tres solutos, membrana ideal, manómetro, compensación y ósmosis inversa.
+- [x] 28 · [Oxidación y reducción](images/redox.png). Cuatro pares metálicos, números de oxidación, semirreacciones, limitante, masas y carga transferida.
+- [x] 29 · [Pilas electroquímicas](images/pilas.png). Dos semiceldas, voltímetro, puente salino, potencial, energía libre y ajuste de Nernst para las concentraciones indicadas.
+- [x] Ocho preguntas, explicaciones, búsqueda directa y exportación de curvas. Las lecturas siguen en el perfil v3. Se verificó el cambio de la compilación 0.7 a la 0.8 en un origen local común.
+- [x] Acceso por un sitio privado independiente del portal temporal que rechazó la sesión en iPad. El alojamiento requiere la cuenta del propietario. El cambio de dominio exige exportar e importar los datos si estaban en otro origen.
+- [~] Siguen pendientes cinco montajes con objetivos propios en la sección 12. Los cálculos contienen [aproximaciones explícitas y referencias de OpenStax](SCIENTIFIC_SOURCES.md). [!] Queda pendiente la prueba física en Safari y la app instalada.
+
+### Archivos y mantenimiento
+
+Los modelos y las lecturas se encuentran en `src/chemistry/lab/physical.ts` y `physicalPractices.ts`. Se adaptan `conditions.ts`, `experiments.ts` y `reactionPlots.ts`. Los instrumentos y explicaciones se integran mediante `PhysicalBench.tsx`, `PhysicalLearning.tsx`, `Bench.tsx`, `Experiments.tsx`, `Explanation.tsx`, `ReactionBench.tsx`, `ReactionGraph.tsx` y `lab.css`. Se modifica el buscador, la guía, Configuración, la plantilla del service worker, la versión de npm y la documentación. Sin nuevas dependencias.
+
+Las verificaciones se conservan en `src/tests/physical.test.ts`, `e2e/app.spec.ts` y `scripts/profile-practices.mjs`. El núcleo ocupa 1,67 MB y las galerías opcionales 9,86 MB. Consultar [arquitectura](ARCHITECTURE.md), [resultados](TEST_RESULTS.md), [mediciones](PERFORMANCE.md) y [protocolo de iPad](TESTING.md).
+
+Usar Node 24, `npm ci` y `npm run dev` para desarrollo. `npm run build` genera la versión estática en `dist/`. Desde el sitio privado en Safari, elegir Compartir → Añadir a pantalla de inicio, iniciar con conexión y comprobar la versión en Configuración. El siguiente bloque propuesto comprende saturación, cambios de concentración, escala de pH, neutralización e indicadores.
 
 ## Entrega 0.7
 
@@ -93,4 +112,4 @@ El [registro científico](SCIENTIFIC_SOURCES.md) recoge los valores de OpenStax 
 
 ## Continuidad
 
-Código en la rama main del repositorio `mateojacomeadmision2026-ai/element-X`. El [README](../README.md) recoge ejecución, instalación en iPad y licencias. El manual [DEPLOYMENT](DEPLOYMENT.md) cubre la compilación y publicación. No hay URL pública verificada. La próxima revisión está detallada en [NEXT_STEPS](NEXT_STEPS.md).
+Código en la rama main del repositorio `mateojacomeadmision2026-ai/element-X`. El [README](../README.md) recoge ejecución, instalación en iPad y licencias. El manual [DEPLOYMENT](DEPLOYMENT.md) cubre la compilación y publicación. El sitio del propietario es privado. GitHub Pages continúa sin publicación pública verificada. La próxima revisión está detallada en [NEXT_STEPS](NEXT_STEPS.md).

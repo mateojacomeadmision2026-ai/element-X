@@ -1,6 +1,8 @@
 import { reactionReading, reactionSetups } from './reactionPractices'
 import { reactionPoints } from './reactionPlots'
-import { isReaction } from './conditions'
+import { physicalReading, physicalSetups } from './physicalPractices'
+import { R } from './physical'
+import { isPhysical, isReaction } from './conditions'
 import { phaseChange, heating, calorimetry, bathTemperature, limits, stages } from './thermal'
 import { num } from '../elements'
 import { precipitation, massBalance, conductivity } from './models'
@@ -36,6 +38,7 @@ const latentSource = {
 }
 export const experiments: Record<Experiment, Setup> = {
   ...reactionSetups,
+  ...physicalSetups,
   estados: {
     defaults: [50, 100, 200],
     controls: controls.estados,
@@ -235,7 +238,7 @@ export function acidBase(base: number, acid: number, concentration: number) {
   const h = excess >= 0 ? t : kw / t
   return { ph: -Math.log10(h), h, oh: kw / h, equivalent: capacity / 0.1, excess }
 }
-export const gasConstant = 8.314462618
+export const gasConstant = R
 export const display = (v: number, d = 2) => num(Number(v.toFixed(d)))
 export const smallAmount = (n: number) =>
   n > 0 && n < 0.001 ? n.toExponential(2).replace('.', ',') : display(n, 4)
@@ -256,6 +259,7 @@ export function measure(kind: Experiment, p: Conditions): Reading {
     })
   )
     throw Error('Valor fuera del intervalo de la simulación.')
+  if (isPhysical(kind)) return physicalReading(kind, p)
   if (isReaction(kind)) return reactionReading(kind, p)
   switch (kind) {
     case 'estados': {
@@ -494,7 +498,8 @@ export function series(kind: Experiment, state: Conditions) {
   const axis = experiments[kind].controls[0]
   const { min, max } = axis
   const { mark } = measure(kind, state)
-  if (isReaction(kind)) return reactionPoints(kind, state).map(({ x, y }) => ({ x, y }))
+  if (isPhysical(kind) || isReaction(kind))
+    return reactionPoints(kind, state).map(({ x, y }) => ({ x, y }))
   // Los trazos térmicos son lineales por tramos. Incluye cada frontera exacta.
   if (kind === 'calentamiento' || kind === 'estados' || kind === 'calorimetria') {
     const knots = kind === 'calentamiento' ? limits : [min, mark ?? min, max]

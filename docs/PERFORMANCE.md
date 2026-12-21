@@ -1,6 +1,46 @@
-# Rendimiento · entrega 0.7
+# Rendimiento · entrega 0.8
 
-## Reacciones, cinética y equilibrio
+## Electroquímica, transporte y leyes de los gases
+
+Se ejecutó dos veces `node scripts/profile-practices.mjs http://127.0.0.1:3000/ --physical` contra la compilación de producción tras finalizar las pruebas de navegador. Se usó Chromium 161.0.8219.4 en Linux, sin interfaz gráfica, con DPR 2 y tacto emulado. Cada ronda abre un navegador nuevo y cada gesto incluye 48 movimientos. Se cuentan solo los movimientos que cambian el valor medido. Las parejas de cifras corresponden a la primera y segunda ronda.
+
+| Gesto | Ventana CSS | Cambios | Mediana en ms | p95 en ms |
+| --- | --- | ---: | ---: | ---: |
+| Avance redox | 1180 × 820 | 47 / 47 | 3,3 / 3,6 | 4,9 / 5,6 |
+| Consumo en la pila | 1180 × 820 | 48 / 48 | 2,3 / 3 | 34,1 / 4,3 |
+| Sonda de difusión | 1180 × 820 | 45 / 45 | 2,6 / 3,3 | 4,4 / 4,4 |
+| Tiempo de difusión | 1180 × 820 | 48 / 48 | 3 / 3,1 | 3,8 / 3,8 |
+| Presión aplicada | 1180 × 820 | 42 / 42 | 2,7 / 2,9 | 3,8 / 4,9 |
+| Émbolo de Boyle | 1180 × 820 | 47 / 47 | 3,2 / 3,3 | 4,2 / 4,2 |
+| Émbolo de Charles | 1180 × 820 | 47 / 47 | 3 / 2,7 | 4,9 / 5,8 |
+| Temperatura a volumen fijo | 1180 × 820 | 48 / 48 | 3 / 2,6 | 3,4 / 3,5 |
+| Émbolo de Avogadro | 1180 × 820 | 30 / 30 | 1,7 / 1,8 | 3,7 / 6,3 |
+| Avance redox | 820 × 1180 | 47 / 47 | 2,8 / 2,6 | 4,3 / 3,4 |
+| Consumo en la pila | 820 × 1180 | 48 / 48 | 3,2 / 2,9 | 4,2 / 5 |
+| Sonda de difusión | 820 × 1180 | 45 / 45 | 2,8 / 2,7 | 5,1 / 4,3 |
+| Tiempo de difusión | 820 × 1180 | 48 / 48 | 2,5 / 3,4 | 5,2 / 4,8 |
+| Presión aplicada | 820 × 1180 | 42 / 42 | 2,2 / 2,5 | 3,4 / 3,5 |
+| Émbolo de Boyle | 820 × 1180 | 47 / 47 | 2,7 / 3,7 | 4,4 / 4,6 |
+| Émbolo de Charles | 820 × 1180 | 47 / 47 | 3 / 3,9 | 4,1 / 5,6 |
+| Temperatura a volumen fijo | 820 × 1180 | 48 / 48 | 2,7 / 3 | 4 / 5,5 |
+| Émbolo de Avogadro | 820 × 1180 | 30 / 30 | 1,3 / 2,2 | 3,1 / 4,1 |
+
+En los 36 gestos se llegó al valor esperado, se anotó la medición y se recuperó el valor inicial al pulsar Repetir. Durante el segundo de reposo tras cada gesto se detectaron cero mutaciones en el SVG del instrumento. Las medianas fueron de 1,3 a 3,9 ms. En la pila en horizontal el p95 fue de 34,1 ms en la primera ronda y 4,3 ms en la segunda. El resto de los p95 quedaron por debajo de 6,4 ms.
+
+Se mide el intervalo entre el evento de movimiento del puntero y el cambio de la lectura en el DOM. Quedan fuera el pintado de pantalla, la frecuencia de cuadros y el consumo de batería. La difusión se calcula con una solución analítica y el reloj se activa solo durante la reproducción. Sigue pendiente la medición con Safari en un iPad A16 físico.
+
+## Tamaño de producción 0.8
+
+La compilación contiene 159 archivos y ocupa 11 528 015 bytes sin comprimir. El núcleo de 43 recursos precargados más el service worker ocupa 1 666 257 bytes, 37 622 bytes más que en la versión 0.7, dentro del objetivo de 2 MiB. Las 115 fotografías opcionales conservan su tamaño de 9 861 758 bytes. La tabla muestra algunos recursos de la compilación.
+
+| Recurso | kB | kB gzip |
+| --- | ---: | ---: |
+| Entrada JS | 368,88 | 106,87 |
+| Navegación del laboratorio | 1,40 | 0,76 |
+| CSS del laboratorio | 13,81 | 3,66 |
+| Prácticas e instrumentos | 153,56 | 52,12 |
+
+## Reacciones, cinética y equilibrio · entrega 0.7
 
 Se ejecutó dos veces `node scripts/profile-practices.mjs http://127.0.0.1:3000/ --reactions` contra la compilación de producción, una vez terminadas las pruebas de navegador. Linux, Chromium 161.0.8219.4 en modo headless, DPR 2 y entrada táctil emulada. Cada ejecución abre un navegador nuevo. Las parejas de cifras corresponden a la primera y segunda ejecución. Hay 48 movimientos por gesto. Se cuentan los que producen un cambio numérico.
 

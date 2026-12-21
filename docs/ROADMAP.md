@@ -23,6 +23,8 @@ El hito 0.4 amplía la fase 5 con recorridos de Lewis, resonancia y redes iónic
 
 El hito 0.5 añade los objetivos 09, 10 y 30 de la fase 7. El cuaderno reconoce los tres montajes y recupera los anteriores. El laboratorio suma siete prácticas. El hito 0.6 incorpora tres prácticas térmicas para los objetivos 18–20 con control por gestos y teclado. Hay diez prácticas en total.
 
-El hito 0.7 cubre los objetivos 21–27 de la fase 7 con dos prácticas de termoquímica, velocidad, Arrhenius, catálisis, equilibrio y Le Châtelier. Hay 17 prácticas diferenciadas. El siguiente bloque propuesto comprende oxidación y reducción, pilas electroquímicas, difusión y presión osmótica. Después se separarán los objetivos de gases, pH y disoluciones que comparten instrumento.
+El hito 0.7 cubre los objetivos 21–27 de la fase 7 con dos prácticas de termoquímica, velocidad, Arrhenius, catálisis, equilibrio y Le Châtelier. Hay 17 prácticas diferenciadas.
+
+El hito 0.8 añade ocho montajes para los objetivos 11–14, 16–17 y 28–29. La fase 7 reúne 25 prácticas diferenciadas. Queda dedicar prácticas propias a saturación, cambios de concentración, escala de pH, neutralización e indicadores (02, 04, 05, 06, 08). Se mantendrán los montajes integrados y las lecturas anteriores.
 
 La instalación, pruebas y distribución se adelantan cuando sirven para validar una entrega parcial. Los estados y pendientes concretos viven en [PROGRESS](PROGRESS.md).

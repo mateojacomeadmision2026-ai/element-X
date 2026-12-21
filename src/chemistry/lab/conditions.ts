@@ -14,6 +14,25 @@ export function isReaction(kind: Experiment): kind is ReactionKind {
   return Object.hasOwn(reactionTitles, kind)
 }
 
+export const gasTitles = {
+  boyle: 'Ley de Boyle',
+  charles: 'Ley de Charles',
+  gaylussac: 'Ley de Gay-Lussac',
+  avogadro: 'Ley de Avogadro',
+}
+export type GasKind = keyof typeof gasTitles
+export const physicalTitles = {
+  redox: 'Oxidación y reducción',
+  pilas: 'Pilas electroquímicas',
+  difusion: 'Difusión molecular',
+  osmosis: 'Presión osmótica',
+  ...gasTitles,
+}
+export type PhysicalKind = keyof typeof physicalTitles
+export function isPhysical(kind: Experiment): kind is PhysicalKind {
+  return Object.hasOwn(physicalTitles, kind)
+}
+export type ChartKind = PhysicalKind | ReactionKind
 export const titles = {
   titulacion: 'Titulación ácido-base',
   sales: 'Disolución y saturación',
@@ -26,10 +45,25 @@ export const titles = {
   calentamiento: 'Curva de calentamiento',
   calorimetria: 'Calorimetría',
   ...reactionTitles,
+  ...physicalTitles,
 }
 export type Experiment = keyof typeof titles
 export type Salt = 'NaCl' | 'KCl'
+const pairs = {
+  label: 'Par redox',
+  values: { ZnCu: 'Zinc y cobre', CuAg: 'Cobre y plata', FeCu: 'Hierro y cobre', ZnAg: 'Zinc y plata' },
+} as const
 export const variants = {
+  redox: pairs,
+  pilas: pairs,
+  difusion: {
+    label: 'Soluto en agua',
+    values: { glucosa: 'Glucosa', oxigeno: 'Oxígeno', hemoglobina: 'Hemoglobina' },
+  },
+  osmosis: {
+    label: 'Soluto',
+    values: { sacarosa: 'Sacarosa', sal: 'Cloruro de sodio', calcio: 'Cloruro de calcio' },
+  },
   exotermicas: {
     label: 'Reacción',
     values: { cal: 'Hidratación de CaO', amoniaco: 'Síntesis de NH₃', dioxido: 'Dimerización de NO₂' },
@@ -109,6 +143,46 @@ const reactionHeat: [Range, Range, Range] = [
   control('Masa del baño', 'g', 100, 500, 10),
 ]
 export const controls: Record<Experiment, [Range, Range, Range]> = {
+  redox: [
+    control('Avance', '%', 0, 100, 1),
+    control('Metal inicial', 'mmol', 1, 20, 1),
+    control('Ion oxidante inicial', 'mmol', 1, 20, 1),
+  ],
+  pilas: [
+    control('Ion catódico consumido', '%', 0, 99, 0.1),
+    control('Ion anódico inicial', 'mmol/L', 1, 1000, 1),
+    control('Ion catódico inicial', 'mmol/L', 1, 1000, 1),
+  ],
+  difusion: [
+    control('Tiempo', 's', 0, 600, 0.1),
+    control('Anchura inicial σ₀', 'µm', 50, 400, 10),
+    control('Posición de la sonda', 'µm', 0, 1500, 10),
+  ],
+  osmosis: [
+    control('Concentración', 'mmol/L', 0, 100, 1),
+    control('Temperatura', 'K', 280, 320, 1),
+    control('Presión aplicada', 'kPa', 0, 850, 0.01),
+  ],
+  boyle: [
+    control('Volumen', 'L', 1, 10, 0.1),
+    control('Temperatura fija', 'K', 200, 500, 1),
+    control('Cantidad fija', 'mol', 0.05, 0.5, 0.01),
+  ],
+  charles: [
+    control('Temperatura', 'K', 150, 600, 1),
+    control('Presión fija', 'kPa', 50, 200, 1),
+    control('Cantidad fija', 'mol', 0.05, 0.5, 0.01),
+  ],
+  gaylussac: [
+    control('Temperatura', 'K', 150, 600, 1),
+    control('Volumen fijo', 'L', 1, 10, 0.1),
+    control('Cantidad fija', 'mol', 0.05, 0.5, 0.01),
+  ],
+  avogadro: [
+    control('Cantidad de gas', 'mol', 0.05, 0.5, 0.01),
+    control('Presión fija', 'kPa', 50, 200, 1),
+    control('Temperatura fija', 'K', 200, 500, 1),
+  ],
   exotermicas: reactionHeat,
   endotermicas: reactionHeat,
   velocidad: [

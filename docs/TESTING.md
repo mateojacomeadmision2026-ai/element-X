@@ -45,6 +45,19 @@ Tras las pruebas generales, iniciar la vista de producción con `npm run preview
 5. Importar en un perfil de prueba una copia de la 0.4 con lecturas de KCl y titulación. Anotar las prácticas nuevas. Guardar el CSV y la copia v3 en Archivos. Tras la primera carga completa, cerrar, activar modo avión y recuperar las lecturas. Comprobar las variantes y la gráfica también después de restaurar la copia v3.
 6. Mantener los arrastres y cambios de orientación durante un minuto por práctica. Volver de segundo plano y repetir tras 15 minutos. Registrar respuesta al tacto, cuadros largos, consumo de memoria, batería, calentamiento y cierres. Repetir con el cuaderno lleno y registrar la versión probada.
 
+## Entrega 0.8
+
+Ejecutar las suites generales y luego, con la compilación servida en el puerto indicado, `node scripts/profile-practices.mjs http://127.0.0.1:4173/ --physical`. Se esperan nueve gestos por orientación. El script comprueba valores, anotaciones, reinicio y reposo. Las mediciones se toman sin ejecutar otras pruebas de forma simultánea.
+
+### Comprobación en Safari del iPad A16
+
+1. Abrir el sitio privado desde Safari en la cuenta y espacio de trabajo autorizados. Comprobar en Configuración la versión 0.8.0. Conservar una copia JSON y abrir la app desde la pantalla de inicio con conexión. Una vez confirmada la descarga, repetir en modo avión, en horizontal y vertical.
+2. Abrir Redox con Cu/Ag. Elegir Proporción exacta y Completar. Verificar que se consumen 8 mmol de Cu y 16 mmol de Ag⁺, y que se intercambian 16 mmol de electrones. Ir a Ver pila y comprobar 0,4626 V.
+3. En Zn/Cu comparar el estado estándar (1,0988 V) con las diluciones independientes del ánodo y el cátodo. Volver al estado estándar, llevar el consumo al 50 % y verificar Q = 3. Guardar la curva de iones y comprobar los 1500 y 500 mmol/L de la lectura.
+4. En Difusión, con glucosa, anchura inicial de 200 µm y t = 60 s, mover la sonda al centro. Se espera 0,57639 mmol/L. Reproducir, anotar y comprobar la pausa. Comprobar el límite de 600 s con hemoglobina y σ₀ = 400 µm.
+5. En Ósmosis, usar sacarosa a 50 mmol/L y 300 K para obtener 124,72 kPa. Desplazar la prensa, compensar y superar π. Cambiar a CaCl₂ para comparar la presión ideal.
+6. En los cuatro gases, comparar Mitad y Doble con la referencia. Comprobar los valores constantes y el estado activo de la tabla. Alternar de orientación con el teclado, VoiceOver y tacto. Revisar memoria, temperatura y batería después de quince minutos y al abrir un cuaderno lleno.
+
 ## Entrega 0.7
 
 Con la compilación de producción, ejecutar `node scripts/profile-practices.mjs http://127.0.0.1:4173/ --reactions` contra `npm run preview`. Los siete instrumentos deben llegar a los extremos previstos, conservar su valor al anotar y volver al inicial al repetir. Medir con las otras pruebas detenidas. Repetir en Safari y desde la pantalla de inicio del iPad A16, en ambas orientaciones.

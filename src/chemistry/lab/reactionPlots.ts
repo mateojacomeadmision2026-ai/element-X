@@ -1,4 +1,6 @@
-import { controls, type ReactionKind, type Conditions } from './conditions'
+import { physicalPlots } from './physicalPractices'
+import { diffusion, osmosis, gasReference } from './physical'
+import { controls, isPhysical, type ChartKind, type Conditions } from './conditions'
 import {
   reactionHeat,
   kinetics,
@@ -11,7 +13,7 @@ import {
 
 type Values = [number, number?, number?]
 type Row = { x: number; y: number; other?: number; third?: number }
-type Plot = {
+export type Plot = {
   label: string
   axis: string
   primary: string
@@ -19,7 +21,8 @@ type Plot = {
   tertiary?: string
   at: (x: number) => Values
 }
-export function reactionPlots(kind: ReactionKind, p: Conditions): Plot[] {
+export function reactionPlots(kind: ChartKind, p: Conditions): Plot[] {
+  if (isPhysical(kind)) return physicalPlots(kind, p)
   switch (kind) {
     case 'exotermicas':
     case 'endotermicas': {
@@ -162,7 +165,7 @@ export function reactionPlots(kind: ReactionKind, p: Conditions): Plot[] {
   }
 }
 
-export function reactionPoints(kind: ReactionKind, p: Conditions, mode = 0, includeCurrent = true) {
+export function reactionPoints(kind: ChartKind, p: Conditions, mode = 0, includeCurrent = true) {
   const plot = reactionPlots(kind, p)[mode]
   const { min, max } = controls[kind][0]
   const knots = new Set([min, max])
@@ -171,8 +174,22 @@ export function reactionPoints(kind: ReactionKind, p: Conditions, mode = 0, incl
     for (let i = 1; i < 120; i++) {
       // Muestreo más denso al inicio de las trazas cinéticas rápidas.
       const u = i / 120
+      if (kind === 'pilas' || kind === 'difusion') {
+        knots.add(min + (max - min) * (kind === 'pilas' ? 1 - (1 - u) ** 2 : u * u))
+        continue
+      }
       knots.add(min + (max - min) * (kind === 'catalizadores' || kind === 'equilibrio' ? u * u : u))
     }
+  if (isPhysical(kind)) {
+    if (kind === 'difusion') {
+      const m = diffusion(p)
+      for (const x of [m.double, (p.z ** 2 - p.y ** 2) / (2 * m.D)])
+        if (x >= min && x <= max) knots.add(x)
+    } else if (kind === 'osmosis') {
+      const x = osmosis(p).threshold
+      if (x <= max) knots.add(x)
+    } else if (kind !== 'redox' && kind !== 'pilas') knots.add(gasReference[kind])
+  }
   if (kind === 'activacion') observations.forEach((row) => knots.add(row.t))
   if (kind === 'velocidad') {
     if (plot.tertiary) {

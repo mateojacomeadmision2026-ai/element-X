@@ -2,7 +2,7 @@
 
 **Explora la materia. Comprende el universo.**
 
-Aplicación de química en español para estudiar los 118 elementos. La versión 0.7 funciona con recursos locales. Incluye tabla, fichas científicas, construcción de configuraciones, comparador, atlas de Bohr y núcleo, orbitales de hidrógeno, galerías, constructor molecular 3D, Lewis, redes iónicas, laboratorio virtual, masa molar, composición porcentual y balanceo. La plataforma completa continúa en desarrollo.
+Aplicación de química en español para estudiar los 118 elementos. La versión 0.8 funciona con recursos locales. Incluye tabla, fichas científicas, construcción de configuraciones, comparador, atlas de Bohr y núcleo, orbitales de hidrógeno, galerías, constructor molecular 3D, Lewis, redes iónicas, laboratorio virtual, masa molar, composición porcentual y balanceo. La plataforma completa continúa en desarrollo.
 
 ![Tabla periódica en modo oscuro](docs/images/tabla.png)
 
@@ -28,7 +28,7 @@ En **Moléculas** gira la cafeína, elige un átomo y alterna Geometría local y
 
 - **Lewis y resonancia** · Escribe `NO3-` o `SO₄²⁻` en `#lewis`. Sigue los nueve pasos. En el séptimo alterna entre las formas y el híbrido y toca cada átomo para ver su carga formal media. Prueba `C2H6O` para elegir entre etanol y éter dimetílico.
 - **Redes iónicas** · Introduce `NaCl` en Lewis o abre `#redes`. Arrastra para girar, amplía con dos dedos y compara los entornos de los iones. Prueba CaF₂ para ver dos coordinaciones distintas. NaCl y KCl enlazan con su práctica de disolución.
-- **Prácticas** · En `#laboratorio`, arrastra la bureta o usa los controles. Toca **Equivalencia** y comprueba cómo cambia el pH al añadir 0,01 mL. Compara la curva con el indicador. El laboratorio reúne 17 prácticas, entre ellas titulación, disolución y saturación, dilución y gases ideales.
+- **Prácticas** · En `#laboratorio`, arrastra la bureta o usa los controles. Toca **Equivalencia** y comprueba cómo cambia el pH al añadir 0,01 mL. Compara la curva con el indicador. El laboratorio reúne 25 prácticas, entre ellas titulación, disolución y saturación, dilución y gases ideales.
 - **Precipitación** · Busca «probeta» o abre `#laboratorio/precipitacion`. Pulsa **Umbral** y sube de 2,50 a 2,51 mL. Observa el cambio en el tubo y en la gráfica de masa de sólido. Cambia de NaCl a NaBr para comparar los dos haluros de plata.
 - **Conservación de la masa** · En `#laboratorio/masa`, cambia de **Cerrado** a **Abierto** sin tocar el avance. Suma a la lectura de la balanza la masa del CO₂ liberado. Abre **Qué ocurre a escala molecular** para localizar cada componente.
 - **Conductividad** · En `#laboratorio/conductividad`, mueve el termómetro y separa los electrodos. A igual temperatura y con la misma muestra, observa qué lectura depende de la geometría. Compara el agua con los tres patrones de KCl.
@@ -40,10 +40,17 @@ En **Moléculas** gira la cafeína, elige un átomo y alterna Geometría local y
 - **Energía de activación** · En `#laboratorio/activacion`, elige un par de datos de disociación de HI. Toca los puntos publicados y compara la estimación de Arrhenius con los valores de referencia.
 - **Catalizadores y equilibrio** · En `#laboratorio/catalizadores`, baja la barrera y alterna la ruta activa. Compara el tiempo al 95 % del cambio. Pulsa **Ver equilibrio**, elige **Equilibrio a 300 K** y compara las velocidades directa e inversa.
 - **Principio de Le Châtelier** · Abre `#laboratorio/lechatelier`, vuelve a **Referencia** y arrastra el pistón. Compara la respuesta al comprimir con la del botón **Calentar**. En el desglose molecular encontrarás las cantidades antes y después del cambio.
-- **Curvas** · En las siete prácticas nuevas, **Curva CSV** descarga las series de la gráfica visible con las condiciones y el punto actual. En Arrhenius también se incluye una columna con los cinco valores publicados.
-- **Cuaderno** · Pulsa **Anotar** para guardar hasta 50 lecturas locales. Al pie de la práctica, recupera las condiciones de una lectura, exporta CSV o vacía el cuaderno con confirmación. La copia JSON del perfil incluye el cuaderno. Las copias de la 0.4 a la 0.6 conservan las lecturas. Anotar pausa el reloj. Las de la 0.3 y anteriores inician un cuaderno vacío.
+- **Redox** · En `#laboratorio/redox/CuAg` compara el cambio de los números de oxidación. Elige **Proporción exacta** y **Completar** para comprobar por qué cada átomo de cobre puede reducir dos iones de plata. **Ver pila** conserva los metales elegidos.
+- **Pilas** · En `#laboratorio/pilas` compara el voltaje estándar con los dos ejemplos de dilución. Cambia el consumo del ion del cátodo y abre el desglose de Nernst. La curva **Iones** permite ver cómo cambia cada concentración.
+- **Difusión** · En `#laboratorio/difusion`, arrastra la sonda sobre el perfil, inicia el reloj y compara el momento de máxima concentración para glucosa, oxígeno y hemoglobina en agua.
+- **Presión osmótica** · En `#laboratorio/osmosis`, alterna entre sacarosa, NaCl y CaCl₂. Toca **Compensar** y después **Superar π** para comparar el sentido del flujo de agua a través de la membrana.
+- **Leyes de los gases** · Abre `#laboratorio/boyle`, `#laboratorio/charles`, `#laboratorio/gaylussac` o `#laboratorio/avogadro`. Prueba **Mitad** y **Doble** en cada montaje. La gráfica **Proporciones** y la tabla de estados permiten comprobar la magnitud que permanece constante.
+- **Curvas** · En las quince prácticas añadidas desde la 0.7, **Curva CSV** descarga las series de la gráfica visible con las condiciones y el punto actual. En Arrhenius también se incluye una columna con los cinco valores publicados.
+- **Cuaderno** · Pulsa **Anotar** para guardar hasta 50 lecturas locales. Al pie de la práctica, recupera las condiciones de una lectura, exporta CSV o vacía el cuaderno con confirmación. La copia JSON del perfil incluye el cuaderno. Las copias de la 0.4 a la 0.7 conservan las lecturas. Anotar pausa el reloj. Las de la 0.3 y anteriores inician un cuaderno vacío.
 
-![Concentración de A según la ley de velocidad](docs/images/ordenes.png)
+![Pila de zinc y cobre con voltímetro y puente salino](docs/images/pilas.png)
+
+[Balance redox](docs/images/redox.png) · [Difusión](docs/images/difusion.png) · [Ósmosis](docs/images/osmosis.png) · [Ley de Charles](docs/images/charles.png) · [Tres órdenes](docs/images/ordenes.png)
 
 [Baño calorimétrico](docs/images/exotermicas.png) · [Cámara de reacción](docs/images/velocidad.png) · [Catálisis](docs/images/catalizadores.png) · [Pistón de gas](docs/images/lechatelier.png) · [Fusión del hielo](docs/images/estados.png)
 
@@ -76,6 +83,10 @@ La compilación ejecuta `npm run check` y genera el sitio estático en `dist/`. 
 
 ## Instalación y privacidad
 
+El sitio privado del propietario funciona de manera independiente del portal de vista previa. Si se pide identificación, usa la cuenta y el espacio de trabajo que tienen acceso. En Configuración puedes comprobar la versión. Para recoger una actualización pendiente, cierra todas las pestañas de la app y vuelve a abrirla con conexión.
+
+Los datos locales pertenecen al origen web. Si cambias de dominio, lleva el perfil y el cuaderno mediante **Exportar JSON** e **Importar JSON** en Configuración. Importar sustituye los datos actuales tras la confirmación.
+
 En Safari del iPad o iPhone, abre el sitio HTTPS, toca Compartir y selecciona **Añadir a pantalla de inicio**. Activa la opción de abrir como app web si aparece. Inicia la app instalada con conexión y verifica la disponibilidad en Configuración. Después prueba en modo avión. El navegador puede eliminar datos por falta de espacio. Exporta una copia JSON en Configuración antes de borrar los datos del sitio o cambiar de dispositivo.
 
 La biblioteca y el laboratorio se incluyen en el núcleo, disponible sin conexión tras la primera descarga en producción. Las 115 fotos se guardan al verlas si hay espacio. Para descargar el paquete completo de 9,86 MB, abre Galería → Fotos sin conexión. Una actualización puede renovar esta caché. Los modelos personales se exportan uno por uno desde Moléculas → Archivo, por separado de la copia del perfil.
@@ -95,4 +106,4 @@ La app guarda tema, favoritos, último elemento, cuaderno e historiales en el na
 
 Datos y referencias de CIAAW 2024, PubChem, Mendeleev 1.4.0, Royal Society of Chemistry, OpenStax y NIST. El [registro científico](docs/SCIENTIFIC_SOURCES.md) explica magnitudes, convenciones, transformaciones y límites. Revisa las [licencias de dependencias](public/THIRD_PARTY.txt) y de [Mendeleev](public/mendeleev-LICENSE.txt). El titular aún no ha elegido una licencia para el código propio. El icono y los esquemas SVG son originales. Las fotografías de [Images of Chemical Elements, Jumk.de](https://images-of-elements.com/) se incluyen bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Consulta los [créditos por archivo](public/gallery-credits.txt).
 
-Los datos de referencia no equivalen a una revisión experimental individual. Hay 13 mapas, siete pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. El laboratorio de orbitales representa un electrón en hidrógeno. El constructor admite 13 elementos y 80 átomos por estructura. La geometría propuesta es educativa. El generador cubre 107 estructuras de conectividad conocida. Once muestran formas equivalentes. Hay seis redes y 17 prácticas idealizadas. Quedan por desarrollar el resto del laboratorio, la academia, los juegos y el tutor. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).
+Los datos de referencia no equivalen a una revisión experimental individual. Hay 13 mapas, siete pestañas por ficha y 27 especies iónicas seleccionables además de los átomos neutros. El atlas es esquemático. El laboratorio de orbitales representa un electrón en hidrógeno. El constructor admite 13 elementos y 80 átomos por estructura. La geometría propuesta es educativa. El generador cubre 107 estructuras de conectividad conocida. Once muestran formas equivalentes. Hay seis redes y 25 prácticas idealizadas. Quedan por desarrollar el resto del laboratorio, la academia, los juegos y el tutor. Consulta las [limitaciones conocidas](docs/KNOWN_ISSUES.md).
